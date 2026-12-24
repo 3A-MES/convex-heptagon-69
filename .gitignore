@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.lake/
+*.olean
+*.ilean
+*.trace
+*.cert
+*.lrat
+*.cnf
+/empaquetar_lrat
+/uyar/

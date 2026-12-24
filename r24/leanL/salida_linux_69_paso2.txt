@@ -1,0 +1,457 @@
++ lake env lean --root=r24/genM -o CARPETA/lean/Sym.olean -c CARPETA/lean/Sym.c r24/genM/Sym.lean
++ lake env lean --root=r24/genM -o CARPETA/lean/SymL.olean -c CARPETA/lean/SymL.c r24/genM/SymL.lean
+'Sym.checkL_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean --root=r24/genM -o CARPETA/lean/GenM.olean -c CARPETA/lean/GenM.c r24/genM/GenM.lean
++ lake env lean --root=r24/genM -o CARPETA/lean/GenA.olean -c CARPETA/lean/GenA.c r24/genM/GenA.lean
++ lake env lean --root=r24/genM -o CARPETA/lean/GenD.olean -c CARPETA/lean/GenD.c r24/genM/GenD.lean
++ lake env lean --root=r24/genM -o CARPETA/lean/ExportM.olean -c CARPETA/lean/ExportM.c r24/genM/ExportM.lean
++ lake env lean --root=r24/genF -o PROYECTO/.lake/build/lib/lean/GenF.olean -c CARPETA/lean/GenF.c r24/genF/GenF.lean
++ lake env lean --root=r24/genF -o PROYECTO/.lake/build/lib/lean/GenR.olean -c CARPETA/lean/GenR.c r24/genF/GenR.lean
++ lake env lean --root=r24/genF -o PROYECTO/.lake/build/lib/lean/ExportF.olean -c CARPETA/lean/ExportF.c r24/genF/ExportF.lean
++ ELAN/toolchains/leanprover--lean4---v4.35.0/bin/leanc -o CARPETA/lean/exportm.nuevo -O2 CARPETA/lean/Sym.c CARPETA/lean/GenM.c CARPETA/lean/GenA.c CARPETA/lean/GenD.c CARPETA/lean/ExportM.c
++ ELAN/toolchains/leanprover--lean4---v4.35.0/bin/leanc -o CARPETA/lean/exportf.nuevo -O2 CARPETA/lean/Sym.c CARPETA/lean/GenF.c CARPETA/lean/GenR.c CARPETA/lean/ExportF.c
+biblioteca nativa: sí
++ cc -o CARPETA/lean/empaquetar_lrat.nuevo -O2 r24/genG/empaquetar_lrat.c
++ cc -o CARPETA/lean/partir_cert.nuevo -O2 r24/genM/partir_cert.c
+{"caso": "R_6_3_2", "cadical": "3.1.1", "ok": true, "cert_B": 113830834, "cert_sha256": "53ee14d6d8cc05814abbc8aeef60c83a2890c77f940b80f8ca6a1178767b704e", "lean_s": 34.3, "olean_B": 113842264, "olean_sha256": "e66489d0548224c99f9ba597e3224d563d4768da4ba983f5c6efcfe00292bbb1", "fuente_sha256": "3389697fac8c26bf0ded7edbefcc1ba0e7a327496496ab3eb45069485663d6fd", "base": "a0642d744f3e76baa56c85f5128a621c5b7db2dfa1a897d69c899955f317f046", "salida": "'LCert.R_6_3_2' depends on axioms: [propext, Classical.choice, Quot.sound, LCert.R_6_3_2._native.native_decide.ax_1_1]", "fecha": "2026-12-23 12:23:47"}
+{"caso": "R_6_4_1", "cadical": "3.1.1", "ok": true, "cert_B": 236892082, "cert_sha256": "cf1e97392f43868c902c84e36dc212db36ea29804119c0d87e4f5d6613033e2b", "lean_s": 43.2, "olean_B": 236903360, "olean_sha256": "e17474967886cd46fffedb2206a79cd67c044b292a68cbc8dd6fb46620c39c61", "fuente_sha256": "dbcdedf5f2b77514daadc0a222e64718bedf5e46e9d0f5ef2a9087f246c4143a", "base": "a0642d744f3e76baa56c85f5128a621c5b7db2dfa1a897d69c899955f317f046", "salida": "'LCert.R_6_4_1' depends on axioms: [propext, Classical.choice, Quot.sound, LCert.R_6_4_1._native.native_decide.ax_1_1]", "fecha": "2026-12-23 12:23:57"}
+{"caso": "R_7_3_3", "cadical": "3.1.1", "ok": true, "cert_B": 288726915, "cert_sha256": "1fb8a55843af87cbf10858162dce6bf5130ad217f19507b802bb78158ab9ec15", "lean_s": 47.7, "olean_B": 288738208, "olean_sha256": "13a8c956594f5b5708275e6efa1ab32345570649988d1f421323e7ce1353a309", "fuente_sha256": "65852bcd9d2bede2b007019a1bcaacbe25bfe7b29e181f44d219776ba330dcd6", "base": "a0642d744f3e76baa56c85f5128a621c5b7db2dfa1a897d69c899955f317f046", "salida": "'LCert.R_7_3_3' depends on axioms: [propext, Classical.choice, Quot.sound, LCert.R_7_3_3._native.native_decide.ax_1_1]", "fecha": "2026-12-23 12:24:36"}
+{"caso": "R_7_4_2", "cadical": "3.1.1", "ok": true, "cert_B": 647415472, "cert_sha256": "f35133e1aae41fc7addab23b00b47167571c9cd9232f65a3d0e61f7508f6efa9", "trozos": ["2aa986f3688957426255135cfe5b1248bc24e785f08ea49d856049fa0d424422", "60aea8c0e1446152b2845d2d1a4fabf0116b9be2315328af7477f28951c08a0d"], "lean_s": 74.7, "olean_B": 9496, "olean_sha256": "481d1aace0ebb2303ff6a0150d3ee61ea3f505be725ba1b9ffad756aa930cbef", "fuente_sha256": "049f73ad14f72d977b11d7d216fff94e1b5f2189c467daa4247510ee2476a462", "base": "c9791563c3d140ae43e833ebd6558c713228466793fed4b183a80e5ebef8fef5", "salida": "'LCert.R_7_4_2' depends on axioms: [propext, Classical.choice, Quot.sound, LCert.R_7_4_2._native.native_decide.ax_1_1]", "fecha": "2026-12-23 12:25:13"}
+{"caso": "R_7_5_1", "cadical": "3.1.1", "ok": true, "cert_B": 718251986, "cert_sha256": "6e43b71258db6b88a700e270f5aa4bd8348623d95da97915db7a9dbb06f90995", "trozos": ["72937811f11e609a1118da62bcbbb668f355ea93b2cd0c5edd4a300783c2f967", "d3f6a53819b1463ad0d1e74af83196bfdd599ece62c0b64d191a5d9befab718b"], "lean_s": 81.8, "olean_B": 9632, "olean_sha256": "e7cd7d2a967471391f7b81a5f6f7e86541e6fdcb52dc09d18887f2e39e0239fd", "fuente_sha256": "a0eb068a402f863d16d782f7d10a32d44a3bcb20c03ec8d6c60e5fd7601a62f1", "base": "c9791563c3d140ae43e833ebd6558c713228466793fed4b183a80e5ebef8fef5", "salida": "'LCert.R_7_5_1' depends on axioms: [propext, Classical.choice, Quot.sound, LCert.R_7_5_1._native.native_decide.ax_1_1]", "fecha": "2026-12-23 12:26:00"}
+{"caso": "R_8_4_3", "cadical": "3.1.1", "ok": true, "cert_B": 759742349, "cert_sha256": "6fe403d281873b0ddfef7da87240e03cd2e62d0cd8b5a00e723c2e10dcdccde1", "trozos": ["875bed3bd84ca9ce0ef556d237b9bfb5e543c0c91a3a8849136a4f80ca28a969", "93587358597dc41193510a8530ab901639f6d5cb1cddb4af479510a850192889"], "lean_s": 86.2, "olean_B": 9496, "olean_sha256": "cf26bed32bbde6f883bd28b9e78950a642c015ed2053d6834420238bc12c8dce", "fuente_sha256": "6e41c0c9ec408f044584f55d0850bc1bd21a37c11f0ac6617177bb1129d57f3e", "base": "c9791563c3d140ae43e833ebd6558c713228466793fed4b183a80e5ebef8fef5", "salida": "'LCert.R_8_4_3' depends on axioms: [propext, Classical.choice, Quot.sound, LCert.R_8_4_3._native.native_decide.ax_1_1]", "fecha": "2026-12-23 12:26:41"}
+{"caso": "R_8_6_1", "cadical": "3.1.1", "ok": true, "cert_B": 296631026, "cert_sha256": "843f918507941e93e13e84c542755a0803fdb4e6677fc27ab8b94a08b9a79ad4", "lean_s": 65.1, "olean_B": 296642576, "olean_sha256": "6e054d4a7777a50530dc0911d4dd6578d0932c1b6c31f902bcc2011efd36386a", "fuente_sha256": "8a886286054c12b84a123aeb49897ca58125757aafe6a16128cd33afca3aa009", "base": "a0642d744f3e76baa56c85f5128a621c5b7db2dfa1a897d69c899955f317f046", "salida": "'LCert.R_8_6_1' depends on axioms: [propext, Classical.choice, Quot.sound, LCert.R_8_6_1._native.native_decide.ax_1_1]", "fecha": "2026-12-23 12:27:48"}
+{"caso": "R_8_5_2", "cadical": "3.1.1", "ok": true, "cert_B": 1145533180, "cert_sha256": "57ec83678786e97c55cc3af8ce792fcd20f5c0cc790f13415a71c832f73b88af", "trozos": ["ad192621bbc0ffab562574244fa589af4481a777eecba9f7412e5c654081f4e1", "9da2a93937a828d0ff092a5b850c8a7a380c02671558b3af7143e3fe6448b48f", "6300473385723eb43c0830fb919e358338e53db7163bb53d0b0f31018e3c4f96"], "lean_s": 114.0, "olean_B": 9920, "olean_sha256": "d12507a5b07914e4f0ca11f5055676760f50cc4c2a75425c0ae231987328d79d", "fuente_sha256": "041715006d6343f34202f02663a7dcb5c0652912e52ab136af607242bdbaa5bf", "base": "c9791563c3d140ae43e833ebd6558c713228466793fed4b183a80e5ebef8fef5", "salida": "'LCert.R_8_5_2' depends on axioms: [propext, Classical.choice, Quot.sound, LCert.R_8_5_2._native.native_decide.ax_1_1]", "fecha": "2026-12-23 12:27:56"}
+{"caso": "R_9_4_4", "cadical": "3.1.1", "ok": true, "cert_B": 169161590, "cert_sha256": "0a7d1161dcc68f86b5eb7781008beab5e45db1268dc115d3d407540a0feed3e7", "lean_s": 57.4, "olean_B": 169172744, "olean_sha256": "1de27909ab5f404b1475484b04264ba7833c12cabfbcc2e44c67a3d612af2f9b", "fuente_sha256": "bc082c4499f38f31501e5bd5d45bb269b9614295c8343cd8a061177166656266", "base": "a0642d744f3e76baa56c85f5128a621c5b7db2dfa1a897d69c899955f317f046", "salida": "'LCert.R_9_4_4' depends on axioms: [propext, Classical.choice, Quot.sound, LCert.R_9_4_4._native.native_decide.ax_1_1]", "fecha": "2026-12-23 12:28:46"}
+{"caso": "R_9_5_3", "cadical": "3.1.1", "ok": true, "cert_B": 583740716, "cert_sha256": "f2a2799ee3c523abf68135b965eca2149a4e320f6f3312237f395a5dfb3d5e9c", "lean_s": 88.0, "olean_B": 583752144, "olean_sha256": "c1047c32e47c30e1a9b391a98a01cd6401f7569c8cc1f42be68c86e559015557", "fuente_sha256": "05e44d3a44dcae96e1366474906c5bfd1b3595e6c01bb379ecccd8e9de483bd5", "base": "a0642d744f3e76baa56c85f5128a621c5b7db2dfa1a897d69c899955f317f046", "salida": "'LCert.R_9_5_3' depends on axioms: [propext, Classical.choice, Quot.sound, LCert.R_9_5_3._native.native_decide.ax_1_1]", "fecha": "2026-12-23 12:29:26"}
+{"caso": "R_9_6_2", "cadical": "3.1.1", "ok": true, "cert_B": 294781570, "cert_sha256": "4f19d72c19d0721c5db60594d938d19881530712c49b8d5d0ba62b615600bc6a", "lean_s": 75.3, "olean_B": 294793136, "olean_sha256": "12cb31e14f29be073335f19656a9c5a9c9e2782976bdb5b34a24a8be3a54384d", "fuente_sha256": "07047fe9acce0655a2e85dd09147092daad2d238e52cd35a494cf060a1b7c879", "base": "a0642d744f3e76baa56c85f5128a621c5b7db2dfa1a897d69c899955f317f046", "salida": "'LCert.R_9_6_2' depends on axioms: [propext, Classical.choice, Quot.sound, LCert.R_9_6_2._native.native_decide.ax_1_1]", "fecha": "2026-12-23 12:30:03"}
+{"caso": "R_10_5_4", "cadical": "3.1.1", "ok": true, "cert_B": 59675669, "cert_sha256": "841c57bfe5f7048afcad3e478f10c3add1a9ebbc903bade1b811964dcdb1e585", "lean_s": 64.3, "olean_B": 59686968, "olean_sha256": "224663db6b1970a2e45057ca22988e26ea41dfb8bd7a9192247ad5fbfd48ca50", "fuente_sha256": "94ce2b0c6a0d0148bf45de15ed11de37e8473ad109c95f83a584ebcb3f2657d0", "base": "a0642d744f3e76baa56c85f5128a621c5b7db2dfa1a897d69c899955f317f046", "salida": "'LCert.R_10_5_4' depends on axioms: [propext, Classical.choice, Quot.sound, LCert.R_10_5_4._native.native_decide.ax_1_1]", "fecha": "2026-12-23 12:30:31"}
+{"caso": "R_10_6_3", "cadical": "3.1.1", "ok": true, "cert_B": 99329973, "cert_sha256": "317640aa1c90346421006c00a754adbe5437cb27c524fb5fd5600736e1a3ceb1", "lean_s": 72.7, "olean_B": 99341408, "olean_sha256": "69e8d4c2924a5ed012b20e7431c18700cd449eacaa9199ef2b7aae9ea5712189", "fuente_sha256": "ca330182ba384cfd9cd26860a6c6bf5589d050ce00eed3bac8db1d71be43e8a8", "base": "a0642d744f3e76baa56c85f5128a621c5b7db2dfa1a897d69c899955f317f046", "salida": "'LCert.R_10_6_3' depends on axioms: [propext, Classical.choice, Quot.sound, LCert.R_10_6_3._native.native_decide.ax_1_1]", "fecha": "2026-12-23 12:31:16"}
+{"caso": "R_11_5_5", "cadical": "3.1.1", "ok": true, "cert_B": 3916122, "cert_sha256": "cbe5358b1c1697c1214dd5bb297b10318474c4d191949bb4f7638b085b6848a8", "lean_s": 66.7, "olean_B": 3927424, "olean_sha256": "9f7fde05c955cceb32538d3df14874ed95cd8eaf46a6fa4bdf4790f4f48ea9e0", "fuente_sha256": "e7ca8ff71f87b7b4fbf7f78d1afdb9e1d16f96dd992aa89f5f1f61a6ae8dfaa8", "base": "a0642d744f3e76baa56c85f5128a621c5b7db2dfa1a897d69c899955f317f046", "salida": "'LCert.R_11_5_5' depends on axioms: [propext, Classical.choice, Quot.sound, LCert.R_11_5_5._native.native_decide.ax_1_1]", "fecha": "2026-12-23 12:31:38"}
+{"caso": "R_11_6_4", "cadical": "3.1.1", "ok": true, "cert_B": 5166041, "cert_sha256": "a61d8c52c75aeb2d1b9eb24567a299097ac84f01808990af8930e4e13668a7e9", "lean_s": 71.2, "olean_B": 5177344, "olean_sha256": "08c8575ad9e1df2a70f3ddf6c3ee402e7075655668775724c42c030bbbe6c483", "fuente_sha256": "6546a2d9d5d7821558e9ecb4c87431c5c4ecd32ae4a00c4303e8429eaf235e9e", "base": "a0642d744f3e76baa56c85f5128a621c5b7db2dfa1a897d69c899955f317f046", "salida": "'LCert.R_11_6_4' depends on axioms: [propext, Classical.choice, Quot.sound, LCert.R_11_6_4._native.native_decide.ax_1_1]", "fecha": "2026-12-23 12:32:27"}
+{"caso": "KR_7_6", "cadical": "3.1.1", "ok": true, "cert_B": 294180076, "cert_sha256": "9f76bcd931f31825612faf66ba278ddf19106678bd96fa8a40a2ac4070269a34", "lean_s": 49.5, "olean_B": 294191360, "olean_sha256": "80d70c9e2ba1082c3b0054e2837524343124aa518e01f254fd1a280dafa32c3a", "fuente_sha256": "3d9123be119b77dd83c961aa4f0ccf8a014aa072ad1b08804014f5946dfd875f", "base": "a0642d744f3e76baa56c85f5128a621c5b7db2dfa1a897d69c899955f317f046", "salida": "'LCert.KR_7_6' depends on axioms: [propext, Classical.choice, Quot.sound, LCert.KR_7_6._native.native_decide.ax_1_1]", "fecha": "2026-12-23 12:32:28"}
+{"caso": "Dc12_11", "cadical": "3.1.1", "ok": true, "cert_B": 195861687, "cert_sha256": "61a5ba6cfb8e383a44fc458d84d95b4237576bf691a060b17c926739cca0fae5", "lean_s": 24.4, "olean_B": 195872104, "olean_sha256": "7293a57c18fa221127050bcbdc64729f9989757381a5900a28b88c84e00a3d63", "fuente_sha256": "15e55acb48f0cdc047fb4c97a1b29f3167e129f84414a8d598ff18d80a2a17bf", "base": "04df7fc85656b2f46d56a8e9510819cb5145fedb788f5c6db3fedbd657a9d809", "salida": "'LCert.Dc12_11' depends on axioms: [propext, Classical.choice, Quot.sound, LCert.Dc12_11._native.native_decide.ax_1_1]", "fecha": "2026-12-23 12:32:54"}
+{"caso": "KR_6_5", "cadical": "3.1.1", "ok": true, "cert_B": 188645576, "cert_sha256": "0c991b81a800269c4f90c75b709bbe250d459d36f7d15a469428a5588d5998dc", "lean_s": 34.6, "olean_B": 188656864, "olean_sha256": "987506f807b3c19245791f6eb687397cd9cdc095c3b46e82b37ee8ac055d6de4", "fuente_sha256": "03690be26fbbcb87688a81c8ecacb417905fca53ba452fd3403dff01524fc3eb", "base": "a0642d744f3e76baa56c85f5128a621c5b7db2dfa1a897d69c899955f317f046", "salida": "'LCert.KR_6_5' depends on axioms: [propext, Classical.choice, Quot.sound, LCert.KR_6_5._native.native_decide.ax_1_1]", "fecha": "2026-12-23 12:33:03"}
+{"caso": "Dc11_12", "cadical": "3.1.1", "ok": true, "cert_B": 172168784, "cert_sha256": "90799db4cea1333ae3991e87202f71587aa5a63d080711a7be895a3d82cf00b3", "lean_s": 24.3, "olean_B": 172179208, "olean_sha256": "f42e445b381a4461f066842a1040256e57c85cfd49cabc6e978a9451390e01fd", "fuente_sha256": "8f2f7c060a8ad60dfe69c043f6b3cc99b06a2ea6ee7a94c728d519c880680e77", "base": "04df7fc85656b2f46d56a8e9510819cb5145fedb788f5c6db3fedbd657a9d809", "salida": "'LCert.Dc11_12' depends on axioms: [propext, Classical.choice, Quot.sound, LCert.Dc11_12._native.native_decide.ax_1_1]", "fecha": "2026-12-23 12:33:19"}
+{"caso": "KR_6_6", "cadical": "3.1.1", "ok": true, "cert_B": 34539928, "cert_sha256": "bff911d66d59f2431cfaf28f6c4bbf426c24c0567dc8327408cc72f1fe32b732", "lean_s": 31.2, "olean_B": 34551080, "olean_sha256": "e293759e731087347bfe2d722621ddc40f54ff8497a6ec916bdce7d50b947baa", "fuente_sha256": "76d8465ee807d9d4f015d2741ef752d4dfd1ba7939a836d63805dfbd2b868ce2", "base": "a0642d744f3e76baa56c85f5128a621c5b7db2dfa1a897d69c899955f317f046", "salida": "'LCert.KR_6_6' depends on axioms: [propext, Classical.choice, Quot.sound, LCert.KR_6_6._native.native_decide.ax_1_1]", "fecha": "2026-12-23 12:33:34"}
+{"caso": "Dt11_12", "cadical": "3.1.1", "ok": true, "cert_B": 64139718, "cert_sha256": "f196fe4cacf72ac43de3263e703925e03413f7c4047e4600d9c18b5d9b47f49e", "lean_s": 19.2, "olean_B": 64150240, "olean_sha256": "21e878458582ff8f8e1b219756b6b4653a5accfd0ed2601aeb0ef31047322972", "fuente_sha256": "cc7a3a5ce6bd39ef0259a4fe303221b1aec9252c52e663cbe764864904563cc0", "base": "04df7fc85656b2f46d56a8e9510819cb5145fedb788f5c6db3fedbd657a9d809", "salida": "'LCert.Dt11_12' depends on axioms: [propext, Classical.choice, Quot.sound, LCert.Dt11_12._native.native_decide.ax_1_1]", "fecha": "2026-12-23 12:33:38"}
+{"caso": "Dt12_11", "cadical": "3.1.1", "ok": true, "cert_B": 80187273, "cert_sha256": "20f7547a91d6e3e87ff8f70b45e65f893098a196dde22671878e6b7c5584874c", "lean_s": 19.7, "olean_B": 80197800, "olean_sha256": "a4ad442edef465bba4310e4e328b48fd2730fb2166d2744367195317cd40f0a8", "fuente_sha256": "01d3c73d334bebc2e7d291f51126165d823210d83ea1f851e45aa0c14908b0da", "base": "04df7fc85656b2f46d56a8e9510819cb5145fedb788f5c6db3fedbd657a9d809", "salida": "'LCert.Dt12_11' depends on axioms: [propext, Classical.choice, Quot.sound, LCert.Dt12_11._native.native_decide.ax_1_1]", "fecha": "2026-12-23 12:33:54"}
+{"caso": "KR_5_4", "cadical": "3.1.1", "ok": true, "cert_B": 37615719, "cert_sha256": "80efcdc71815db9862c0f0103f6bcb429edcbb512cbe7081821439ac80818173", "lean_s": 21.2, "olean_B": 37626864, "olean_sha256": "7bc0cccc7bc203e14f91409523c0530603681cc86baecf7b7bbcfeae0b62acd4", "fuente_sha256": "adae8714eb33e5b5248bf2f8c5dc25bbbd3a1cb3c0841e78460bafb9345f17b3", "base": "a0642d744f3e76baa56c85f5128a621c5b7db2dfa1a897d69c899955f317f046", "salida": "'LCert.KR_5_4' depends on axioms: [propext, Classical.choice, Quot.sound, LCert.KR_5_4._native.native_decide.ax_1_1]", "fecha": "2026-12-23 12:34:00"}
+{"caso": "KR_5_5", "cadical": "3.1.1", "ok": true, "cert_B": 18713251, "cert_sha256": "4ff22c200fb4357910f45ba2f35d18f50edf33aae89c50ba514e4f7d0ede170f", "lean_s": 23.1, "olean_B": 18724400, "olean_sha256": "6f43e4a5b3bb7b16bd9e4acb06704211caa1e67aff71d922c4bc38b01819dc67", "fuente_sha256": "049e0e47a758f0ff682b27f8ef42525a79c4476784917a3b4663e94c967320a0", "base": "a0642d744f3e76baa56c85f5128a621c5b7db2dfa1a897d69c899955f317f046", "salida": "'LCert.KR_5_5' depends on axioms: [propext, Classical.choice, Quot.sound, LCert.KR_5_5._native.native_decide.ax_1_1]", "fecha": "2026-12-23 12:34:17"}
+{"caso": "S23_3", "cadical": "3.1.1", "ok": true, "cert_B": 1222, "cert_sha256": "4624e3c4d1675f04254e475ea7b6231f248f5342dcef9e8f74234ba5e12d2062", "lean_s": 5.5, "olean_B": 11808, "olean_sha256": "e62fa4fbc393517d7c8489ef25c59d61bb715293b1ee21ff3a5b3c17aba70876", "fuente_sha256": "980b7a91abdb20b50d15c227ebbb625ae76de36dfb18dde50ab8c15ad0dbdb71", "base": "766ddb601a9c6ee6c4ea19daa97c2891ad83e22358b262cce09adb335680b2af", "salida": "'LCert.S23_3' depends on axioms: [propext, Classical.choice, Quot.sound, LCert.S23_3._native.native_decide.ax_1_1]", "fecha": "2026-12-23 12:34:23"}
+{"caso": "R_5_3_1", "cadical": "3.1.1", "ok": true, "cert_B": 37373783, "cert_sha256": "a39ac8fc9df5697ab94971ecd91799415fa5abbdc8dac1ba4fb1b43529dc9d26", "lean_s": 26.1, "olean_B": 37385192, "olean_sha256": "3761b061a2568f9c82d476825699d005a3035556e1b810dd4b8757af51523b98", "fuente_sha256": "e35f2bd7536344b905d4367e06f9b288da38d6c0aa62f72a30e71012a439b33f", "base": "a0642d744f3e76baa56c85f5128a621c5b7db2dfa1a897d69c899955f317f046", "salida": "'LCert.R_5_3_1' depends on axioms: [propext, Classical.choice, Quot.sound, LCert.R_5_3_1._native.native_decide.ax_1_1]", "fecha": "2026-12-23 12:34:26"}
+{"caso": "S23_4", "cadical": "3.1.1", "ok": true, "cert_B": 123579, "cert_sha256": "c02986e5771f156b3b45599dfe6e7d30adcf0ad14170041909135fa2c248595f", "lean_s": 6.9, "olean_B": 134168, "olean_sha256": "b939e9740eff16b024e83415aecbbad07609ac2964501e5941b1c8200f1c5baf", "fuente_sha256": "b1261f30b2254393d684206ac8fb83903e0ab9acc50a755b04e071091d4e64fb", "base": "766ddb601a9c6ee6c4ea19daa97c2891ad83e22358b262cce09adb335680b2af", "salida": "'LCert.S23_4' depends on axioms: [propext, Classical.choice, Quot.sound, LCert.S23_4._native.native_decide.ax_1_1]", "fecha": "2026-12-23 12:34:30"}
+{"caso": "S23_5", "cadical": "3.1.1", "ok": true, "cert_B": 1303435, "cert_sha256": "aa2c52a10cac928147b281c7fcdfa863c84ed85dbe8e1b8576e7bc0535a1b9ae", "lean_s": 8.3, "olean_B": 1314024, "olean_sha256": "c17a1946dc196048a443bd7ea1a0c09b450c71172b8dc64139b3c18bfced17d9", "fuente_sha256": "a9591df60dd01a88d46d117ce9d896cf28e820b5e65cbaf18d50ebfc9dd85383", "base": "766ddb601a9c6ee6c4ea19daa97c2891ad83e22358b262cce09adb335680b2af", "salida": "'LCert.S23_5' depends on axioms: [propext, Classical.choice, Quot.sound, LCert.S23_5._native.native_decide.ax_1_1]", "fecha": "2026-12-23 12:34:34"}
+{"caso": "S23_6", "cadical": "3.1.1", "ok": true, "cert_B": 7755522, "cert_sha256": "f72f726a713e1c39acaf503f1f6bac68539b7233d91eb117f05742c2d0bbe9a7", "lean_s": 10.6, "olean_B": 7766112, "olean_sha256": "dfdac01087e2a1c880589e5c498437c2f0578257f628cd719e990cab276721f4", "fuente_sha256": "c9bd85395fbb9407cef462d2b2ab437be0bf20bc02c10573aef7ab26bc25de93", "base": "766ddb601a9c6ee6c4ea19daa97c2891ad83e22358b262cce09adb335680b2af", "salida": "'LCert.S23_6' depends on axioms: [propext, Classical.choice, Quot.sound, LCert.S23_6._native.native_decide.ax_1_1]", "fecha": "2026-12-23 12:34:40"}
+{"caso": "S23_7", "cadical": "3.1.1", "ok": true, "cert_B": 21687358, "cert_sha256": "77d489f7e3d7840d236fb36853ed17557da7a9edb28ddc32437fa3b0480c8a52", "lean_s": 13.0, "olean_B": 21697944, "olean_sha256": "29cbe23c00e8eb5c7ef387dda8b66e8e9b61437a18fcbac46cb0a5a05157740c", "fuente_sha256": "17f50b160b194edbac1e5b8860762f8ce71208abe8fc22056551eabc16fbe09a", "base": "766ddb601a9c6ee6c4ea19daa97c2891ad83e22358b262cce09adb335680b2af", "salida": "'LCert.S23_7' depends on axioms: [propext, Classical.choice, Quot.sound, LCert.S23_7._native.native_decide.ax_1_1]", "fecha": "2026-12-23 12:34:47"}
+{"caso": "S23_8", "cadical": "3.1.1", "ok": true, "cert_B": 41691591, "cert_sha256": "58b85b9e5a900a668f6520b7e6fc643cee9740dbdb925cb9c61df3c6371b918d", "lean_s": 15.8, "olean_B": 41702176, "olean_sha256": "8e06e587515b8ae5fd3eba8df5230fe3a516924fd66c6214cde498fe1c53b387", "fuente_sha256": "5e8c593b4d4d2885a6d3fd854309057a40bd0a063d39ac24da50e5b9c07a7927", "base": "766ddb601a9c6ee6c4ea19daa97c2891ad83e22358b262cce09adb335680b2af", "salida": "'LCert.S23_8' depends on axioms: [propext, Classical.choice, Quot.sound, LCert.S23_8._native.native_decide.ax_1_1]", "fecha": "2026-12-23 12:34:56"}
+{"caso": "S23_9", "cadical": "3.1.1", "ok": true, "cert_B": 50956903, "cert_sha256": "cf390b2eed382a796fd741e42fbd3d5753242db9945e63072d6500490e90ba4e", "lean_s": 18.0, "olean_B": 50967488, "olean_sha256": "7d9c313601e8e2fdea6e8de15286ad58a5f9356bcdf57c961e229a6064cd4064", "fuente_sha256": "28d5a408ef2573fbefd0800d5e7de9991ff17f5dfa974ecbe06cf1206ec6da97", "base": "766ddb601a9c6ee6c4ea19daa97c2891ad83e22358b262cce09adb335680b2af", "salida": "'LCert.S23_9' depends on axioms: [propext, Classical.choice, Quot.sound, LCert.S23_9._native.native_decide.ax_1_1]", "fecha": "2026-12-23 12:35:05"}
+{"caso": "S23_10", "cadical": "3.1.1", "ok": true, "cert_B": 34433030, "cert_sha256": "06c1eb8dc7949599fdf5bfc2a700235a1de959ae1a2b1b87a53d6c7a8e662fb9", "lean_s": 19.5, "olean_B": 34443616, "olean_sha256": "29ea85911e2b9604eff789a9efc02bb0bf558f97ebf7efba3c69cae09e666e28", "fuente_sha256": "d71b0bde264c7b3f64a96bc885a1f73c456eb189904a1f15b2fa76172e5cb0a2", "base": "766ddb601a9c6ee6c4ea19daa97c2891ad83e22358b262cce09adb335680b2af", "salida": "'LCert.S23_10' depends on axioms: [propext, Classical.choice, Quot.sound, LCert.S23_10._native.native_decide.ax_1_1]", "fecha": "2026-12-23 12:35:16"}
+{"caso": "S23_11", "cadical": "3.1.1", "ok": true, "cert_B": 10602950, "cert_sha256": "10d14fe415ce75af990580ed6a3def93cbbd4fd8507ff11670656f4e8fc781fd", "lean_s": 20.5, "olean_B": 10613536, "olean_sha256": "ce67b6dbc721b2eb7e7ed134192664e9cf54c663dfa42091543aac4ec4d565cb", "fuente_sha256": "50ed90ca9afc17c18193fa2902c316b46b664a5765e994d639d55c9c8d015b66", "base": "766ddb601a9c6ee6c4ea19daa97c2891ad83e22358b262cce09adb335680b2af", "salida": "'LCert.S23_11' depends on axioms: [propext, Classical.choice, Quot.sound, LCert.S23_11._native.native_decide.ax_1_1]", "fecha": "2026-12-23 12:35:26"}
+{"caso": "KR_5_6", "cadical": "3.1.1", "ok": true, "cert_B": 3634271, "cert_sha256": "a58aa0e60bda4aa6bc2a16716612c19ae79bd4565670879bc7f32e35a0279279", "lean_s": 26.1, "olean_B": 3645552, "olean_sha256": "2a97e38e2ca025eb81a5f377e37379b4c5be2fe92aa85da2098afe647593ebf6", "fuente_sha256": "df7bc4e1fee5a1c548077fb190eb08fcba61022c9d17f6167c5ecd4ec379efd0", "base": "a0642d744f3e76baa56c85f5128a621c5b7db2dfa1a897d69c899955f317f046", "salida": "'LCert.KR_5_6' depends on axioms: [propext, Classical.choice, Quot.sound, LCert.KR_5_6._native.native_decide.ax_1_1]", "fecha": "2026-12-23 12:35:42"}
+{"caso": "R_5_2_2", "cadical": "3.1.1", "ok": true, "cert_B": 12893457, "cert_sha256": "95e89b4f310e9e9a0544d2695a06fa68f2decfafd62d18e55bade8c13196b00d", "lean_s": 21.6, "olean_B": 12904752, "olean_sha256": "cf66e8879794baee51edd2dcfe09ec13897ae1bbc2f12fe384e3f6be92e7fe8c", "fuente_sha256": "c500440224d858dcca4cb536088e1c72e695d8ce20592c4582fba7d34c459137", "base": "a0642d744f3e76baa56c85f5128a621c5b7db2dfa1a897d69c899955f317f046", "salida": "'LCert.R_5_2_2' depends on axioms: [propext, Classical.choice, Quot.sound, LCert.R_5_2_2._native.native_decide.ax_1_1]", "fecha": "2026-12-23 12:35:47"}
+{"caso": "AB19_10", "cadical": "3.1.1", "ok": true, "cert_B": 13333459, "cert_sha256": "933e9285d44e99b887b4b864f0004518b4494ee59218fb7f5d3353842f5e09fb", "lean_s": 6.1, "olean_B": 13344408, "olean_sha256": "35f5072fb965ec5d5fa70c915987914089aaeb53014a8ff8bec35767d398a029", "fuente_sha256": "89e279f60bc5982ae6e819334b91651ddf79204d796f197952fa582e3b537918", "base": "766ddb601a9c6ee6c4ea19daa97c2891ad83e22358b262cce09adb335680b2af", "salida": "'LCert.AB19_10' depends on axioms: [propext, Classical.choice, Quot.sound, LCert.AB19_10._native.native_decide.ax_1_1]", "fecha": "2026-12-23 12:35:54"}
+{"caso": "V_4", "cadical": "3.1.1", "ok": true, "cert_B": 10086752, "cert_sha256": "658e77291551392527dd46e1352bb98574e9549543f6e51476775a11d4adff01", "lean_s": 16.8, "olean_B": 10097696, "olean_sha256": "6618c32d7922fe36b7d03b1791c464400da2a2d9180f364a28b29db493690a28", "fuente_sha256": "fb86ad634ee3d360a68a795acf7fe0ccf53b7f01d632271f430758806e3dfae1", "base": "766ddb601a9c6ee6c4ea19daa97c2891ad83e22358b262cce09adb335680b2af", "salida": "'LCert.V_4' depends on axioms: [propext, Classical.choice, Quot.sound, LCert.V_4._native.native_decide.ax_1_1]", "fecha": "2026-12-23 12:35:59"}
+{"caso": "R_4_2_1", "cadical": "3.1.1", "ok": true, "cert_B": 4847229, "cert_sha256": "d7939f5ec5d0fbd2b2cffc2fa840906335992464a70cb7eb66e9118977c88d80", "lean_s": 17.6, "olean_B": 4858504, "olean_sha256": "1164ebc685782638ce29ee0105e92f32cd52ccb71008910b27fbe7faab202803", "fuente_sha256": "b23c524be9408dc24ae90cc8dc0075ac2c750269e48d254fe696a39d356d6c60", "base": "a0642d744f3e76baa56c85f5128a621c5b7db2dfa1a897d69c899955f317f046", "salida": "'LCert.R_4_2_1' depends on axioms: [propext, Classical.choice, Quot.sound, LCert.R_4_2_1._native.native_decide.ax_1_1]", "fecha": "2026-12-23 12:36:11"}
+{"caso": "R_4_3_1", "cadical": "3.1.1", "ok": true, "cert_B": 2319017, "cert_sha256": "4f09c35f399d40cffcb7f7c6c55c67e3b91fbfc34e1fcc7f6d542ed910e1bd60", "lean_s": 22.1, "olean_B": 2330296, "olean_sha256": "3c8940f9898b5840773b805e51e0948579a26f426b2442038c8d9c3d0d7ae5dc", "fuente_sha256": "05e06ece78a38f0c6119a7cd32a67941e4e40f22d642928f91aa9f3c90284796", "base": "a0642d744f3e76baa56c85f5128a621c5b7db2dfa1a897d69c899955f317f046", "salida": "'LCert.R_4_3_1' depends on axioms: [propext, Classical.choice, Quot.sound, LCert.R_4_3_1._native.native_decide.ax_1_1]", "fecha": "2026-12-23 12:36:21"}
+{"caso": "KR_4_5", "cadical": "3.1.1", "ok": true, "cert_B": 1773766, "cert_sha256": "532566432bf37b2061433ab79683ee9f02ac0317404478fff1f58b4818196316", "lean_s": 19.1, "olean_B": 1784912, "olean_sha256": "669dd039dd8a107c96dc1bb10386f8c6f71e0771f5a72513ec7765944e8f1e84", "fuente_sha256": "dc07469ee983d1f18467e0de0919f485f7501fe6ecf641a19925a4c5343c6284", "base": "a0642d744f3e76baa56c85f5128a621c5b7db2dfa1a897d69c899955f317f046", "salida": "'LCert.KR_4_5' depends on axioms: [propext, Classical.choice, Quot.sound, LCert.KR_4_5._native.native_decide.ax_1_1]", "fecha": "2026-12-23 12:36:30"}
+{"caso": "KR_4_4", "cadical": "3.1.1", "ok": true, "cert_B": 1905418, "cert_sha256": "4ece19f87687b670b214b0e905ff7e57b84d7d8a1963443fe2d40ddd5a469959", "lean_s": 16.2, "olean_B": 1916432, "olean_sha256": "6bf06b8cd1acc6d78be6ff8a643cbd165eeea2aa3021ec2980c45a16c4105c4c", "fuente_sha256": "d8a46ada80416971b11ee8d64c1d3d358ef4ad3c6717357a6845eed971136729", "base": "a0642d744f3e76baa56c85f5128a621c5b7db2dfa1a897d69c899955f317f046", "salida": "'LCert.KR_4_4' depends on axioms: [propext, Classical.choice, Quot.sound, LCert.KR_4_4._native.native_decide.ax_1_1]", "fecha": "2026-12-23 12:36:37"}
+{"caso": "KR_4_6", "cadical": "3.1.1", "ok": true, "cert_B": 314659, "cert_sha256": "3b934dfe424001ff93d5f4e5ede954d365a0ae28b75d843b58a35a976e622839", "lean_s": 21.7, "olean_B": 325808, "olean_sha256": "aeaf2680a062351ae3fab07d3f495256cdf99f35f8f5ffaec43c332069f5e2aa", "fuente_sha256": "21d2068519a8934bbae59b0d3b0a4a3aea6c23f137b8a2eb93dc5f0f9206c163", "base": "a0642d744f3e76baa56c85f5128a621c5b7db2dfa1a897d69c899955f317f046", "salida": "'LCert.KR_4_6' depends on axioms: [propext, Classical.choice, Quot.sound, LCert.KR_4_6._native.native_decide.ax_1_1]", "fecha": "2026-12-23 12:36:52"}
+{"caso": "KR_3_5", "cadical": "3.1.1", "ok": true, "cert_B": 36264, "cert_sha256": "a599de69a15fbe8ba77cb2dd656a7e24d261f62e620252aa2ed560ef49e05b64", "lean_s": 16.1, "olean_B": 47552, "olean_sha256": "efbaaf8fd0b9f57b111f97cb94efa0f9b2865b28e8be12950c0749b6d1af4f99", "fuente_sha256": "04fd8b7c7be598d6179fbe3ef93976e5b2d1f3b9f2e45d8acb84776b220acdda", "base": "a0642d744f3e76baa56c85f5128a621c5b7db2dfa1a897d69c899955f317f046", "salida": "'LCert.KR_3_5' depends on axioms: [propext, Classical.choice, Quot.sound, LCert.KR_3_5._native.native_decide.ax_1_1]", "fecha": "2026-12-23 12:36:53"}
+{"caso": "V_3", "cadical": "3.1.1", "ok": true, "cert_B": 287874, "cert_sha256": "c9899d1517ae4e216e586d31af4e8b50af32297850c864013ab3885b07e736ae", "lean_s": 13.4, "olean_B": 298952, "olean_sha256": "0cf447f293924746878a628254028b813281adb65a20fba6ce8ab776c7fe46ab", "fuente_sha256": "a73ef7abbe830c48300e073ab998d03c91ac1ca16144286c6a85f0077844f778", "base": "766ddb601a9c6ee6c4ea19daa97c2891ad83e22358b262cce09adb335680b2af", "salida": "'LCert.V_3' depends on axioms: [propext, Classical.choice, Quot.sound, LCert.V_3._native.native_decide.ax_1_1]", "fecha": "2026-12-23 12:37:06"}
+{"caso": "KR_3_6", "cadical": "3.1.1", "ok": true, "cert_B": 11281, "cert_sha256": "ee45c9b69ec80d7d280ff3ccdaa42d633324ee13eae59f15e39e01ba0259d2a6", "lean_s": 18.7, "olean_B": 22568, "olean_sha256": "abd95c47a802fdebe8fea5795ec532d6041398f5717141acc4cb8076928b4add", "fuente_sha256": "ee30f07efe8a03adb4f0be0a03768e966e95abb03ba2b5afcc51b587c235f911", "base": "a0642d744f3e76baa56c85f5128a621c5b7db2dfa1a897d69c899955f317f046", "salida": "'LCert.KR_3_6' depends on axioms: [propext, Classical.choice, Quot.sound, LCert.KR_3_6._native.native_decide.ax_1_1]", "fecha": "2026-12-23 12:37:11"}
+{"caso": "KR_3_4", "cadical": "3.1.1", "ok": true, "cert_B": 156147, "cert_sha256": "9c46e2b211b09e14fc5ae4a9105f85b906dc1d47f943b75dfdc4851d9d7ac2c5", "lean_s": 13.3, "olean_B": 167296, "olean_sha256": "52262b8d8522b16d21805020af37ea19678df99ca40b54121c940dc5a7a3d022", "fuente_sha256": "1eab4711c37eeca9c4d2114a50e76ee5028c9ac66bd90c412d0dd2b4b1ff23b8", "base": "a0642d744f3e76baa56c85f5128a621c5b7db2dfa1a897d69c899955f317f046", "salida": "'LCert.KR_3_4' depends on axioms: [propext, Classical.choice, Quot.sound, LCert.KR_3_4._native.native_decide.ax_1_1]", "fecha": "2026-12-23 12:37:20"}
+{"caso": "R_3_1_1", "cadical": "3.1.1", "ok": true, "cert_B": 259225, "cert_sha256": "2ab90ea9beb98e73bdc567db9301b0aaf7fbaeba0fe3588d60e7000723c58e9d", "lean_s": 12.7, "olean_B": 270504, "olean_sha256": "fadd38ac686174510a093cc1ea3e3fdccf0d1c40c5e3a8ddcd958c6984a0ac7b", "fuente_sha256": "ac44193af98d777faa5bf62c4a8d16c970b678dd179f5fb44a4462c895f2fced", "base": "a0642d744f3e76baa56c85f5128a621c5b7db2dfa1a897d69c899955f317f046", "salida": "'LCert.R_3_1_1' depends on axioms: [propext, Classical.choice, Quot.sound, LCert.R_3_1_1._native.native_decide.ax_1_1]", "fecha": "2026-12-23 12:37:23"}
+{"caso": "R_3_2_1", "cadical": "3.1.1", "ok": true, "cert_B": 199508, "cert_sha256": "4fc7f443bd3df3096f7da359390e4bbaf71441396fa3fe620401d45dd51f0ab9", "lean_s": 15.0, "olean_B": 210920, "olean_sha256": "e2306cb0f60e18046c505621bbb60cdf7db7b938b94c006c8ab65d54306fe887", "fuente_sha256": "d688b2256bff6cd6c0af62eb5be067cedabcfa305d4b24a9b5ee67fb7140bf2a", "base": "a0642d744f3e76baa56c85f5128a621c5b7db2dfa1a897d69c899955f317f046", "salida": "'LCert.R_3_2_1' depends on axioms: [propext, Classical.choice, Quot.sound, LCert.R_3_2_1._native.native_decide.ax_1_1]", "fecha": "2026-12-23 12:37:35"}
+{"caso": "R_3_3_1", "cadical": "3.1.1", "ok": true, "cert_B": 30197, "cert_sha256": "73090743e01284ef0d1f9ec91cf77742c65e91a23912fa87392d3aa92915658f", "lean_s": 16.9, "olean_B": 41472, "olean_sha256": "2638cd6b220fdc8ff17f2c10349c79dd120b99372fbaacfc9b423935f703b93f", "fuente_sha256": "d705957e4dea46d0c40761e9712bb35d7818d9bc2c1f2ffee7c897b5f2dd26ec", "base": "a0642d744f3e76baa56c85f5128a621c5b7db2dfa1a897d69c899955f317f046", "salida": "'LCert.R_3_3_1' depends on axioms: [propext, Classical.choice, Quot.sound, LCert.R_3_3_1._native.native_decide.ax_1_1]", "fecha": "2026-12-23 12:37:40"}
+FÓRMULAS EN LEAN: 50 de 50
++ lake env lean --root=r24/leanL -o PROYECTO/.lake/build/lib/lean/ES7/TerminalSame22.olean r24/leanL/ES7/TerminalSame22.lean
+'ES7.terminal_same22' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean --root=r24/leanL -o PROYECTO/.lake/build/lib/lean/ES7/Split45.olean r24/leanL/ES7/Split45.lean
+r24/leanL/ES7/Split45.lean:57:39: warning: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+r24/leanL/ES7/Split45.lean:58:39: warning: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+r24/leanL/ES7/Split45.lean:203:69: warning: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+r24/leanL/ES7/Split45.lean:268:69: warning: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'ES7.Frame.Ctx.deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES7.Frame.Ctx.pne' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean --root=r24/leanL -o PROYECTO/.lake/build/lib/lean/ES7/Regla.olean r24/leanL/ES7/Regla.lean
++ lake env lean --root=r24/leanL -o PROYECTO/.lake/build/lib/lean/ES7/Kept44.olean r24/leanL/ES7/Kept44.lean
+r24/leanL/ES7/Kept44.lean:153:55: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+r24/leanL/ES7/Kept44.lean:154:47: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
++ lake env lean --root=r24/leanL -o PROYECTO/.lake/build/lib/lean/ES7/Reflect45.olean r24/leanL/ES7/Reflect45.lean
++ lake env lean --root=r24/leanL -o PROYECTO/.lake/build/lib/lean/ES7/Main45.olean r24/leanL/ES7/Main45.lean
+'ES7.Frame.Ctx.kept44' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean --root=r24/leanL -o PROYECTO/.lake/build/lib/lean/ES7/SelF.olean r24/leanL/ES7/SelF.lean
++ lake env lean --root=r24/leanL -o PROYECTO/.lake/build/lib/lean/ES7/SelFPoints.olean r24/leanL/ES7/SelFPoints.lean
++ lake env lean --root=r24/leanL -o PROYECTO/.lake/build/lib/lean/ES7/SelFRead.olean r24/leanL/ES7/SelFRead.lean
++ lake env lean --root=r24/leanL -o PROYECTO/.lake/build/lib/lean/ES7/SelFFirst.olean r24/leanL/ES7/SelFFirst.lean
+r24/leanL/ES7/SelFFirst.lean:83:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+r24/leanL/ES7/SelFFirst.lean:91:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+r24/leanL/ES7/SelFFirst.lean:116:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+r24/leanL/ES7/SelFFirst.lean:123:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+r24/leanL/ES7/SelFFirst.lean:154:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+r24/leanL/ES7/SelFFirst.lean:155:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+r24/leanL/ES7/SelFFirst.lean:381:6: warning: `List.take_succ` has been deprecated: Use `List.take_add_one` instead
+
+Hint: Replace the deprecated name:
+  List.take_s̵u̵c̵c̵a̲d̲d̲_̲o̲n̲e̲
+r24/leanL/ES7/SelFFirst.lean:384:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+r24/leanL/ES7/SelFFirst.lean:385:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+r24/leanL/ES7/SelFFirst.lean:408:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+r24/leanL/ES7/SelFFirst.lean:414:12: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+r24/leanL/ES7/SelFFirst.lean:419:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+r24/leanL/ES7/SelFFirst.lean:660:4: warning: Unused tactic linter: `change reads (val D) (signs3 [i, j, k])` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
++ lake env lean --root=r24/leanL -o PROYECTO/.lake/build/lib/lean/ES7/SelFRealise.olean r24/leanL/ES7/SelFRealise.lean
+'ES7.SelF.realise' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean --root=r24/leanL -o PROYECTO/.lake/build/lib/lean/ES7/SelFMake.olean r24/leanL/ES7/SelFMake.lean
+r24/leanL/ES7/SelFMake.lean:295:19: warning: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'ES7.Build.sel' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean --root=r24/leanL -o PROYECTO/.lake/build/lib/lean/ES7/SelR.olean r24/leanL/ES7/SelR.lean
+'ES7.Build.realiseR' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean --root=r24/leanL -o PROYECTO/.lake/build/lib/lean/ES7/PassXY.olean r24/leanL/ES7/PassXY.lean
+'ES7.pass_bound_xy' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean --root=r24/leanL -o PROYECTO/.lake/build/lib/lean/ES7/Refs69.olean r24/leanL/ES7/Refs69.lean
+r24/leanL/ES7/Refs69.lean:290:59: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+r24/leanL/ES7/Refs69.lean:443:24: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+r24/leanL/ES7/Refs69.lean:445:22: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+'ES7.Formulas69.refs' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean --root=r24/leanL -o PROYECTO/.lake/build/lib/lean/ES7/Final69.olean r24/leanL/ES7/Final69.lean
+'ES7.seven_of_symbolic_69' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean --root=r24/leanG -o CARPETA/lean/AuditG.olean r24/leanG/ES7/AuditG.lean
++ lake env lean --root=r24/leanL -o PROYECTO/.lake/build/lib/lean/Kept69All.olean r24/leanL/Kept69All.lean
+'ES7.formulas69' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ KCert.M23_10._native.native_decide.ax_1_1,
+ KCert.M23_11._native.native_decide.ax_1_1,
+ KCert.M23_3._native.native_decide.ax_1_1,
+ KCert.M23_4._native.native_decide.ax_1_1,
+ KCert.M23_5._native.native_decide.ax_1_1,
+ KCert.M23_6._native.native_decide.ax_1_1,
+ KCert.M23_7._native.native_decide.ax_1_1,
+ KCert.M23_8._native.native_decide.ax_1_1,
+ KCert.M23_9._native.native_decide.ax_1_1,
+ KCert.S20_0._native.native_decide.ax_1_1,
+ LCert.AB19_10._native.native_decide.ax_1_1,
+ LCert.Dc11_12._native.native_decide.ax_1_1,
+ LCert.Dc12_11._native.native_decide.ax_1_1,
+ LCert.Dt11_12._native.native_decide.ax_1_1,
+ LCert.Dt12_11._native.native_decide.ax_1_1,
+ LCert.KR_3_4._native.native_decide.ax_1_1,
+ LCert.KR_3_5._native.native_decide.ax_1_1,
+ LCert.KR_3_6._native.native_decide.ax_1_1,
+ LCert.KR_4_4._native.native_decide.ax_1_1,
+ LCert.KR_4_5._native.native_decide.ax_1_1,
+ LCert.KR_4_6._native.native_decide.ax_1_1,
+ LCert.KR_5_4._native.native_decide.ax_1_1,
+ LCert.KR_5_5._native.native_decide.ax_1_1,
+ LCert.KR_5_6._native.native_decide.ax_1_1,
+ LCert.KR_6_5._native.native_decide.ax_1_1,
+ LCert.KR_6_6._native.native_decide.ax_1_1,
+ LCert.KR_7_6._native.native_decide.ax_1_1,
+ LCert.R_10_5_4._native.native_decide.ax_1_1,
+ LCert.R_10_6_3._native.native_decide.ax_1_1,
+ LCert.R_11_5_5._native.native_decide.ax_1_1,
+ LCert.R_11_6_4._native.native_decide.ax_1_1,
+ LCert.R_3_1_1._native.native_decide.ax_1_1,
+ LCert.R_3_2_1._native.native_decide.ax_1_1,
+ LCert.R_3_3_1._native.native_decide.ax_1_1,
+ LCert.R_4_2_1._native.native_decide.ax_1_1,
+ LCert.R_4_3_1._native.native_decide.ax_1_1,
+ LCert.R_5_2_2._native.native_decide.ax_1_1,
+ LCert.R_5_3_1._native.native_decide.ax_1_1,
+ LCert.R_6_3_2._native.native_decide.ax_1_1,
+ LCert.R_6_4_1._native.native_decide.ax_1_1,
+ LCert.R_7_3_3._native.native_decide.ax_1_1,
+ LCert.R_7_4_2._native.native_decide.ax_1_1,
+ LCert.R_7_5_1._native.native_decide.ax_1_1,
+ LCert.R_8_4_3._native.native_decide.ax_1_1,
+ LCert.R_8_5_2._native.native_decide.ax_1_1,
+ LCert.R_8_6_1._native.native_decide.ax_1_1,
+ LCert.R_9_4_4._native.native_decide.ax_1_1,
+ LCert.R_9_5_3._native.native_decide.ax_1_1,
+ LCert.R_9_6_2._native.native_decide.ax_1_1,
+ LCert.V_3._native.native_decide.ax_1_1,
+ LCert.V_4._native.native_decide.ax_1_1]
++ lake env lean --root=r24/leanL -o PROYECTO/.lake/build/lib/lean/Final69N.olean r24/leanL/Final69N.lean
+ES7.erdos_szekeres_seven_69N : ∀ (S : Finset (ℝ × ℝ)),
+  69 ≤ S.card →
+    (∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, a ≠ b → a ≠ c → b ≠ c → (b.1 - a.1) * (c.2 - a.2) - (b.2 - a.2) * (c.1 - a.1) ≠ 0) →
+      ∃ T ⊆ S, T.card = 7 ∧ ConvexIndependent ℝ fun x => ↑x
+ES7.erdos_szekeres_seven_69N: propext, Classical.choice, Quot.sound y 213 evaluaciones nativas (151 de GenG.checkS, 1 de NativeRUP.check, 52 de Sym.check, 9 de Sym.checkL), con 213 fórmulas distintas
+COTA 69, VERSIÓN LIGERA: COMPILADA (213 evaluaciones nativas)
++ lake env leanchecker -v Sym
+replaying Sym
++ lake env leanchecker -v SymL
+replaying SymL
++ lake env leanchecker -v GenM
+replaying GenM
++ lake env leanchecker -v GenA
+replaying GenA
++ lake env leanchecker -v GenD
+replaying GenD
++ lake env leanchecker -v GenF
+replaying GenF
++ lake env leanchecker -v GenR
+replaying GenR
++ lake env leanchecker -v ES7.TerminalSame22
+replaying ES7.TerminalSame22
++ lake env leanchecker -v ES7.Split45
+replaying ES7.Split45
++ lake env leanchecker -v ES7.Regla
+replaying ES7.Regla
++ lake env leanchecker -v ES7.Kept44
+replaying ES7.Kept44
++ lake env leanchecker -v ES7.Reflect45
+replaying ES7.Reflect45
++ lake env leanchecker -v ES7.Main45
+replaying ES7.Main45
++ lake env leanchecker -v ES7.SelF
+replaying ES7.SelF
++ lake env leanchecker -v ES7.SelFPoints
+replaying ES7.SelFPoints
++ lake env leanchecker -v ES7.SelFRead
+replaying ES7.SelFRead
++ lake env leanchecker -v ES7.SelFFirst
+replaying ES7.SelFFirst
++ lake env leanchecker -v ES7.SelFRealise
+replaying ES7.SelFRealise
++ lake env leanchecker -v ES7.SelFMake
+replaying ES7.SelFMake
++ lake env leanchecker -v ES7.SelR
+replaying ES7.SelR
++ lake env leanchecker -v ES7.PassXY
+replaying ES7.PassXY
++ lake env leanchecker -v ES7.Refs69
+replaying ES7.Refs69
++ lake env leanchecker -v ES7.Final69
+replaying ES7.Final69
++ lake env leanchecker -v LCert.R_7_4_2_p0
+replaying LCert.R_7_4_2_p0
++ lake env leanchecker -v LCert.R_7_4_2_p1
+replaying LCert.R_7_4_2_p1
++ lake env leanchecker -v LCert.R_7_5_1_p0
+replaying LCert.R_7_5_1_p0
++ lake env leanchecker -v LCert.R_7_5_1_p1
+replaying LCert.R_7_5_1_p1
++ lake env leanchecker -v LCert.R_8_4_3_p0
+replaying LCert.R_8_4_3_p0
++ lake env leanchecker -v LCert.R_8_4_3_p1
+replaying LCert.R_8_4_3_p1
++ lake env leanchecker -v LCert.R_8_5_2_p0
+replaying LCert.R_8_5_2_p0
++ lake env leanchecker -v LCert.R_8_5_2_p1
+replaying LCert.R_8_5_2_p1
++ lake env leanchecker -v LCert.R_8_5_2_p2
+replaying LCert.R_8_5_2_p2
++ lake env leanchecker -v LCert.AB19_10
+replaying LCert.AB19_10
++ lake env leanchecker -v LCert.V_3
+replaying LCert.V_3
++ lake env leanchecker -v LCert.V_4
+replaying LCert.V_4
++ lake env leanchecker -v LCert.S23_3
+replaying LCert.S23_3
++ lake env leanchecker -v LCert.S23_4
+replaying LCert.S23_4
++ lake env leanchecker -v LCert.S23_5
+replaying LCert.S23_5
++ lake env leanchecker -v LCert.S23_6
+replaying LCert.S23_6
++ lake env leanchecker -v LCert.S23_7
+replaying LCert.S23_7
++ lake env leanchecker -v LCert.S23_8
+replaying LCert.S23_8
++ lake env leanchecker -v LCert.S23_9
+replaying LCert.S23_9
++ lake env leanchecker -v LCert.S23_10
+replaying LCert.S23_10
++ lake env leanchecker -v LCert.S23_11
+replaying LCert.S23_11
++ lake env leanchecker -v LCert.KR_3_4
+replaying LCert.KR_3_4
++ lake env leanchecker -v LCert.KR_4_4
+replaying LCert.KR_4_4
++ lake env leanchecker -v LCert.KR_5_4
+replaying LCert.KR_5_4
++ lake env leanchecker -v LCert.KR_3_5
+replaying LCert.KR_3_5
++ lake env leanchecker -v LCert.KR_4_5
+replaying LCert.KR_4_5
++ lake env leanchecker -v LCert.KR_5_5
+replaying LCert.KR_5_5
++ lake env leanchecker -v LCert.KR_6_5
+replaying LCert.KR_6_5
++ lake env leanchecker -v LCert.KR_3_6
+replaying LCert.KR_3_6
++ lake env leanchecker -v LCert.KR_4_6
+replaying LCert.KR_4_6
++ lake env leanchecker -v LCert.KR_5_6
+replaying LCert.KR_5_6
++ lake env leanchecker -v LCert.KR_6_6
+replaying LCert.KR_6_6
++ lake env leanchecker -v LCert.KR_7_6
+replaying LCert.KR_7_6
++ lake env leanchecker -v LCert.R_3_1_1
+replaying LCert.R_3_1_1
++ lake env leanchecker -v LCert.R_3_2_1
+replaying LCert.R_3_2_1
++ lake env leanchecker -v LCert.R_3_3_1
+replaying LCert.R_3_3_1
++ lake env leanchecker -v LCert.R_4_2_1
+replaying LCert.R_4_2_1
++ lake env leanchecker -v LCert.R_4_3_1
+replaying LCert.R_4_3_1
++ lake env leanchecker -v LCert.R_5_2_2
+replaying LCert.R_5_2_2
++ lake env leanchecker -v LCert.R_5_3_1
+replaying LCert.R_5_3_1
++ lake env leanchecker -v LCert.R_6_3_2
+replaying LCert.R_6_3_2
++ lake env leanchecker -v LCert.R_6_4_1
+replaying LCert.R_6_4_1
++ lake env leanchecker -v LCert.R_7_3_3
+replaying LCert.R_7_3_3
++ lake env leanchecker -v LCert.R_7_4_2
+replaying LCert.R_7_4_2
++ lake env leanchecker -v LCert.R_7_5_1
+replaying LCert.R_7_5_1
++ lake env leanchecker -v LCert.R_8_4_3
+replaying LCert.R_8_4_3
++ lake env leanchecker -v LCert.R_8_5_2
+replaying LCert.R_8_5_2
++ lake env leanchecker -v LCert.R_8_6_1
+replaying LCert.R_8_6_1
++ lake env leanchecker -v LCert.R_9_4_4
+replaying LCert.R_9_4_4
++ lake env leanchecker -v LCert.R_9_5_3
+replaying LCert.R_9_5_3
++ lake env leanchecker -v LCert.R_9_6_2
+replaying LCert.R_9_6_2
++ lake env leanchecker -v LCert.R_10_5_4
+replaying LCert.R_10_5_4
++ lake env leanchecker -v LCert.R_10_6_3
+replaying LCert.R_10_6_3
++ lake env leanchecker -v LCert.R_11_5_5
+replaying LCert.R_11_5_5
++ lake env leanchecker -v LCert.R_11_6_4
+replaying LCert.R_11_6_4
++ lake env leanchecker -v LCert.Dc11_12
+replaying LCert.Dc11_12
++ lake env leanchecker -v LCert.Dt11_12
+replaying LCert.Dt11_12
++ lake env leanchecker -v LCert.Dc12_11
+replaying LCert.Dc12_11
++ lake env leanchecker -v LCert.Dt12_11
+replaying LCert.Dt12_11
++ lake env leanchecker -v KCert.S20_0
+replaying KCert.S20_0
++ lake env leanchecker -v KCert.Y0_12
+replaying KCert.Y0_12
++ lake env leanchecker -v KCert.M23_3
+replaying KCert.M23_3
++ lake env leanchecker -v KCert.M23_4
+replaying KCert.M23_4
++ lake env leanchecker -v KCert.M23_5
+replaying KCert.M23_5
++ lake env leanchecker -v KCert.M23_6
+replaying KCert.M23_6
++ lake env leanchecker -v KCert.M23_7
+replaying KCert.M23_7
++ lake env leanchecker -v KCert.M23_8
+replaying KCert.M23_8
++ lake env leanchecker -v KCert.M23_9
+replaying KCert.M23_9
++ lake env leanchecker -v KCert.M23_10
+replaying KCert.M23_10
++ lake env leanchecker -v KCert.M23_11
+replaying KCert.M23_11
++ lake env leanchecker -v Kept69All
+replaying Kept69All
++ lake env leanchecker -v All151
+replaying All151
++ lake env leanchecker -v GCert.T24
+replaying GCert.T24
++ lake env leanchecker -v ES7.TerminalN
+replaying ES7.TerminalN
++ lake env leanchecker -v Final69N
+replaying Final69N
+LEANCHECKER: SIN ERRORES
++ lake env lean --root=r24/genG -c CARPETA/lean/GenG.c r24/genG/GenG.lean
++ lake env lean --root=r24/genG -c CARPETA/lean/CheckG.c r24/genG/CheckG.lean
++ lake env lean --load-dynlib=CARPETA/lean/libL.so --load-dynlib=CARPETA/lean/libCheckG.so CARPETA/lean/Repetir69.lean
+ES7.erdos_szekeres_seven_69N: repetidas 213 evaluaciones nativas; todas dan true

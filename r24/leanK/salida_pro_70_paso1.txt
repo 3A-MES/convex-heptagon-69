@@ -1,0 +1,74 @@
++ lake env lean --root=r24/genM -o PROYECTO/.lake/build/lib/lean/Sym.olean -c CARPETA70/lean/Sym.c r24/genM/Sym.lean
++ lake env lean --root=r24/genM -o PROYECTO/.lake/build/lib/lean/SymL.olean -c CARPETA70/lean/SymL.c r24/genM/SymL.lean
+'Sym.checkL_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean --root=r24/genM -o PROYECTO/.lake/build/lib/lean/GenM.olean -c CARPETA70/lean/GenM.c r24/genM/GenM.lean
++ lake env lean --root=r24/genM -o PROYECTO/.lake/build/lib/lean/GenA.olean -c CARPETA70/lean/GenA.c r24/genM/GenA.lean
++ lake env lean --root=r24/genM -o PROYECTO/.lake/build/lib/lean/GenD.olean -c CARPETA70/lean/GenD.c r24/genM/GenD.lean
++ lake env lean --root=r24/genM -o PROYECTO/.lake/build/lib/lean/ExportM.olean -c CARPETA70/lean/ExportM.c r24/genM/ExportM.lean
++ LEAN107/lean-4.35.0-darwin_aarch64/bin/leanc -o CARPETA70/lean/exportm.nuevo -O2 CARPETA70/lean/Sym.c CARPETA70/lean/GenM.c CARPETA70/lean/GenA.c CARPETA70/lean/GenD.c CARPETA70/lean/ExportM.c
+biblioteca nativa: sí
++ cc -o CARPETA70/lean/empaquetar_lrat.nuevo -O2 r24/genG/empaquetar_lrat.c
+r24/genG/empaquetar_lrat.c:25:30: warning: while loop has empty body [-Wempty-body]
+   25 |     if(t=='d'){ while(rd(&p)); continue; }
+      |                              ^
+r24/genG/empaquetar_lrat.c:25:30: note: put the semicolon on a separate line to silence this warning
+r24/genG/empaquetar_lrat.c:29:60: warning: while loop has empty body [-Wempty-body]
+   29 |     off[n++]=s-b; int l=0; while(rd(&p)) l++; while(rd(&p)); if(!l) fin=1; }
+      |                                                            ^
+r24/genG/empaquetar_lrat.c:29:60: note: put the semicolon on a separate line to silence this warning
+r24/genG/empaquetar_lrat.c:35:18: warning: while loop has empty body [-Wempty-body]
+   35 |     while(rd(&p)); uint64_t h; while((h=rd(&p))){ if(h&1) die("pista negativa (RAT)"); h>>=1; if(h>=id) die("pista hacia adelante"); hn++; if(!last[h]) last[h]=i+1; } }
+      |                  ^
+r24/genG/empaquetar_lrat.c:35:18: note: put the semicolon on a separate line to silence this warning
+3 warnings generated.
++ cc -o CARPETA70/lean/partir_cert.nuevo -O2 r24/genM/partir_cert.c
+{"caso": "M23_6", "cadical": "3.1.1", "ok": true, "variables": 36335, "clausulas": 1658738, "sha256": "433f57d15df0793c2a72d9e4a18a77a7b9a55c3c2732c37a5d44cf0d8cece4eb", "codigo": 20, "solver_s": 469.8, "prueba_B": 385443471, "empaquetar": "lemas 761650 de 3526307; pistas 44029113; bytes 189940755", "cert_B": 189940755, "cert_sha256": "8558fda2c802b52ac708b7edb2e4e369e3c0ac293f07cb970caaa35890d2773a", "fecha": "2026-12-23 22:15:35"}
+{"caso": "S20_0", "cadical": "3.1.1", "ok": true, "variables": 8775, "clausulas": 171030, "sha256": "65fced68a968b245c9480abaeaf78383e9e83c1829c27880f5af8c14be641dd7", "codigo": 20, "solver_s": 0.1, "prueba_B": 3268668, "empaquetar": "lemas 79 de 119135; pistas 226; bytes 1019", "cert_B": 1019, "cert_sha256": "1515dc1f2bab71e0fc2499b9b4fd1cdd10f2197aa8c0beba81427f3a4467168a", "fecha": "2026-12-23 22:15:35"}
+{"caso": "S24_4", "cadical": "3.1.1", "ok": true, "variables": 16839, "clausulas": 498535, "sha256": "f29d4239ff8e9ab44d67c10e57643d209c2604208fa6a398f20cbeb5ac260050", "codigo": 20, "solver_s": 0.1, "prueba_B": 9394430, "empaquetar": "lemas 85 de 345211; pistas 243; bytes 1237", "cert_B": 1237, "cert_sha256": "8cd867e13785cf5b0610164d52f6626eac047b0012ed19de2a63656b27d99b3f", "fecha": "2026-12-23 22:15:36"}
+{"caso": "S24_5", "cadical": "3.1.1", "ok": true, "variables": 19399, "clausulas": 606947, "sha256": "5af1ea120461e95a265e7fb7819e0d45420e4b7c21754472fc4e3bcd41f77498", "codigo": 20, "solver_s": 0.4, "prueba_B": 6391946, "empaquetar": "lemas 1985 de 241975; pistas 26051; bytes 109073", "cert_B": 109073, "cert_sha256": "e7cc2c711185490b52412a78b853effdef8186cd3fe4623b716be90baad262fc", "fecha": "2026-12-23 22:15:37"}
+{"caso": "S24_6", "cadical": "3.1.1", "ok": true, "variables": 21889, "clausulas": 725877, "sha256": "ffdf1118bf6dcb83400a0f07c605c45f6c52cfce72530bb6274f16f30c0a3467", "codigo": 20, "solver_s": 2.4, "prueba_B": 24548365, "empaquetar": "lemas 12145 de 805014; pistas 223367; bytes 984027", "cert_B": 984027, "cert_sha256": "bdebc526b524ee563c8d80c8601807c347140a97ebf8ca64868b5860057f09b8", "fecha": "2026-12-23 22:15:40"}
+{"caso": "S24_7", "cadical": "3.1.1", "ok": true, "variables": 24522, "clausulas": 856619, "sha256": "6c3514070530e61b4dd0b4c37f6f92a83a8f977ba53538228a3d8513862d4608", "codigo": 20, "solver_s": 9.6, "prueba_B": 29831570, "empaquetar": "lemas 36699 de 842511; pistas 950779; bytes 3948120", "cert_B": 3948120, "cert_sha256": "615ed4e80782eebba940ed2fd10efce1f6fec35275f0a03c68a5c2931a9d0d53", "fecha": "2026-12-23 22:15:50"}
+{"caso": "S24_8", "cadical": "3.1.1", "ok": true, "variables": 27301, "clausulas": 999693, "sha256": "922a31731561801dba9c3e5df467579132a5137154943a1e828eae3caaeab80d", "codigo": 20, "solver_s": 30.9, "prueba_B": 54687013, "empaquetar": "lemas 100077 de 1277698; pistas 3196072; bytes 12741720", "cert_B": 12741720, "cert_sha256": "1a5120814aba0d830ec5bc18ebb082cdfe51ac5df204d8782d375d3384f8c53f", "fecha": "2026-12-23 22:16:22"}
+{"caso": "S24_9", "cadical": "3.1.1", "ok": true, "variables": 30229, "clausulas": 1155626, "sha256": "55e54442d9504a87f0f1a1a8369f753d9f4dd164f2e54385eb61fa56c11f7aeb", "codigo": 20, "solver_s": 48.8, "prueba_B": 76769976, "empaquetar": "lemas 158443 de 1657818; pistas 4991160; bytes 19878386", "cert_B": 19878386, "cert_sha256": "3a0c9512eebd7db652cb7cdba62dafec31a4179c803b19c4341970c9e2592220", "fecha": "2026-12-23 22:17:12"}
+{"caso": "S24_10", "cadical": "3.1.1", "ok": true, "variables": 33309, "clausulas": 1324952, "sha256": "f47337d7752eeb138ca0722cebd0ed74648c62af214c3a2372a7bc19fb812f0e", "codigo": 20, "solver_s": 43.5, "prueba_B": 77906230, "empaquetar": "lemas 145354 de 1787585; pistas 4320621; bytes 17150425", "cert_B": 17150425, "cert_sha256": "ac9839d817c950f78cdfc62f4c89403e1e691b1ebdfd9c7f72e3a16980d19237", "fecha": "2026-12-23 22:17:56"}
+{"caso": "S24_11", "cadical": "3.1.1", "ok": true, "variables": 36544, "clausulas": 1508212, "sha256": "0f934ef85854de44c29a6ccf13f1c727b7d78de1939539537f51c2684563a964", "codigo": 20, "solver_s": 18.1, "prueba_B": 62045794, "empaquetar": "lemas 65710 de 1758918; pistas 1528619; bytes 6215815", "cert_B": 6215815, "cert_sha256": "20dffd75c2ba3ab385d878ec5912129c8e890f612b541595b808b63479dca7d6", "fecha": "2026-12-23 22:18:16"}
+{"caso": "Y0_12", "cadical": "3.1.1", "ok": true, "variables": 6815, "clausulas": 109024, "sha256": "7b35756e40aad75a7d241b0eccb8d99c49c5f788dc0b60a2f2c58b021860d452", "codigo": 20, "solver_s": 0.0, "prueba_B": 156345, "empaquetar": "lemas 391 de 5940; pistas 8687; bytes 29124", "cert_B": 29124, "cert_sha256": "c568d0c4098ed59cb3f95c7f0696d0b8fb38433db0b9a9e593b7d2e6ee6163ec", "fecha": "2026-12-23 22:18:16"}
+{"caso": "C23_4", "cadical": "3.1.1", "ok": true, "variables": 29167, "clausulas": 1188070, "sha256": "b0c4cd37510370c6e88251ade300726a5a2fcb3a3670b2ea6e23e0407e2684b3", "codigo": 20, "solver_s": 8.1, "prueba_B": 36418812, "empaquetar": "lemas 23372 de 1097847; pistas 577064; bytes 2358325", "cert_B": 2358325, "cert_sha256": "14c5ad96e3bfbe529b104a417c1bd7f933b4c5ce3b671dad71126dc3d4e262f4", "fecha": "2026-12-23 22:18:25"}
+{"caso": "C23_5", "cadical": "3.1.1", "ok": true, "variables": 36326, "clausulas": 1645404, "sha256": "3b3da698f894f8513da3ca0b7a09c2768e3de97980de749c4605aa19e0d5f57c", "codigo": 20, "solver_s": 102.7, "prueba_B": 123943646, "empaquetar": "lemas 186114 de 2575418; pistas 7079738; bytes 28984313", "cert_B": 28984313, "cert_sha256": "d3016cd5863d7aedf4a43f91617a440ad6c42ad1ba7963c0aaf648ec366a979d", "fecha": "2026-12-23 22:20:09"}
+{"caso": "C23_6", "cadical": "3.1.1", "ok": true, "variables": 44428, "clausulas": 2206125, "sha256": "2dcb65058915420780aadf3dc3b03c5ef611768d0835ea1a470d87bbf842b40f", "codigo": 20, "solver_s": 711.7, "prueba_B": 450077321, "empaquetar": "lemas 866435 de 4280868; pistas 48371980; bytes 211403712", "cert_B": 211403712, "cert_sha256": "7a90365eabaefa634f2e8e433ceef69f9b71acac72e4b721e3b45514672acc4a", "fecha": "2026-12-23 22:32:04"}
+{"caso": "M23_3", "cadical": "3.1.1", "ok": true, "variables": 25805, "clausulas": 1007720, "sha256": "83b3bb1af183ddc5f0614326d7a68e75dd17ea6f2d00b4c95b7247ebed5c545b", "codigo": 20, "solver_s": 0.6, "prueba_B": 21278473, "empaquetar": "lemas 1929 de 734841; pistas 10796; bytes 50513", "cert_B": 50513, "cert_sha256": "4edd345cb1b8ef54ba6f559c27cbd2a723ee8de2d0e08b2eca2f16486b479da1", "fecha": "2026-12-23 22:32:06"}
+{"caso": "M23_4", "cadical": "3.1.1", "ok": true, "variables": 29289, "clausulas": 1207751, "sha256": "621809f5c91fa078737664940f863c80514804434d82a063c2ceb5cc195875fa", "codigo": 20, "solver_s": 6.1, "prueba_B": 41418464, "empaquetar": "lemas 15290 de 1279598; pistas 413118; bytes 1750288", "cert_B": 1750288, "cert_sha256": "70a50ae23cbb7cb4a93907488bd4f2bb75278f80c005ca93c7c01da175a089fe", "fecha": "2026-12-23 22:32:13"}
+{"caso": "M23_5", "cadical": "3.1.1", "ok": true, "variables": 32728, "clausulas": 1424296, "sha256": "a4237eaaa3f1be0e8d00fb66d4274c18ae419f4aac4c6ab15c04c4e005cab2de", "codigo": 20, "solver_s": 68.5, "prueba_B": 100187218, "empaquetar": "lemas 145164 de 2096635; pistas 6030666; bytes 24604418", "cert_B": 24604418, "cert_sha256": "a9aa0766f565681f7aab5aab65afdd8cb0402449ea98069119018d10830ba53b", "fecha": "2026-12-23 22:33:23"}
+{"caso": "Dc12_12", "cadical": "3.1.1", "ok": true, "variables": 30767, "clausulas": 1630039, "sha256": "e05cd9047bc8217e985b4bb495bfea51b99f835c9d29ee1c397c736acc52bcad", "codigo": 20, "solver_s": 212.9, "prueba_B": 121830087, "empaquetar": "lemas 280349 de 1005147; pistas 16145184; bytes 69962621", "cert_B": 69962621, "cert_sha256": "a553c7963fb2a1d59781e7b31e64e4d6be30610af78b651bf284be919bf58221", "fecha": "2026-12-23 22:36:57"}
+{"caso": "Dt12_12", "cadical": "3.1.1", "ok": true, "variables": 30842, "clausulas": 1638125, "sha256": "ba0ffa4b9a582fae5ba045c806d6a0ce927dd9cdc1f474781d04451ff8c2c648", "codigo": 20, "solver_s": 119.6, "prueba_B": 77954150, "empaquetar": "lemas 182284 de 792076; pistas 8878909; bytes 38401380", "cert_B": 38401380, "cert_sha256": "cf0277f5504118d0f859e7473b423839c4a8d8cf8cfd1fa14b338b444e4d48b4", "fecha": "2026-12-23 22:38:58"}
+{"caso": "M23_7", "cadical": "3.1.1", "ok": true, "variables": 40113, "clausulas": 1911706, "sha256": "31bdea48c0210536951d5b7ad0e0012d5cbff211c564c12ca719b7499e24b352", "codigo": 20, "solver_s": 2343.1, "prueba_B": 1660937216, "empaquetar": "lemas 2971551 de 8895812; pistas 208775217; bytes 945753064", "cert_B": 945753064, "cert_sha256": "89e4bce796f0219d9ee4b3c57219dfa2801db91a8ea636937a50ccd060b5c506", "fecha": "2026-12-23 22:46:54"}
+{"caso": "M23_8", "cadical": "3.1.1", "ok": true, "variables": 44065, "clausulas": 2183836, "sha256": "a99a6d0597e68cc8524ec0e21ee8573fc71a7056a8f8837e565724d17daf02b0", "codigo": 20, "solver_s": 8205.5, "prueba_B": 6253184696, "empaquetar": "lemas 8796630 de 23940617; pistas 697856302; bytes 3223583565", "cert_B": 3223583565, "cert_sha256": "4b9d07ae00a7b8d5057372bd7716a86326717fcadcdf1c02fcc898f4cefdecac", "fecha": "2026-12-24 00:24:55"}
+{"caso": "M23_9", "cadical": "3.1.1", "ok": true, "variables": 48194, "clausulas": 2475771, "sha256": "a21e79a463e09c98da0632b65e51b817456d77609ef8cc2ac4af7cecdc97e593", "codigo": 20, "solver_s": 17862.8, "prueba_B": 14516879446, "empaquetar": "lemas 18724746 de 47427417; pistas 1615816248; bytes 7627900804", "cert_B": 7627900804, "cert_sha256": "2f40ab67fedb7120f5d187baa7184e0ee68ef88d7a2e816777efa93458bfd461", "fecha": "2026-12-24 03:07:05"}
+{"caso": "M23_11", "cadical": "3.1.1", "ok": true, "variables": 56995, "clausulas": 3121663, "sha256": "98eaacb00149755dfc9a655bbc6d61ef594846caae340cbb2d20d5824772223b", "codigo": 20, "solver_s": 19742.2, "prueba_B": 17081386133, "empaquetar": "lemas 19724818 de 52934296; pistas 1862903360; bytes 8692996598", "cert_B": 8692996598, "cert_sha256": "8e1887129c8e3972950e7726429283fad3f9803ec9d145528342e7d8e3812997", "fecha": "2026-12-24 03:38:35"}
+CERTIFICADOS: 23 de 23
++ lake env lean --root=r24/genM -o PROYECTO/.lake/build/lib/lean/Sym.olean -c CARPETA70/lean/Sym.c r24/genM/Sym.lean
++ lake env lean --root=r24/genM -o PROYECTO/.lake/build/lib/lean/SymL.olean -c CARPETA70/lean/SymL.c r24/genM/SymL.lean
+'Sym.checkL_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean --root=r24/genM -o PROYECTO/.lake/build/lib/lean/GenM.olean -c CARPETA70/lean/GenM.c r24/genM/GenM.lean
++ lake env lean --root=r24/genM -o PROYECTO/.lake/build/lib/lean/GenA.olean -c CARPETA70/lean/GenA.c r24/genM/GenA.lean
++ lake env lean --root=r24/genM -o PROYECTO/.lake/build/lib/lean/GenD.olean -c CARPETA70/lean/GenD.c r24/genM/GenD.lean
++ lake env lean --root=r24/genM -o PROYECTO/.lake/build/lib/lean/ExportM.olean -c CARPETA70/lean/ExportM.c r24/genM/ExportM.lean
++ LEAN107/lean-4.35.0-darwin_aarch64/bin/leanc -o CARPETA70/lean/exportm.nuevo -O2 CARPETA70/lean/Sym.c CARPETA70/lean/GenM.c CARPETA70/lean/GenA.c CARPETA70/lean/GenD.c CARPETA70/lean/ExportM.c
+biblioteca nativa: sí
++ cc -o CARPETA70/lean/empaquetar_lrat.nuevo -O2 r24/genG/empaquetar_lrat.c
+r24/genG/empaquetar_lrat.c:25:30: warning: while loop has empty body [-Wempty-body]
+   25 |     if(t=='d'){ while(rd(&p)); continue; }
+      |                              ^
+r24/genG/empaquetar_lrat.c:25:30: note: put the semicolon on a separate line to silence this warning
+r24/genG/empaquetar_lrat.c:29:60: warning: while loop has empty body [-Wempty-body]
+   29 |     off[n++]=s-b; int l=0; while(rd(&p)) l++; while(rd(&p)); if(!l) fin=1; }
+      |                                                            ^
+r24/genG/empaquetar_lrat.c:29:60: note: put the semicolon on a separate line to silence this warning
+r24/genG/empaquetar_lrat.c:35:18: warning: while loop has empty body [-Wempty-body]
+   35 |     while(rd(&p)); uint64_t h; while((h=rd(&p))){ if(h&1) die("pista negativa (RAT)"); h>>=1; if(h>=id) die("pista hacia adelante"); hn++; if(!last[h]) last[h]=i+1; } }
+      |                  ^
+r24/genG/empaquetar_lrat.c:35:18: note: put the semicolon on a separate line to silence this warning
+3 warnings generated.
++ cc -o CARPETA70/lean/partir_cert.nuevo -O2 r24/genM/partir_cert.c
+{"caso": "M23_10", "cadical": "3.1.1", "ok": true, "cert_B": 19465799888, "cert_sha256": "1e0c344bf0e5f78cbec66ddc0f261986cc79997cd27c05d6e869ff0671025d13", "fecha": "2026-12-24 05:20:09"}
+CERTIFICADOS: 1 de 1

@@ -1,0 +1,458 @@
++ lake env lean --root=r24/genM -o PROYECTO/.lake/build/lib/lean/Sym.olean -c CARPETA70/lean/Sym.c r24/genM/Sym.lean
++ lake env lean --root=r24/genM -o PROYECTO/.lake/build/lib/lean/SymL.olean -c CARPETA70/lean/SymL.c r24/genM/SymL.lean
+'Sym.checkL_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean --root=r24/genM -o PROYECTO/.lake/build/lib/lean/GenM.olean -c CARPETA70/lean/GenM.c r24/genM/GenM.lean
++ lake env lean --root=r24/genM -o PROYECTO/.lake/build/lib/lean/GenA.olean -c CARPETA70/lean/GenA.c r24/genM/GenA.lean
++ lake env lean --root=r24/genM -o PROYECTO/.lake/build/lib/lean/GenD.olean -c CARPETA70/lean/GenD.c r24/genM/GenD.lean
++ lake env lean --root=r24/genM -o PROYECTO/.lake/build/lib/lean/ExportM.olean -c CARPETA70/lean/ExportM.c r24/genM/ExportM.lean
++ LEAN107/lean-4.35.0-darwin_aarch64/bin/leanc -o CARPETA70/lean/exportm.nuevo -O2 CARPETA70/lean/Sym.c CARPETA70/lean/GenM.c CARPETA70/lean/GenA.c CARPETA70/lean/GenD.c CARPETA70/lean/ExportM.c
+biblioteca nativa: sí
++ cc -o CARPETA70/lean/empaquetar_lrat.nuevo -O2 r24/genG/empaquetar_lrat.c
+r24/genG/empaquetar_lrat.c:25:30: warning: while loop has empty body [-Wempty-body]
+   25 |     if(t=='d'){ while(rd(&p)); continue; }
+      |                              ^
+r24/genG/empaquetar_lrat.c:25:30: note: put the semicolon on a separate line to silence this warning
+r24/genG/empaquetar_lrat.c:29:60: warning: while loop has empty body [-Wempty-body]
+   29 |     off[n++]=s-b; int l=0; while(rd(&p)) l++; while(rd(&p)); if(!l) fin=1; }
+      |                                                            ^
+r24/genG/empaquetar_lrat.c:29:60: note: put the semicolon on a separate line to silence this warning
+r24/genG/empaquetar_lrat.c:35:18: warning: while loop has empty body [-Wempty-body]
+   35 |     while(rd(&p)); uint64_t h; while((h=rd(&p))){ if(h&1) die("pista negativa (RAT)"); h>>=1; if(h>=id) die("pista hacia adelante"); hn++; if(!last[h]) last[h]=i+1; } }
+      |                  ^
+r24/genG/empaquetar_lrat.c:35:18: note: put the semicolon on a separate line to silence this warning
+3 warnings generated.
++ cc -o CARPETA70/lean/partir_cert.nuevo -O2 r24/genM/partir_cert.c
+{"caso": "M23_11", "cadical": "3.1.1", "ok": true, "cert_B": 8692996598, "cert_sha256": "8e1887129c8e3972950e7726429283fad3f9803ec9d145528342e7d8e3812997", "trozos": ["b96189c63b3e5057a2b3d9c163ce3c00b1233f1de3056639c43c7648eaa0a22f", "0b472b760b58e9d1579a3b180e37d4562e53feff027a16f6dbfd7e5673cffc69", "0fce9e42bc708131a0a755104a83103c1ee20a52a3bb7578e957fc400e8d3d0d", "048892fb6ccdf2644f7f04f3387fcba61337009a3a86cd3f4dd9a2e76e60019b", "b95f9c1cf9dab3d52ef0e13f474b4b9588e04a4bf36949a84743487faa0a4b42", "c4e5810a6d7f8d17a3de720965d6058e63e732178b8004f4d8eb4cc42291f833", "561c1a08760f810a83f8319e3b52cb865e87ca6f939e3ab72e1b259452615a6d", "63d4a089d74c22389a9f8f240bbb7c115a2fe9d4cd0b0b0c9e6ca629fbc26ada", "13fb6eefdecc152ce21d87380a038e5b0d29a38312e94703ba7a6c962e94d75c", "bfac15555a2ef575fc19ff966cae1cdeb841b7955146bda11920f0be5ea7592c", "3462cf16123fd59ad067b3541e91e64b57942e367f8305836aa664f87532a42a", "6ead187e8b8127c43f5c0c66a393ba4229ed3a4b5fd8e3a89f2aa34674babda1", "7269d4e4a6e1efb26007497ac29dfea4ea3e1b3916089adfdb3d671aaf1e9f6c", "8c8429304dbac073f0c75ebb15d2e5a379691665adb5ab475bb4a17cdf56b700", "4d9c87ceed6cec7f8821846c063dd6f2ececa74bbd6a5137cb2ef2401ca093fc", "a7ee7ebbe60a501f877f5a803290bec21bc833533c14ded810e416281f4a6fd2", "9f3280163ee3b4dd15d32030962a4fda91b3b9324fb7f2b78c703b1905275f5d", "4753f492c719373ad8a0d656674a2f4da281ab98b473043912a1f93d07f7bd07"], "lean_s": 365.3, "olean_B": 13408, "olean_sha256": "96b4afa39e93d52f207d56754a3095636f5fbdd1580be2dc149f068ecafbb359", "fuente_sha256": "3c5f0d0bff22d84aa663942dfb1dd35d27eeed061248f9d61c94c4fc5986433b", "base": "e686968b1c6c5c360ed77c2a5e54d6408fe4878332aaedb679fddcc7b65e2d8e", "salida": "'KCert.M23_11' depends on axioms: [propext, Classical.choice, Quot.sound, KCert.M23_11._native.native_decide.ax_1_1]", "fecha": "2026-12-24 05:26:34"}
+{"caso": "M23_9", "cadical": "3.1.1", "ok": true, "cert_B": 7627900804, "cert_sha256": "2f40ab67fedb7120f5d187baa7184e0ee68ef88d7a2e816777efa93458bfd461", "trozos": ["37862e5db05252b61106f9748515a2ad411f7892f702e59c37c7b4d6b8ef8962", "11d99b9daa4dba4c7182184e054f113d10d32dbe770eba0a1397a85279a2bf98", "afa1444b14604bd9c4c5d4fcdd8c6047ca26f1dcee7ec0379fb2974c077de849", "8b895e87f7743f674738773bfc66d6b31d6e5ede4c13db0b23ef5a9aa013ee4a", "f669cb25f4c0a2092ba5f33732a27c005c1d9f5ce500b6291b865f79bf1cf19b", "64c708570134d03d3b1ddb3fa37e7d2294cf77fca7e4d7d95ed5f9e4ed5b3e77", "023450fffbc4a819730098d0623ab00b70e1929c8718aece53dd791ff17718ae", "ba093863c9e5a3038172d7e6a2ddc0edfc89df3d5c748fb97372ad87ea56fbef", "a51ba66a1344a5e91831734dcff3e7af80ced3d73246659af440d54f845fdd3b", "57e1a99192525dc1410a25cc7e9a50a0a77f2da105374eed9acfd5a017fa2f8e", "41a58d88d87eda719dbf70fdbec5fbe73b16dd6fcfaff19075eef34a7b619225", "aa87ebc274af2db5e9b3d657eb0f55183d3297d6a9ee33303c0a2ebf0068dc98", "db59aabe35cbc58c1bdc9633a4288c36b2a7c02a155982380dc9370bf557f71e", "3e59af1ef2da6006227f7c651fd355631f1f049b5e4960799ff656b724f9564e", "0b6870d793bdf25225e17155fa3f692789d20170ab748f4864d2166948523abd", "dc741a1cd696be7752a6125639b05e2343b67e44f54a9abd2081f3927270efb0"], "lean_s": 314.1, "olean_B": 12832, "olean_sha256": "18aeb0079628ee31cf0c045be1e0d28b5e141a72582d9b0a270e7fdc1de779ed", "fuente_sha256": "d5d82c5c0a31c412f5fa95f0673cdbe50a3e10e7a7d3a8d41be543115acaa95c", "base": "e686968b1c6c5c360ed77c2a5e54d6408fe4878332aaedb679fddcc7b65e2d8e", "salida": "'KCert.M23_9' depends on axioms: [propext, Classical.choice, Quot.sound, KCert.M23_9._native.native_decide.ax_1_1]", "fecha": "2026-12-24 05:31:51"}
+{"caso": "M23_10", "cadical": "3.1.1", "ok": true, "cert_B": 19465799888, "cert_sha256": "1e0c344bf0e5f78cbec66ddc0f261986cc79997cd27c05d6e869ff0671025d13", "trozos": ["9f6f5bd8753de2780975adc0daeaf5c29ff7ad7ba97c5a4e81e4b04da12a4ac2", "f04df62294ab6db1497208c9a058732b74d34d1fb2b42bd0289ca769d3585685", "bba2d86b9e3bf3b9c2635d58029d57550e2e0eab62a877ccc31b028f7862dc8e", "f163172dc2cc1595be77093a38fb3e020331610d0888b05783e6a70d715625d3", "91c745e105998c84441f44121289e444f4fc75bbd02d60c94c553a6314447012", "6c7c63cb27392ac06830d9f81e96e4275874f48a3d1aeea920d33b1b9ab5e458", "eda215b718a8cc059eb555741b13b10ef41681afee0816209e0ac8eb2961e61a", "97aaf46eb0d979238ed3312bc8c2acd592ef0f28547a03e293e378b5d92ff12e", "88fde191cea0e9e5275f5600385e0dbce3c5dc9d0a665ef25f3d006780060a9e", "b32a21eb16a547c385c152240e58b44f1240c38a49c9307c5e5a056524ac83bc", "a5c0a08f7ce33ce1db708da4004f6944285937c483d1a63527df5aa60804aeb4", "af7b576b599ee810abb87deb3a36317808ede85dc2a3e885cc3ecde1bcb9993c", "675be096b85d1eb6edc29a926d804c9d79669a279c5ecbc875d3c3f1d43c96aa", "ebfd852d2928cbec8c56fd887a7023a8af49b50ddac2699ce5790b7ab937ad58", "522af14f8965d42ef2881d5045348064e10540ed71cf29b191fde07077913736", "b0bae26fa38b20a6b134d6acd64803f5b5799023a5bd784f6b4cb12702061435", "9ef779ad2789f55669eab3687d0c7635bbe5f99ade41e19bd01e165aaf95f606", "5306216ea0e5696af498d833969bcee5d22ad0f1805a1d52b523ded107a287ee", "4e425304d0c483a467b53adeca11ef757c9bbe445298721fdcefa1fb1b8bfc99", "bcc2c9f41644acd88d10c768b3b0fb878c1d9c76cd49ef7067b403ebc6898428", "0b2e9ae3408b460d28b34dfaf24e95e165933440e3656cf286f6333bd62282cf", "6ac8dff2b2a49ebafbe10f443e99f1c19d49e38bf134263ab9c3a194f25819fb", "574ca2487c9ec7a35389d4a4bd24d7277ee87d0315a685526f67ca4a24969747", "3bafa4ae219b22d8793ef543690dd7f339b9cb4ffd71e66b076d2699451eba3a", "442520a01901e639602455e30e7a0385ea0d19fb6d7e95ea510ee063103b6784", "02e25119358f1d81bf4f2da9647996c344f2406b4bd4a3fea453fbad05b54613", "163dbc98e18d007408f77daabad1248a9a6630b011afb989464febe78397eda4", "bbd85a7f4af67e17fd513ac3f168103a5daf2cd505bd1e39701330c001adddee", "7c870bb0878ee416d5b2037e26e3f6418001ba21cff258075abf109d0990b4f7", "85296bedb64c847c7de86a07dd61a93bc9cc6c6fb43afe4cde698a6dc6c4ead6", "7d26cc9a354502448fa47f42f35981c550fdc0102f5bb010435f2bc8651056bc", "b4cba060e781f313bd83473d4b0c1b4eaa5c63ded56d0e202085ef6658452fde", "831902eeb5e6b006f4617b66ad90d0a8fab0dccee34e8a4502aadf81e9e7ec4b", "9ceb49509ba09c5ba7ba069aa3fe067a32b2bd225ad30c8db2ede76ac51dd689", "a6781766e4f94002af1d07ec4af8d85ad1116d229f9ed400bc0de2aa1fc1b8f5", "b3908d83b36997d34015f6884ff0d4ef8c2e6f583e76d46d5863ada16188c9a5", "19515741adc8be42617b8f77013d4f386627aa6a087af29e9e0252f03083eb44", "4f26c5792de54a592cbbf6a565f9bc8d335d341bda794123382c006e3f8446f4", "243fd2aa076921461e15b4a6071b2d8c8e3d2064392dbceea9cda7d4f8970fa5"], "lean_s": 1354.3, "olean_B": 20656, "olean_sha256": "af84cd18905b867649dbef991f0795db687c0469332661eb987813b6cd913832", "fuente_sha256": "5b2bbe6d1503f4b769a88b69c1a89a26a8da748d9d8607468d04bf53eb898986", "base": "e686968b1c6c5c360ed77c2a5e54d6408fe4878332aaedb679fddcc7b65e2d8e", "salida": "'KCert.M23_10' depends on axioms: [propext, Classical.choice, Quot.sound, KCert.M23_10._native.native_decide.ax_1_1]", "fecha": "2026-12-24 05:43:07"}
+{"caso": "M23_8", "cadical": "3.1.1", "ok": true, "cert_B": 3223583565, "cert_sha256": "4b9d07ae00a7b8d5057372bd7716a86326717fcadcdf1c02fcc898f4cefdecac", "trozos": ["afadaa5ad42a4dd1419c9e3edf0bca6ca68afe686d2771b480d574ea5ee8115a", "a114d6b2a0e357282d52cd91fc508333603b3a1f8e03a044e8c71786efec561b", "f5e79a57d89cb597b1a6d8de8af85b75191f98d1d9fdca89eefa277cfdd4b2c3", "476eedb77cf8959382f3961ec29c2677b0cd4177a27f12ef08f0bb2da3414336", "197261f76864fce4aeb9101956eb45698fa139908c5e35ec94003c7ab610d4f1", "2c061bb1d1a3e5c0b495ee332eb2c4087e1be8a4f9cf0764f83933c199664b1b", "df06df529b411813ec0247d4f9a413f960f4b898e0c9f03c5ab23362f5e698ad"], "lean_s": 788.0, "olean_B": 10240, "olean_sha256": "853450add573a9ba13263da2e942689478737f810d354578f8c7e94b8dc14d77", "fuente_sha256": "65af866960667d31c1db200ac8675dbf652d0df34e9d3dc5f9bc8aaea4ee0cb3", "base": "e686968b1c6c5c360ed77c2a5e54d6408fe4878332aaedb679fddcc7b65e2d8e", "salida": "'KCert.M23_8' depends on axioms: [propext, Classical.choice, Quot.sound, KCert.M23_8._native.native_decide.ax_1_1]", "fecha": "2026-12-24 05:45:00"}
+{"caso": "M23_6", "cadical": "3.1.1", "ok": true, "cert_B": 189940755, "cert_sha256": "8558fda2c802b52ac708b7edb2e4e369e3c0ac293f07cb970caaa35890d2773a", "lean_s": 16.6, "olean_B": 189951344, "olean_sha256": "a4b1241afca6e8cb0e01b9b72c0512b83df2904827587533bdf89f1a4dd3580a", "fuente_sha256": "252d5c5d6221076b5c63e5c0080d4a2b48fca8887eb30a949b8f79bc78989b31", "base": "5eb1c0e61fe68fdbc6e9f7a03c2068d440a893ba03aa1e330e3f941783dd9d48", "salida": "'KCert.M23_6' depends on axioms: [propext, Classical.choice, Quot.sound, KCert.M23_6._native.native_decide.ax_1_1]", "fecha": "2026-12-24 05:45:17"}
+{"caso": "M23_7", "cadical": "3.1.1", "ok": true, "cert_B": 945753064, "cert_sha256": "89e4bce796f0219d9ee4b3c57219dfa2801db91a8ea636937a50ccd060b5c506", "trozos": ["c90b5fc6faec51563c17ae8399413ff84890bd7822a346dcca653e4867379614", "85dca6d8d14cd44cffc7ad35d1d78847eb855820200a8ed4e300794fe6ebdd95"], "lean_s": 164.7, "olean_B": 8800, "olean_sha256": "e277fe49080c1ddaec8eb6e4af2637650777568ea2ed6538c72419865fe0e3d2", "fuente_sha256": "0f5ea44c84f80032a9b75dc28421155d9c6e138e63f360b66a5912d97f3877fa", "base": "e686968b1c6c5c360ed77c2a5e54d6408fe4878332aaedb679fddcc7b65e2d8e", "salida": "'KCert.M23_7' depends on axioms: [propext, Classical.choice, Quot.sound, KCert.M23_7._native.native_decide.ax_1_1]", "fecha": "2026-12-24 05:45:52"}
+{"caso": "S20_0", "cadical": "3.1.1", "ok": true, "cert_B": 1019, "cert_sha256": "1515dc1f2bab71e0fc2499b9b4fd1cdd10f2197aa8c0beba81427f3a4467168a", "lean_s": 36.3, "olean_B": 11608, "olean_sha256": "1c80dbddce955b51aabdf00913b0efe6a5026d2bd91884076c16145de65b8803", "fuente_sha256": "e47a7b936a5990351a65c56608ef67cdcfc98e03d6d35be251b254408fc00f7e", "base": "5eb1c0e61fe68fdbc6e9f7a03c2068d440a893ba03aa1e330e3f941783dd9d48", "salida": "'KCert.S20_0' depends on axioms: [propext, Classical.choice, Quot.sound, KCert.S20_0._native.native_decide.ax_1_1]", "fecha": "2026-12-24 05:45:53"}
+{"caso": "S24_4", "cadical": "3.1.1", "ok": true, "cert_B": 1237, "cert_sha256": "8cd867e13785cf5b0610164d52f6626eac047b0012ed19de2a63656b27d99b3f", "lean_s": 3.9, "olean_B": 11824, "olean_sha256": "28a949c6b5ca64f78e1358e5b527655128f6706931b66af1a74e4ec85a2bbd25", "fuente_sha256": "542ceb1e7531c81d5b0ade0bb643ae62d110487c3f39b4b597ce67d3d01e116c", "base": "5eb1c0e61fe68fdbc6e9f7a03c2068d440a893ba03aa1e330e3f941783dd9d48", "salida": "'KCert.S24_4' depends on axioms: [propext, Classical.choice, Quot.sound, KCert.S24_4._native.native_decide.ax_1_1]", "fecha": "2026-12-24 05:45:56"}
+{"caso": "S24_5", "cadical": "3.1.1", "ok": true, "cert_B": 109073, "cert_sha256": "e7cc2c711185490b52412a78b853effdef8186cd3fe4623b716be90baad262fc", "lean_s": 6.0, "olean_B": 119664, "olean_sha256": "b73bf3916fd3b37888d90bcab61c66efaf254b35f83c1ac364369c78d83c095a", "fuente_sha256": "fabd4238d44044482213ed167dbb4405a6eed793d1195da7f52dca1ba9299dde", "base": "5eb1c0e61fe68fdbc6e9f7a03c2068d440a893ba03aa1e330e3f941783dd9d48", "salida": "'KCert.S24_5' depends on axioms: [propext, Classical.choice, Quot.sound, KCert.S24_5._native.native_decide.ax_1_1]", "fecha": "2026-12-24 05:45:59"}
+{"caso": "S24_6", "cadical": "3.1.1", "ok": true, "cert_B": 984027, "cert_sha256": "bdebc526b524ee563c8d80c8601807c347140a97ebf8ca64868b5860057f09b8", "lean_s": 7.2, "olean_B": 994616, "olean_sha256": "faafbd4ca154c0e58956fd2148ba1d44ae7b686fab0f97d632cc665566d0bde0", "fuente_sha256": "203a7c32ed032b04c685dbefe3799290579b26692bbaf66a86bba50b5876cc81", "base": "5eb1c0e61fe68fdbc6e9f7a03c2068d440a893ba03aa1e330e3f941783dd9d48", "salida": "'KCert.S24_6' depends on axioms: [propext, Classical.choice, Quot.sound, KCert.S24_6._native.native_decide.ax_1_1]", "fecha": "2026-12-24 05:46:03"}
+{"caso": "S24_7", "cadical": "3.1.1", "ok": true, "cert_B": 3948120, "cert_sha256": "615ed4e80782eebba940ed2fd10efce1f6fec35275f0a03c68a5c2931a9d0d53", "lean_s": 8.7, "olean_B": 3958712, "olean_sha256": "48b9fd5bc5e79dc785532ab98eb138f054171f8a540a776cb1bda1856d3c1b84", "fuente_sha256": "606d012a66e6fe5cdc06fc9863f699bc4aa03160653df8d54285ab2baba8669b", "base": "5eb1c0e61fe68fdbc6e9f7a03c2068d440a893ba03aa1e330e3f941783dd9d48", "salida": "'KCert.S24_7' depends on axioms: [propext, Classical.choice, Quot.sound, KCert.S24_7._native.native_decide.ax_1_1]", "fecha": "2026-12-24 05:46:08"}
+{"caso": "S24_8", "cadical": "3.1.1", "ok": true, "cert_B": 12741720, "cert_sha256": "1a5120814aba0d830ec5bc18ebb082cdfe51ac5df204d8782d375d3384f8c53f", "lean_s": 10.4, "olean_B": 12752312, "olean_sha256": "ef59d926b161048dd6b9a1ff70645f1ae07d5376d939fd63c91c61bfc07b806d", "fuente_sha256": "237ae1be1bfd04b7bb0bb8e37074e3afef94e7d4558d672f17d2d8d2858c3493", "base": "5eb1c0e61fe68fdbc6e9f7a03c2068d440a893ba03aa1e330e3f941783dd9d48", "salida": "'KCert.S24_8' depends on axioms: [propext, Classical.choice, Quot.sound, KCert.S24_8._native.native_decide.ax_1_1]", "fecha": "2026-12-24 05:46:14"}
+{"caso": "S24_9", "cadical": "3.1.1", "ok": true, "cert_B": 19878386, "cert_sha256": "3a0c9512eebd7db652cb7cdba62dafec31a4179c803b19c4341970c9e2592220", "lean_s": 12.5, "olean_B": 19888976, "olean_sha256": "d45d877bb6e868161eed52b70a64e818e40b5e34bd677b0534518d18f45e19c0", "fuente_sha256": "f254b1eb67ed1d3901b0f92d20e9353e7501678c6e4c709019cecc0e17fb16c6", "base": "5eb1c0e61fe68fdbc6e9f7a03c2068d440a893ba03aa1e330e3f941783dd9d48", "salida": "'KCert.S24_9' depends on axioms: [propext, Classical.choice, Quot.sound, KCert.S24_9._native.native_decide.ax_1_1]", "fecha": "2026-12-24 05:46:20"}
+{"caso": "S24_10", "cadical": "3.1.1", "ok": true, "cert_B": 17150425, "cert_sha256": "ac9839d817c950f78cdfc62f4c89403e1e691b1ebdfd9c7f72e3a16980d19237", "lean_s": 14.2, "olean_B": 17161016, "olean_sha256": "835e3f3c68cb5ed3edf45aaa340ca15268da69343ade1b9655322b767126df5b", "fuente_sha256": "c18c66d6ae172e72b9db980c09a8a08e6f63ae2d64e5afc3858f1d9beb3e74d9", "base": "5eb1c0e61fe68fdbc6e9f7a03c2068d440a893ba03aa1e330e3f941783dd9d48", "salida": "'KCert.S24_10' depends on axioms: [propext, Classical.choice, Quot.sound, KCert.S24_10._native.native_decide.ax_1_1]", "fecha": "2026-12-24 05:46:28"}
+{"caso": "S24_11", "cadical": "3.1.1", "ok": true, "cert_B": 6215815, "cert_sha256": "20dffd75c2ba3ab385d878ec5912129c8e890f612b541595b808b63479dca7d6", "lean_s": 15.4, "olean_B": 6226400, "olean_sha256": "3d70a930292637d31c0ae0924a7fee00dcfaac422e1c02e18e70eb3f81224c01", "fuente_sha256": "03f412e054a598fe610e4f0bbecf808395a40fc7041061f350c3ae36eada59f8", "base": "5eb1c0e61fe68fdbc6e9f7a03c2068d440a893ba03aa1e330e3f941783dd9d48", "salida": "'KCert.S24_11' depends on axioms: [propext, Classical.choice, Quot.sound, KCert.S24_11._native.native_decide.ax_1_1]", "fecha": "2026-12-24 05:46:36"}
+{"caso": "Y0_12", "cadical": "3.1.1", "ok": true, "cert_B": 29124, "cert_sha256": "c568d0c4098ed59cb3f95c7f0696d0b8fb38433db0b9a9e593b7d2e6ee6163ec", "lean_s": 8.6, "olean_B": 39472, "olean_sha256": "f7020d2e98e1b8019cce04ffb3c5fe1cdcccacc2836e4bb64d4e6d01f3d07885", "fuente_sha256": "5288457dd0b0f2d73ae65b3dbdfa20071726aa32cc3569a024b0fe123882c796", "base": "5eb1c0e61fe68fdbc6e9f7a03c2068d440a893ba03aa1e330e3f941783dd9d48", "salida": "'KCert.Y0_12' depends on axioms: [propext, Classical.choice, Quot.sound, KCert.Y0_12._native.native_decide.ax_1_1]", "fecha": "2026-12-24 05:46:36"}
+{"caso": "C23_4", "cadical": "3.1.1", "ok": true, "cert_B": 2358325, "cert_sha256": "14c5ad96e3bfbe529b104a417c1bd7f933b4c5ce3b671dad71126dc3d4e262f4", "lean_s": 7.0, "olean_B": 2368912, "olean_sha256": "2c72311ef33b69bee623ce61f669d1bcef0e36abb2156293f81fcd452a7ccfba", "fuente_sha256": "6118550f45084bf7f68c29daff0f66c065deeaaecf6708a6f8384ade64503172", "base": "5eb1c0e61fe68fdbc6e9f7a03c2068d440a893ba03aa1e330e3f941783dd9d48", "salida": "'KCert.C23_4' depends on axioms: [propext, Classical.choice, Quot.sound, KCert.C23_4._native.native_decide.ax_1_1]", "fecha": "2026-12-24 05:46:43"}
+{"caso": "C23_5", "cadical": "3.1.1", "ok": true, "cert_B": 28984313, "cert_sha256": "d3016cd5863d7aedf4a43f91617a440ad6c42ad1ba7963c0aaf648ec366a979d", "lean_s": 15.9, "olean_B": 28994904, "olean_sha256": "8376c1c1694db3bbca17a1b8e1d7e79a1452906d0765dca6a013db56a7001ba1", "fuente_sha256": "7ac52b2d75015a15b571b8d26c72d43d2afaa3443c96caf79990dca8df6796ef", "base": "5eb1c0e61fe68fdbc6e9f7a03c2068d440a893ba03aa1e330e3f941783dd9d48", "salida": "'KCert.C23_5' depends on axioms: [propext, Classical.choice, Quot.sound, KCert.C23_5._native.native_decide.ax_1_1]", "fecha": "2026-12-24 05:46:52"}
+{"caso": "C23_6", "cadical": "3.1.1", "ok": true, "cert_B": 211403712, "cert_sha256": "7a90365eabaefa634f2e8e433ceef69f9b71acac72e4b721e3b45514672acc4a", "lean_s": 27.7, "olean_B": 211414304, "olean_sha256": "b3f4d88de86cd4e3a50cdba80054ba30a8c82045326c36b97f04e505cdcc984d", "fuente_sha256": "e67904a86e07fe137db6ebc41044bfe3ed32cfa7e93c78af0c02f4e227410485", "base": "5eb1c0e61fe68fdbc6e9f7a03c2068d440a893ba03aa1e330e3f941783dd9d48", "salida": "'KCert.C23_6' depends on axioms: [propext, Classical.choice, Quot.sound, KCert.C23_6._native.native_decide.ax_1_1]", "fecha": "2026-12-24 05:47:11"}
+{"caso": "M23_3", "cadical": "3.1.1", "ok": true, "cert_B": 50513, "cert_sha256": "4edd345cb1b8ef54ba6f559c27cbd2a723ee8de2d0e08b2eca2f16486b479da1", "lean_s": 23.6, "olean_B": 61104, "olean_sha256": "a2604c7688a1d032c3a9d3321e9d5ea18306192c98e3170f972112bf1aa49a56", "fuente_sha256": "6c711c3ff0beab0f4dcd2f3f2bc91eee8aba14fc735d9e38ba1dc53fff75f99a", "base": "5eb1c0e61fe68fdbc6e9f7a03c2068d440a893ba03aa1e330e3f941783dd9d48", "salida": "'KCert.M23_3' depends on axioms: [propext, Classical.choice, Quot.sound, KCert.M23_3._native.native_decide.ax_1_1]", "fecha": "2026-12-24 05:47:16"}
+{"caso": "M23_4", "cadical": "3.1.1", "ok": true, "cert_B": 1750288, "cert_sha256": "70a50ae23cbb7cb4a93907488bd4f2bb75278f80c005ca93c7c01da175a089fe", "lean_s": 11.6, "olean_B": 1760880, "olean_sha256": "cc9d3000d818a138dc1f06358a0c38a6823ea360f458a566c1399cbb0ccfce11", "fuente_sha256": "c1cda47e833b7dc05f4d993b4a5f8dcad1c55d0fdb1c0ef6e2d72196e25cc064", "base": "5eb1c0e61fe68fdbc6e9f7a03c2068d440a893ba03aa1e330e3f941783dd9d48", "salida": "'KCert.M23_4' depends on axioms: [propext, Classical.choice, Quot.sound, KCert.M23_4._native.native_decide.ax_1_1]", "fecha": "2026-12-24 05:47:22"}
+{"caso": "M23_5", "cadical": "3.1.1", "ok": true, "cert_B": 24604418, "cert_sha256": "a9aa0766f565681f7aab5aab65afdd8cb0402449ea98069119018d10830ba53b", "lean_s": 14.5, "olean_B": 24615008, "olean_sha256": "06044fa96591051e139b7bb3c91401e3385454eeccbb24406df1bff1e2c3e415", "fuente_sha256": "8cd7b98602114124d246f409adb49b2a62bee2dafbaa8b9f6d466f881dddbc26", "base": "5eb1c0e61fe68fdbc6e9f7a03c2068d440a893ba03aa1e330e3f941783dd9d48", "salida": "'KCert.M23_5' depends on axioms: [propext, Classical.choice, Quot.sound, KCert.M23_5._native.native_decide.ax_1_1]", "fecha": "2026-12-24 05:47:30"}
+{"caso": "Dc12_12", "cadical": "3.1.1", "ok": true, "cert_B": 69962621, "cert_sha256": "a553c7963fb2a1d59781e7b31e64e4d6be30610af78b651bf284be919bf58221", "lean_s": 17.1, "olean_B": 69972904, "olean_sha256": "dc538f940a69a0a2ccb0e338fc80c137b6295c00b4f0bcbcb252c0cbc3f015fd", "fuente_sha256": "3fbc93f7c83b22973139b84417881871b195e3c2aeabc435e71c2909d6ef3cc6", "base": "5eb1c0e61fe68fdbc6e9f7a03c2068d440a893ba03aa1e330e3f941783dd9d48", "salida": "'KCert.Dc12_12' depends on axioms: [propext, Classical.choice, Quot.sound, KCert.Dc12_12._native.native_decide.ax_1_1]", "fecha": "2026-12-24 05:47:39"}
+{"caso": "Dt12_12", "cadical": "3.1.1", "ok": true, "cert_B": 38401380, "cert_sha256": "cf0277f5504118d0f859e7473b423839c4a8d8cf8cfd1fa14b338b444e4d48b4", "lean_s": 17.1, "olean_B": 38411768, "olean_sha256": "1bbe286081659c0672d8a042172a346eb68ded2538c4e26f4330173e9c5fd2fb", "fuente_sha256": "c0926087d1696f1814c1a86ffee90c3c976fe6cd3815e80527af0a97dad8d381", "base": "5eb1c0e61fe68fdbc6e9f7a03c2068d440a893ba03aa1e330e3f941783dd9d48", "salida": "'KCert.Dt12_12' depends on axioms: [propext, Classical.choice, Quot.sound, KCert.Dt12_12._native.native_decide.ax_1_1]", "fecha": "2026-12-24 05:47:47"}
+FÓRMULAS EN LEAN: 24 de 24
++ lake env lean --root=r24/leanK -o PROYECTO/.lake/build/lib/lean/ES7/SymGood.olean r24/leanK/ES7/SymGood.lean
++ lake env lean --root=r24/leanK -o PROYECTO/.lake/build/lib/lean/ES7/PassD.olean r24/leanK/ES7/PassD.lean
+'ES7.PassD.realise' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean --root=r24/leanK -o PROYECTO/.lake/build/lib/lean/ES7/PassBound.olean r24/leanK/ES7/PassBound.lean
+'ES7.pass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean --root=r24/leanK -o PROYECTO/.lake/build/lib/lean/ES7/Equality.olean r24/leanK/ES7/Equality.lean
+'ES7.Frame.equality46' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean --root=r24/leanK -o PROYECTO/.lake/build/lib/lean/ES7/SelM.olean r24/leanK/ES7/SelM.lean
++ lake env lean --root=r24/leanK -o PROYECTO/.lake/build/lib/lean/ES7/SelPoints.olean r24/leanK/ES7/SelPoints.lean
++ lake env lean --root=r24/leanK -o PROYECTO/.lake/build/lib/lean/ES7/SelRead.olean r24/leanK/ES7/SelRead.lean
++ lake env lean --root=r24/leanK -o PROYECTO/.lake/build/lib/lean/ES7/SelFirst.olean r24/leanK/ES7/SelFirst.lean
++ lake env lean --root=r24/leanK -o PROYECTO/.lake/build/lib/lean/ES7/SelRealise.olean r24/leanK/ES7/SelRealise.lean
+'ES7.SelM.realise' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean --root=r24/leanK -o PROYECTO/.lake/build/lib/lean/ES7/ArmY.olean r24/leanK/ES7/ArmY.lean
+'ES7.ArmY.realise' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean --root=r24/leanK -o PROYECTO/.lake/build/lib/lean/ES7/SelMake.olean r24/leanK/ES7/SelMake.lean
+'ES7.selS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES7.Frame.Contact46.sel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES7.Frame.Contact46.Tight.sel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES7.Frame.Contact46.selM' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean --root=r24/leanK -o PROYECTO/.lake/build/lib/lean/ES7/TerminalSame.olean r24/leanK/ES7/TerminalSame.lean
+'ES7.terminal_any' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean --root=r24/leanK -o PROYECTO/.lake/build/lib/lean/ES7/Kept45.olean r24/leanK/ES7/Kept45.lean
+'ES7.kept45' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean --root=r24/leanK -o PROYECTO/.lake/build/lib/lean/ES7/Final70.olean r24/leanK/ES7/Final70.lean
+'ES7.seven_of_symbolic_70' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean --root=r24/leanG -o CARPETA70/lean/AuditG.olean r24/leanG/ES7/AuditG.lean
++ lake env lean --root=r24/leanK -o PROYECTO/.lake/build/lib/lean/KeptAll.olean r24/leanK/KeptAll.lean
+'ES7.keptUnsat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ KCert.C23_4._native.native_decide.ax_1_1,
+ KCert.C23_5._native.native_decide.ax_1_1,
+ KCert.C23_6._native.native_decide.ax_1_1,
+ KCert.Dc12_12._native.native_decide.ax_1_1,
+ KCert.Dt12_12._native.native_decide.ax_1_1,
+ KCert.M23_10._native.native_decide.ax_1_1,
+ KCert.M23_11._native.native_decide.ax_1_1,
+ KCert.M23_3._native.native_decide.ax_1_1,
+ KCert.M23_4._native.native_decide.ax_1_1,
+ KCert.M23_5._native.native_decide.ax_1_1,
+ KCert.M23_6._native.native_decide.ax_1_1,
+ KCert.M23_7._native.native_decide.ax_1_1,
+ KCert.M23_8._native.native_decide.ax_1_1,
+ KCert.M23_9._native.native_decide.ax_1_1,
+ KCert.S20_0._native.native_decide.ax_1_1,
+ KCert.S24_10._native.native_decide.ax_1_1,
+ KCert.S24_11._native.native_decide.ax_1_1,
+ KCert.S24_4._native.native_decide.ax_1_1,
+ KCert.S24_5._native.native_decide.ax_1_1,
+ KCert.S24_6._native.native_decide.ax_1_1,
+ KCert.S24_7._native.native_decide.ax_1_1,
+ KCert.S24_8._native.native_decide.ax_1_1,
+ KCert.S24_9._native.native_decide.ax_1_1,
+ KCert.Y0_12._native.native_decide.ax_1_1]
++ lake env lean --root=r24/leanK -o PROYECTO/.lake/build/lib/lean/Final70N.olean r24/leanK/Final70N.lean
+ES7.erdos_szekeres_seven_70N : ∀ (S : Finset (ℝ × ℝ)),
+  70 ≤ S.card →
+    (∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, a ≠ b → a ≠ c → b ≠ c → (b.1 - a.1) * (c.2 - a.2) - (b.2 - a.2) * (c.1 - a.1) ≠ 0) →
+      ∃ T ⊆ S, T.card = 7 ∧ ConvexIndependent ℝ fun x => ↑x
+r24/leanK/Final70N.lean:28:0: error: Dependencia inesperada (certificado): KCert.M23_10._native.native_decide.ax_1_1 : decide
+    (Sym.checkL (GenM.blocks { task := GenM.Task.M, size := 23, h := 10 })
+        (let y :=
+          let y :=
+            let y := [KCert.cM23_10_p34, KCert.cM23_10_p35, KCert.cM23_10_p36, KCert.cM23_10_p37, KCert.cM23_10_p38];
+            KCert.cM23_10_p29 :: KCert.cM23_10_p30 :: KCert.cM23_10_p31 :: KCert.cM23_10_p32 :: KCert.cM23_10_p33 :: y;
+          let y :=
+            KCert.cM23_10_p24 :: KCert.cM23_10_p25 :: KCert.cM23_10_p26 :: KCert.cM23_10_p27 :: KCert.cM23_10_p28 :: y;
+          KCert.cM23_10_p19 :: KCert.cM23_10_p20 :: KCert.cM23_10_p21 :: KCert.cM23_10_p22 :: KCert.cM23_10_p23 :: y;
+        let y :=
+          let y :=
+            KCert.cM23_10_p14 :: KCert.cM23_10_p15 :: KCert.cM23_10_p16 :: KCert.cM23_10_p17 :: KCert.cM23_10_p18 :: y;
+          KCert.cM23_10_p9 :: KCert.cM23_10_p10 :: KCert.cM23_10_p11 :: KCert.cM23_10_p12 :: KCert.cM23_10_p13 :: y;
+        let y := KCert.cM23_10_p4 :: KCert.cM23_10_p5 :: KCert.cM23_10_p6 :: KCert.cM23_10_p7 :: KCert.cM23_10_p8 :: y;
+        KCert.cM23_10_p0 :: KCert.cM23_10_p1 :: KCert.cM23_10_p2 :: KCert.cM23_10_p3 :: y) =
+      true) =
+  true
+ERROR: código 1
++ lake env lean --root=r24/genM -o PROYECTO/.lake/build/lib/lean/Sym.olean -c CARPETA70/lean/Sym.c r24/genM/Sym.lean
++ lake env lean --root=r24/genM -o PROYECTO/.lake/build/lib/lean/SymL.olean -c CARPETA70/lean/SymL.c r24/genM/SymL.lean
+'Sym.checkL_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean --root=r24/genM -o PROYECTO/.lake/build/lib/lean/GenM.olean -c CARPETA70/lean/GenM.c r24/genM/GenM.lean
++ lake env lean --root=r24/genM -o PROYECTO/.lake/build/lib/lean/GenA.olean -c CARPETA70/lean/GenA.c r24/genM/GenA.lean
++ lake env lean --root=r24/genM -o PROYECTO/.lake/build/lib/lean/GenD.olean -c CARPETA70/lean/GenD.c r24/genM/GenD.lean
++ lake env lean --root=r24/genM -o PROYECTO/.lake/build/lib/lean/ExportM.olean -c CARPETA70/lean/ExportM.c r24/genM/ExportM.lean
++ LEAN107/lean-4.35.0-darwin_aarch64/bin/leanc -o CARPETA70/lean/exportm.nuevo -O2 CARPETA70/lean/Sym.c CARPETA70/lean/GenM.c CARPETA70/lean/GenA.c CARPETA70/lean/GenD.c CARPETA70/lean/ExportM.c
+biblioteca nativa: sí
++ cc -o CARPETA70/lean/empaquetar_lrat.nuevo -O2 r24/genG/empaquetar_lrat.c
+r24/genG/empaquetar_lrat.c:25:30: warning: while loop has empty body [-Wempty-body]
+   25 |     if(t=='d'){ while(rd(&p)); continue; }
+      |                              ^
+r24/genG/empaquetar_lrat.c:25:30: note: put the semicolon on a separate line to silence this warning
+r24/genG/empaquetar_lrat.c:29:60: warning: while loop has empty body [-Wempty-body]
+   29 |     off[n++]=s-b; int l=0; while(rd(&p)) l++; while(rd(&p)); if(!l) fin=1; }
+      |                                                            ^
+r24/genG/empaquetar_lrat.c:29:60: note: put the semicolon on a separate line to silence this warning
+r24/genG/empaquetar_lrat.c:35:18: warning: while loop has empty body [-Wempty-body]
+   35 |     while(rd(&p)); uint64_t h; while((h=rd(&p))){ if(h&1) die("pista negativa (RAT)"); h>>=1; if(h>=id) die("pista hacia adelante"); hn++; if(!last[h]) last[h]=i+1; } }
+      |                  ^
+r24/genG/empaquetar_lrat.c:35:18: note: put the semicolon on a separate line to silence this warning
+3 warnings generated.
++ cc -o CARPETA70/lean/partir_cert.nuevo -O2 r24/genM/partir_cert.c
+{"caso": "M23_10", "cadical": "3.1.1", "ok": true, "cert_B": 19465799888, "cert_sha256": "1e0c344bf0e5f78cbec66ddc0f261986cc79997cd27c05d6e869ff0671025d13", "trozos": ["efad74199cc5018601e0bed55fe962ea8c2d555a89536558a0d4e2904d59662d", "0fd7532895a480ac03b605014e6220e4888ec686c292aa28c768308cb233686f", "904956e831f5ac43d0079ac8940e243f6d9ba6ef2379baf8b1268e3b6f2c8360", "42a9932f24bfc85234a2ec42410564aaa7d6e2760dddcc926d8ec9b373f5f268", "95e3fc310244845d080bc8d0605df3ee39ba214884ec5122fc7a09c6098a3cb5", "319e785fed7db58a1964e128d322fdcc9041cc890094a8298fa9f191d9550605", "d13c4779f959f6fc8b348120bb71cb5353a1d98eba6b58cfb211118666deaff1", "2eba2ed4fdc87af42a5a461edab65d143b747a5f96c773bb8a3dae5fd50d54a1", "cc68c3e8ce4223fa03acea7710fb557ddf704223b441b3d5750851daf295bab1", "9848e873dd23bfad7de9155bbcc3a742a86d8dc4922252b0a1c9d7764dded0d0", "ed5a367a3cc0b5674da43df42d1a21507dbea2f8c437836ec5a24d33aa1d6586", "7cace4f7032d693bc1cc9b0e25a94e5b70749cbee2ee9845c49ba0e5cb15ba24", "fa8095b3e20a43223db9ae9f1c1355f93cc7ad901fab4d7b912850f54bc13c7f", "2d2723d928909fdb5988d0c70be734ae7a35c2cd76d78cd5d5f0d19d9bd5c4ac", "e1d6b3ef6a0bad67575ebea11d85c14fc463775504e78cd3c18cbe9b22039241", "b3e8e368bb6f5d8e6e7b67f691e5dc463e71832718e06be782def22e28a082fd", "3960888564ea7d3ffff64983749ae5a01c90845f881f5c559bec38f29553ded1", "68aec3ea2cde3b90b428b345acc0ea262f640e549569e481895e73269f6135d0", "393fc48ddc8f82ed2f9a79a94d3a97740703212c62d70f7f388efe026b6621ff", "a9aa4b7952b03a56c970d3c32ef6c0938540ed37fb8159c91e083c01a822fdff", "017b4a31fc65c86e4c04c9622315cbd0cee3bcb711f9380ec02504dafb018f13", "be988fab82c568c77652bf380ae44292b809fa0f27658fcfbff4fa0ebb05ac29", "3aec2b3dc314896780c682fc4b1ca0820a0fc42a9618fb58cfc491348cb4b435", "06bab0460493b0acca0436c5b506bfd7eb61c9035fdf7c3bd9973bc774e064fa", "d7b1dbb6e5362e6c117c42589985bbebc377201773d45aca30e9ef505a1deab3", "984dc63f3b6aeb046f2521a8565539a5d851675ae160ca7b9285ad9d4cf2f831", "64cacf139e4a1c8aab67cec6fb79f56ef345ce3ac882bb6103526c9934fb5776", "207808bf0dac8079b5f05e7c20a1632127d379a0bbe6117cf627396ae4aa8434"], "lean_s": 784.0, "olean_B": 16288, "olean_sha256": "28f29872cfa96f37a2a5d1d68182cbbab050380ea57bbe0b53bc299f4abe9cb5", "fuente_sha256": "ba87171a8f7818b6ffc5906f05f7ddf51da14a94227fd47116a96af3a25d4ca5", "base": "e686968b1c6c5c360ed77c2a5e54d6408fe4878332aaedb679fddcc7b65e2d8e", "salida": "'KCert.M23_10' depends on axioms: [propext, Classical.choice, Quot.sound, KCert.M23_10._native.native_decide.ax_1_1]", "fecha": "2026-12-24 08:25:40"}
+FÓRMULAS EN LEAN: 24 de 24
++ lake env lean --root=r24/leanK -o PROYECTO/.lake/build/lib/lean/ES7/SymGood.olean r24/leanK/ES7/SymGood.lean
++ lake env lean --root=r24/leanK -o PROYECTO/.lake/build/lib/lean/ES7/PassD.olean r24/leanK/ES7/PassD.lean
+'ES7.PassD.realise' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean --root=r24/leanK -o PROYECTO/.lake/build/lib/lean/ES7/PassBound.olean r24/leanK/ES7/PassBound.lean
+'ES7.pass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean --root=r24/leanK -o PROYECTO/.lake/build/lib/lean/ES7/Equality.olean r24/leanK/ES7/Equality.lean
+'ES7.Frame.equality46' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean --root=r24/leanK -o PROYECTO/.lake/build/lib/lean/ES7/SelM.olean r24/leanK/ES7/SelM.lean
++ lake env lean --root=r24/leanK -o PROYECTO/.lake/build/lib/lean/ES7/SelPoints.olean r24/leanK/ES7/SelPoints.lean
++ lake env lean --root=r24/leanK -o PROYECTO/.lake/build/lib/lean/ES7/SelRead.olean r24/leanK/ES7/SelRead.lean
++ lake env lean --root=r24/leanK -o PROYECTO/.lake/build/lib/lean/ES7/SelFirst.olean r24/leanK/ES7/SelFirst.lean
++ lake env lean --root=r24/leanK -o PROYECTO/.lake/build/lib/lean/ES7/SelRealise.olean r24/leanK/ES7/SelRealise.lean
+'ES7.SelM.realise' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean --root=r24/leanK -o PROYECTO/.lake/build/lib/lean/ES7/ArmY.olean r24/leanK/ES7/ArmY.lean
+'ES7.ArmY.realise' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean --root=r24/leanK -o PROYECTO/.lake/build/lib/lean/ES7/SelMake.olean r24/leanK/ES7/SelMake.lean
+'ES7.selS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES7.Frame.Contact46.sel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES7.Frame.Contact46.Tight.sel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES7.Frame.Contact46.selM' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean --root=r24/leanK -o PROYECTO/.lake/build/lib/lean/ES7/TerminalSame.olean r24/leanK/ES7/TerminalSame.lean
+'ES7.terminal_any' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean --root=r24/leanK -o PROYECTO/.lake/build/lib/lean/ES7/Kept45.olean r24/leanK/ES7/Kept45.lean
+'ES7.kept45' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean --root=r24/leanK -o PROYECTO/.lake/build/lib/lean/ES7/Final70.olean r24/leanK/ES7/Final70.lean
+'ES7.seven_of_symbolic_70' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean --root=r24/leanG -o CARPETA70/lean/AuditG.olean r24/leanG/ES7/AuditG.lean
++ lake env lean --root=r24/leanK -o PROYECTO/.lake/build/lib/lean/KeptAll.olean r24/leanK/KeptAll.lean
+'ES7.keptUnsat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ KCert.C23_4._native.native_decide.ax_1_1,
+ KCert.C23_5._native.native_decide.ax_1_1,
+ KCert.C23_6._native.native_decide.ax_1_1,
+ KCert.Dc12_12._native.native_decide.ax_1_1,
+ KCert.Dt12_12._native.native_decide.ax_1_1,
+ KCert.M23_10._native.native_decide.ax_1_1,
+ KCert.M23_11._native.native_decide.ax_1_1,
+ KCert.M23_3._native.native_decide.ax_1_1,
+ KCert.M23_4._native.native_decide.ax_1_1,
+ KCert.M23_5._native.native_decide.ax_1_1,
+ KCert.M23_6._native.native_decide.ax_1_1,
+ KCert.M23_7._native.native_decide.ax_1_1,
+ KCert.M23_8._native.native_decide.ax_1_1,
+ KCert.M23_9._native.native_decide.ax_1_1,
+ KCert.S20_0._native.native_decide.ax_1_1,
+ KCert.S24_10._native.native_decide.ax_1_1,
+ KCert.S24_11._native.native_decide.ax_1_1,
+ KCert.S24_4._native.native_decide.ax_1_1,
+ KCert.S24_5._native.native_decide.ax_1_1,
+ KCert.S24_6._native.native_decide.ax_1_1,
+ KCert.S24_7._native.native_decide.ax_1_1,
+ KCert.S24_8._native.native_decide.ax_1_1,
+ KCert.S24_9._native.native_decide.ax_1_1,
+ KCert.Y0_12._native.native_decide.ax_1_1]
++ lake env lean --root=r24/leanK -o PROYECTO/.lake/build/lib/lean/Final70N.olean r24/leanK/Final70N.lean
+ES7.erdos_szekeres_seven_70N : ∀ (S : Finset (ℝ × ℝ)),
+  70 ≤ S.card →
+    (∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, a ≠ b → a ≠ c → b ≠ c → (b.1 - a.1) * (c.2 - a.2) - (b.2 - a.2) * (c.1 - a.1) ≠ 0) →
+      ∃ T ⊆ S, T.card = 7 ∧ ConvexIndependent ℝ fun x => ↑x
+ES7.erdos_szekeres_seven_70N: propext, Classical.choice, Quot.sound y 176 evaluaciones nativas (151 de GenG.checkS, 1 de NativeRUP.check, 19 de Sym.check, 5 de Sym.checkL), con 176 fórmulas distintas
+COTA 70, VERSIÓN LIGERA: COMPILADA (176 evaluaciones nativas)
++ lake env leanchecker -v Sym
+replaying Sym
++ lake env leanchecker -v SymL
+replaying SymL
++ lake env leanchecker -v GenM
+replaying GenM
++ lake env leanchecker -v GenA
+replaying GenA
++ lake env leanchecker -v GenD
+replaying GenD
++ lake env leanchecker -v ES7.SymGood
+replaying ES7.SymGood
++ lake env leanchecker -v ES7.PassD
+replaying ES7.PassD
++ lake env leanchecker -v ES7.PassBound
+replaying ES7.PassBound
++ lake env leanchecker -v ES7.Equality
+replaying ES7.Equality
++ lake env leanchecker -v ES7.SelM
+replaying ES7.SelM
++ lake env leanchecker -v ES7.SelPoints
+replaying ES7.SelPoints
++ lake env leanchecker -v ES7.SelRead
+replaying ES7.SelRead
++ lake env leanchecker -v ES7.SelFirst
+replaying ES7.SelFirst
++ lake env leanchecker -v ES7.SelRealise
+replaying ES7.SelRealise
++ lake env leanchecker -v ES7.ArmY
+replaying ES7.ArmY
++ lake env leanchecker -v ES7.SelMake
+replaying ES7.SelMake
++ lake env leanchecker -v ES7.TerminalSame
+replaying ES7.TerminalSame
++ lake env leanchecker -v ES7.Kept45
+replaying ES7.Kept45
++ lake env leanchecker -v ES7.Final70
+replaying ES7.Final70
++ lake env leanchecker -v KCert.M23_11_p0
+replaying KCert.M23_11_p0
++ lake env leanchecker -v KCert.M23_11_p1
+replaying KCert.M23_11_p1
++ lake env leanchecker -v KCert.M23_11_p2
+replaying KCert.M23_11_p2
++ lake env leanchecker -v KCert.M23_11_p3
+replaying KCert.M23_11_p3
++ lake env leanchecker -v KCert.M23_11_p4
+replaying KCert.M23_11_p4
++ lake env leanchecker -v KCert.M23_11_p5
+replaying KCert.M23_11_p5
++ lake env leanchecker -v KCert.M23_11_p6
+replaying KCert.M23_11_p6
++ lake env leanchecker -v KCert.M23_11_p7
+replaying KCert.M23_11_p7
++ lake env leanchecker -v KCert.M23_11_p8
+replaying KCert.M23_11_p8
++ lake env leanchecker -v KCert.M23_11_p9
+replaying KCert.M23_11_p9
++ lake env leanchecker -v KCert.M23_11_p10
+replaying KCert.M23_11_p10
++ lake env leanchecker -v KCert.M23_11_p11
+replaying KCert.M23_11_p11
++ lake env leanchecker -v KCert.M23_11_p12
+replaying KCert.M23_11_p12
++ lake env leanchecker -v KCert.M23_11_p13
+replaying KCert.M23_11_p13
++ lake env leanchecker -v KCert.M23_11_p14
+replaying KCert.M23_11_p14
++ lake env leanchecker -v KCert.M23_11_p15
+replaying KCert.M23_11_p15
++ lake env leanchecker -v KCert.M23_11_p16
+replaying KCert.M23_11_p16
++ lake env leanchecker -v KCert.M23_11_p17
+replaying KCert.M23_11_p17
++ lake env leanchecker -v KCert.M23_9_p0
+replaying KCert.M23_9_p0
++ lake env leanchecker -v KCert.M23_9_p1
+replaying KCert.M23_9_p1
++ lake env leanchecker -v KCert.M23_9_p2
+replaying KCert.M23_9_p2
++ lake env leanchecker -v KCert.M23_9_p3
+replaying KCert.M23_9_p3
++ lake env leanchecker -v KCert.M23_9_p4
+replaying KCert.M23_9_p4
++ lake env leanchecker -v KCert.M23_9_p5
+replaying KCert.M23_9_p5
++ lake env leanchecker -v KCert.M23_9_p6
+replaying KCert.M23_9_p6
++ lake env leanchecker -v KCert.M23_9_p7
+replaying KCert.M23_9_p7
++ lake env leanchecker -v KCert.M23_9_p8
+replaying KCert.M23_9_p8
++ lake env leanchecker -v KCert.M23_9_p9
+replaying KCert.M23_9_p9
++ lake env leanchecker -v KCert.M23_9_p10
+replaying KCert.M23_9_p10
++ lake env leanchecker -v KCert.M23_9_p11
+replaying KCert.M23_9_p11
++ lake env leanchecker -v KCert.M23_9_p12
+replaying KCert.M23_9_p12
++ lake env leanchecker -v KCert.M23_9_p13
+replaying KCert.M23_9_p13
++ lake env leanchecker -v KCert.M23_9_p14
+replaying KCert.M23_9_p14
++ lake env leanchecker -v KCert.M23_9_p15
+replaying KCert.M23_9_p15
++ lake env leanchecker -v KCert.M23_10_p0
+replaying KCert.M23_10_p0
++ lake env leanchecker -v KCert.M23_10_p1
+replaying KCert.M23_10_p1
++ lake env leanchecker -v KCert.M23_10_p2
+replaying KCert.M23_10_p2
++ lake env leanchecker -v KCert.M23_10_p3
+replaying KCert.M23_10_p3
++ lake env leanchecker -v KCert.M23_10_p4
+replaying KCert.M23_10_p4
++ lake env leanchecker -v KCert.M23_10_p5
+replaying KCert.M23_10_p5
++ lake env leanchecker -v KCert.M23_10_p6
+replaying KCert.M23_10_p6
++ lake env leanchecker -v KCert.M23_10_p7
+replaying KCert.M23_10_p7
++ lake env leanchecker -v KCert.M23_10_p8
+replaying KCert.M23_10_p8
++ lake env leanchecker -v KCert.M23_10_p9
+replaying KCert.M23_10_p9
++ lake env leanchecker -v KCert.M23_10_p10
+replaying KCert.M23_10_p10
++ lake env leanchecker -v KCert.M23_10_p11
+replaying KCert.M23_10_p11
++ lake env leanchecker -v KCert.M23_10_p12
+replaying KCert.M23_10_p12
++ lake env leanchecker -v KCert.M23_10_p13
+replaying KCert.M23_10_p13
++ lake env leanchecker -v KCert.M23_10_p14
+replaying KCert.M23_10_p14
++ lake env leanchecker -v KCert.M23_10_p15
+replaying KCert.M23_10_p15
++ lake env leanchecker -v KCert.M23_10_p16
+replaying KCert.M23_10_p16
++ lake env leanchecker -v KCert.M23_10_p17
+replaying KCert.M23_10_p17
++ lake env leanchecker -v KCert.M23_10_p18
+replaying KCert.M23_10_p18
++ lake env leanchecker -v KCert.M23_10_p19
+replaying KCert.M23_10_p19
++ lake env leanchecker -v KCert.M23_10_p20
+replaying KCert.M23_10_p20
++ lake env leanchecker -v KCert.M23_10_p21
+replaying KCert.M23_10_p21
++ lake env leanchecker -v KCert.M23_10_p22
+replaying KCert.M23_10_p22
++ lake env leanchecker -v KCert.M23_10_p23
+replaying KCert.M23_10_p23
++ lake env leanchecker -v KCert.M23_10_p24
+replaying KCert.M23_10_p24
++ lake env leanchecker -v KCert.M23_10_p25
+replaying KCert.M23_10_p25
++ lake env leanchecker -v KCert.M23_10_p26
+replaying KCert.M23_10_p26
++ lake env leanchecker -v KCert.M23_10_p27
+replaying KCert.M23_10_p27
++ lake env leanchecker -v KCert.M23_8_p0
+replaying KCert.M23_8_p0
++ lake env leanchecker -v KCert.M23_8_p1
+replaying KCert.M23_8_p1
++ lake env leanchecker -v KCert.M23_8_p2
+replaying KCert.M23_8_p2
++ lake env leanchecker -v KCert.M23_8_p3
+replaying KCert.M23_8_p3
++ lake env leanchecker -v KCert.M23_8_p4
+replaying KCert.M23_8_p4
++ lake env leanchecker -v KCert.M23_8_p5
+replaying KCert.M23_8_p5
++ lake env leanchecker -v KCert.M23_8_p6
+replaying KCert.M23_8_p6
++ lake env leanchecker -v KCert.M23_7_p0
+replaying KCert.M23_7_p0
++ lake env leanchecker -v KCert.M23_7_p1
+replaying KCert.M23_7_p1
++ lake env leanchecker -v KCert.S20_0
+replaying KCert.S20_0
++ lake env leanchecker -v KCert.S24_4
+replaying KCert.S24_4
++ lake env leanchecker -v KCert.S24_5
+replaying KCert.S24_5
++ lake env leanchecker -v KCert.S24_6
+replaying KCert.S24_6
++ lake env leanchecker -v KCert.S24_7
+replaying KCert.S24_7
++ lake env leanchecker -v KCert.S24_8
+replaying KCert.S24_8
++ lake env leanchecker -v KCert.S24_9
+replaying KCert.S24_9
++ lake env leanchecker -v KCert.S24_10
+replaying KCert.S24_10
++ lake env leanchecker -v KCert.S24_11
+replaying KCert.S24_11
++ lake env leanchecker -v KCert.Y0_12
+replaying KCert.Y0_12
++ lake env leanchecker -v KCert.C23_4
+replaying KCert.C23_4
++ lake env leanchecker -v KCert.C23_5
+replaying KCert.C23_5
++ lake env leanchecker -v KCert.C23_6
+replaying KCert.C23_6
++ lake env leanchecker -v KCert.M23_3
+replaying KCert.M23_3
++ lake env leanchecker -v KCert.M23_4
+replaying KCert.M23_4
++ lake env leanchecker -v KCert.M23_5
+replaying KCert.M23_5
++ lake env leanchecker -v KCert.M23_6
+replaying KCert.M23_6
++ lake env leanchecker -v KCert.M23_7
+replaying KCert.M23_7
++ lake env leanchecker -v KCert.M23_8
+replaying KCert.M23_8
++ lake env leanchecker -v KCert.M23_9
+replaying KCert.M23_9
++ lake env leanchecker -v KCert.M23_10
+replaying KCert.M23_10
++ lake env leanchecker -v KCert.M23_11
+replaying KCert.M23_11
++ lake env leanchecker -v KCert.Dc12_12
+replaying KCert.Dc12_12
++ lake env leanchecker -v KCert.Dt12_12
+replaying KCert.Dt12_12
++ lake env leanchecker -v KeptAll
+replaying KeptAll
++ lake env leanchecker -v All151
+replaying All151
++ lake env leanchecker -v GCert.T24
+replaying GCert.T24
++ lake env leanchecker -v ES7.TerminalN
+replaying ES7.TerminalN
++ lake env leanchecker -v Final70N
+replaying Final70N
+LEANCHECKER: SIN ERRORES
++ lake env lean --root=r24/genG -c CARPETA70/lean/GenG.c r24/genG/GenG.lean
++ lake env lean --root=r24/genG -c CARPETA70/lean/CheckG.c r24/genG/CheckG.lean
++ lake env lean --load-dynlib=CARPETA70/lean/libK.dylib --load-dynlib=CARPETA70/lean/libCheckG.dylib CARPETA70/lean/Repetir70.lean
+ES7.erdos_szekeres_seven_70N: repetidas 176 evaluaciones nativas; todas dan true

@@ -1,0 +1,236 @@
+# check.py, luego final71.py --jobs 3 --ligera --con-f (22 de diciembre de 2026, 12:24 a 12:45).
+# Los registros por caso están en casos_linux.jsonl.
+
+== check.py
++ /usr/bin/python3 r24/leanG/check_ranges.py
+G agrees with uno_r24.rango_h for all 142 distinct cases. F has 9 original cases.
+Checked the ES7 core sources and 6 original plan files
++ lake env lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
++ lake build ES7.Segment
+Build completed successfully (1443 jobs).
++ lake env lean --root=r24/genG -o PROYECTO/.lake/build/lib/lean/GenG.olean r24/genG/GenG.lean
++ lake env lean --root=r24/leanG -o PROYECTO/.lake/build/lib/lean/ES7/FirstG.olean r24/leanG/ES7/FirstG.lean
++ lake env lean --root=r24/leanG -o PROYECTO/.lake/build/lib/lean/ES7/ContactG.olean r24/leanG/ES7/ContactG.lean
++ lake env lean --root=r24/leanG -o PROYECTO/.lake/build/lib/lean/ES7/CasesG.olean r24/leanG/ES7/CasesG.lean
++ lake env lean --root=r24/leanG -o PROYECTO/.lake/build/lib/lean/ES7/ReductionG.olean r24/leanG/ES7/ReductionG.lean
++ lake env lean --root=r24/leanG -o PROYECTO/.lake/build/lib/lean/ES7/GNames.olean r24/leanG/ES7/GNames.lean
++ lake env lean --root=r24/leanG -o PROYECTO/.lake/build/lib/lean/ES7/GGeometry.olean r24/leanG/ES7/GGeometry.lean
++ lake env lean --root=r24/leanG -o PROYECTO/.lake/build/lib/lean/ES7/GEvents.olean r24/leanG/ES7/GEvents.lean
++ lake env lean --root=r24/leanG -o PROYECTO/.lake/build/lib/lean/ES7/GPresent.olean r24/leanG/ES7/GPresent.lean
++ lake env lean --root=r24/leanG -o PROYECTO/.lake/build/lib/lean/ES7/GOrder.olean r24/leanG/ES7/GOrder.lean
++ lake env lean --root=r24/leanG -o PROYECTO/.lake/build/lib/lean/ES7/GLive.olean r24/leanG/ES7/GLive.lean
++ lake env lean --root=r24/leanG -o PROYECTO/.lake/build/lib/lean/ES7/GTurn.olean r24/leanG/ES7/GTurn.lean
++ lake env lean --root=r24/leanG -o PROYECTO/.lake/build/lib/lean/ES7/GCups.olean r24/leanG/ES7/GCups.lean
++ lake env lean --root=r24/leanG -o PROYECTO/.lake/build/lib/lean/ES7/GLast.olean r24/leanG/ES7/GLast.lean
++ lake env lean --root=r24/leanG -o PROYECTO/.lake/build/lib/lean/ES7/GKept.olean r24/leanG/ES7/GKept.lean
++ lake env lean --root=r24/leanG -o PROYECTO/.lake/build/lib/lean/ES7/GRank.olean r24/leanG/ES7/GRank.lean
++ lake env lean --root=r24/leanG -o PROYECTO/.lake/build/lib/lean/ES7/GInc.olean r24/leanG/ES7/GInc.lean
++ lake env lean --root=r24/leanG -o PROYECTO/.lake/build/lib/lean/ES7/GWitness.olean r24/leanG/ES7/GWitness.lean
++ lake env lean --root=r24/leanG -o PROYECTO/.lake/build/lib/lean/ES7/GOut.olean r24/leanG/ES7/GOut.lean
++ lake env lean --root=r24/leanG -o PROYECTO/.lake/build/lib/lean/ES7/GPivotIn.olean r24/leanG/ES7/GPivotIn.lean
++ lake env lean --root=r24/leanG -o PROYECTO/.lake/build/lib/lean/ES7/GPivot.olean r24/leanG/ES7/GPivot.lean
++ lake env lean --root=r24/leanG -o PROYECTO/.lake/build/lib/lean/ES7/GGrow.olean r24/leanG/ES7/GGrow.lean
++ lake env lean --root=r24/leanG -o PROYECTO/.lake/build/lib/lean/ES7/GFull.olean r24/leanG/ES7/GFull.lean
++ lake env lean --root=r24/leanG -o PROYECTO/.lake/build/lib/lean/ES7/GPaths.olean r24/leanG/ES7/GPaths.lean
++ lake env lean --root=r24/leanG -o PROYECTO/.lake/build/lib/lean/ES7/GPacket.olean r24/leanG/ES7/GPacket.lean
++ lake env lean --root=r24/leanG -o PROYECTO/.lake/build/lib/lean/ES7/GRealise.olean r24/leanG/ES7/GRealise.lean
++ lake env lean --root=r24/leanG -o PROYECTO/.lake/build/lib/lean/ES7/GUnsat.olean r24/leanG/ES7/GUnsat.lean
++ lake env lean --root=r24/leanG r24/leanG/VerifyG.lean
+@ES7.Frame.Witnesses.firstG : ∀ {S : Finset ES7.Point} {F : ES7.Frame S} {K R : Finset ℝ},
+  F.Witnesses K R → ES7.GeneralPosition S → ¬ES7.HasHeptagon S → F.Terminal → R.card = 24 → ∃ e W, F.FirstG R W e
+@ES7.Frame.FirstG.before_turn : ∀ {S : Finset ES7.Point} {F : ES7.Frame S} {K R W : Finset ℝ} {e x a b d p v : ℝ},
+  F.FirstG R W e →
+    F.Witnesses K R →
+      ES7.GeneralPosition S →
+        F.Path6 true x a b d p e → x ∈ W → a ∈ W → b ∈ W → d ∈ W → p ∈ W → v ∈ W → p < v → F.turn true p v e
+@ES7.Frame.FirstG.separation : ∀ {S : Finset ES7.Point} {F : ES7.Frame S} {K R W : Finset ℝ} {e x a b d p v : ℝ},
+  F.FirstG R W e →
+    F.Witnesses K R →
+      ES7.GeneralPosition S →
+        ¬ES7.HasHeptagon S →
+          F.Path6 true x a b d p e →
+            x ∈ W →
+              a ∈ W →
+                b ∈ W →
+                  d ∈ W →
+                    p ∈ W →
+                      v ∈ W →
+                        p ≤ v →
+                          F.Falls v e ∧
+                            ∀ U ⊆ insert v K, ∀ t ∈ K, U.card = 6 → F.chain true U → ES7.Frame.Between U v t → t < e
+@ES7.Frame.FirstG.high_bound : ∀ {S : Finset ES7.Point} {F : ES7.Frame S} {K R W : Finset ℝ} {e : ℝ},
+  F.FirstG R W e → F.Witnesses K R → ES7.GeneralPosition S → ¬ES7.HasHeptagon S → (F.high W).card < 12
+@ES7.Frame.Witnesses.contactG : ∀ {S : Finset ES7.Point} {F : ES7.Frame S} {K R : Finset ℝ},
+  F.Witnesses K R →
+    ES7.GeneralPosition S →
+      ¬ES7.HasHeptagon S →
+        F.Terminal →
+          R.card = 24 →
+            ∃ k h,
+              0 ≤ k ∧
+                k ≤ 18 ∧ max 1 (23 - k - 20) ≤ h ∧ h ≤ min 11 (23 - k - 4) ∧ ∃ D, D.S = S ∧ D.F ≍ F ∧ D.K = K ∧ D.R = R
+@ES7.ContactG.toF : {h : ℕ} → ES7.ContactG 0 h → ES7.Contact false h
+@ES7.CasesG.iff_forall : ∀ {P : ℕ → ℕ → Prop}, ES7.CasesG P ↔ ∀ (k h : ℕ), 0 < k → ES7.AdmissibleG k h → P k h
+@ES7.Frame.Witnesses.reduceToF : ∀ {S : Finset ES7.Point} {F : ES7.Frame S} {K R : Finset ℝ},
+  F.Witnesses K R →
+    ES7.GeneralPosition S →
+      ¬ES7.HasHeptagon S →
+        F.Terminal → R.card = 24 → ES7.RefutationsG → ∃ h, 3 ≤ h ∧ h ≤ 11 ∧ Nonempty (ES7.Contact false h)
+ES7.seven_of_G_reduction : (∀ {S : Finset ES7.Point} (F : ES7.Frame S),
+    ES7.GeneralPosition S → ¬ES7.HasHeptagon S → F.Terminal) →
+  (∀ (h : ℕ), 3 ≤ h → h ≤ 11 → ∀ (a : ES7.Contact false h), False) →
+    ES7.RefutationsG → ∀ (S : Finset (ℝ × ℝ)), 71 ≤ S.card → ES7.GeneralPosition S → ES7.HasHeptagon S
+@ES7.GProof.satisfies : ∀ {k h : ℕ} (D : ES7.ContactG k h), GenG.Input k h (ES7.GProof.valG D)
+@ES7.ContactG.realise : ∀ {k h : ℕ} (D : ES7.ContactG k h), ∃ v, GenG.Input k h v
+ES7.refutationsG_of_unsat : ES7.CasesG GenG.Unsat → ES7.RefutationsG
+ES7.seven_of_symbolic_G : (∀ {S : Finset ES7.Point} (F : ES7.Frame S),
+    ES7.GeneralPosition S → ¬ES7.HasHeptagon S → F.Terminal) →
+  (∀ (h : ℕ), 3 ≤ h → h ≤ 11 → ∀ (a : ES7.Contact false h), False) →
+    ES7.CasesG GenG.Unsat → ∀ (S : Finset (ℝ × ℝ)), 71 ≤ S.card → ES7.GeneralPosition S → ES7.HasHeptagon S
+'ES7.Frame.Witnesses.firstG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES7.Frame.FirstG.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES7.Frame.FirstG.high_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES7.Frame.Witnesses.contactG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES7.ContactG.toF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES7.CasesG.iff_forall' depends on axioms: [propext, Quot.sound]
+'ES7.CasesG.count' depends on axioms: [propext]
+'ES7.refutationsG_of_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES7.seven_of_G_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES7.GProof.satisfies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES7.ContactG.realise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES7.refutationsG_of_unsat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES7.seven_of_symbolic_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 31373 project declarations and 142 explicit G fields
++ lake env leanchecker -v GenG ES7.FirstG ES7.ContactG ES7.CasesG ES7.ReductionG ES7.GNames ES7.GGeometry ES7.GEvents ES7.GPresent ES7.GOrder ES7.GLive ES7.GTurn ES7.GCups ES7.GLast ES7.GKept ES7.GRank ES7.GInc ES7.GWitness ES7.GOut ES7.GPivotIn ES7.GPivot ES7.GGrow ES7.GFull ES7.GPaths ES7.GPacket ES7.GRealise ES7.GUnsat
+replaying ES7.GUnsat
+replaying ES7.GRealise
+replaying ES7.GPacket
+replaying ES7.GPaths
+replaying ES7.GFull
+replaying ES7.GGrow
+replaying ES7.GPivot
+replaying ES7.GPivotIn
+replaying ES7.GOut
+replaying ES7.GWitness
+replaying ES7.GInc
+replaying ES7.GRank
+replaying ES7.GKept
+replaying ES7.GLast
+replaying ES7.GCups
+replaying ES7.GTurn
+replaying ES7.GLive
+replaying ES7.GOrder
+replaying ES7.GPresent
+replaying ES7.GEvents
+replaying ES7.GGeometry
+replaying ES7.GNames
+replaying ES7.ReductionG
+replaying ES7.CasesG
+replaying ES7.ContactG
+replaying ES7.FirstG
+replaying GenG
+
+== final71.py
++ lake env lean --root=r24/genG -c CERTIFICADOS/lean/GenG.c r24/genG/GenG.lean
++ lake env lean --root=r24/genG -o PROYECTO/.lake/build/lib/lean/CheckG.olean -c CERTIFICADOS/lean/CheckG.c r24/genG/CheckG.lean
+biblioteca nativa: sí
+CASOS EN LEAN: 151 de 151
++ lake env lean --root=r24/leanG -o PROYECTO/.lake/build/lib/lean/ES7/AuditG.olean r24/leanG/ES7/AuditG.lean
++ lake env lean --root=r24/leanG -o PROYECTO/.lake/build/lib/lean/ES7/AllG.olean r24/leanG/ES7/AllG.lean
++ lake env lean --root=r24/leanG -o PROYECTO/.lake/build/lib/lean/All151.olean r24/leanG/All151.lean
++ lake build ES7.TerminalModel
+Build completed successfully (1433 jobs).
++ lake env lean --root=r24/leanG -o PROYECTO/.lake/build/lib/lean/ES7/NativeRUP.olean r24/leanG/ES7/NativeRUP.lean
+'NativeRUP.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean --load-dynlib=CERTIFICADOS/lean/libCheckG.so --root=CERTIFICADOS/lean -o PROYECTO/.lake/build/lib/lean/GCert/T24.olean CERTIFICADOS/lean/GCert/T24.lean
+'ES7.T24.unsat_native' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ES7.T24.unsat_native._native.native_decide.ax_1]
++ lake env lean --root=r24/leanG -o PROYECTO/.lake/build/lib/lean/ES7/TerminalN.olean r24/leanG/ES7/TerminalN.lean
++ lake env lean --root=r24/leanG -o PROYECTO/.lake/build/lib/lean/Final71N.olean r24/leanG/Final71N.lean
+ES7.erdos_szekeres_seven_71N : ∀ (S : Finset (ℝ × ℝ)),
+  71 ≤ S.card →
+    (∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, a ≠ b → a ≠ c → b ≠ c → (b.1 - a.1) * (c.2 - a.2) - (b.2 - a.2) * (c.1 - a.1) ≠ 0) →
+      ∃ T ⊆ S, T.card = 7 ∧ ConvexIndependent ℝ fun x => ↑x
+ES7.erdos_szekeres_seven_71N: propext, Classical.choice, Quot.sound y 152 evaluaciones nativas (151 de GenG.checkS, 1 de NativeRUP.check)
+COTA 71, VERSIÓN LIGERA: COMPILADA (152 evaluaciones nativas)
++ lake build ES7.Terminal
+Build completed successfully (1465 jobs).
++ lake env lean --root=r24/leanG -o PROYECTO/.lake/build/lib/lean/Final71.olean r24/leanG/Final71.lean
+ES7.erdos_szekeres_seven_71 : ∀ (S : Finset (ℝ × ℝ)),
+  71 ≤ S.card →
+    (∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, a ≠ b → a ≠ c → b ≠ c → (b.1 - a.1) * (c.2 - a.2) - (b.2 - a.2) * (c.1 - a.1) ≠ 0) →
+      ∃ T ⊆ S, T.card = 7 ∧ ConvexIndependent ℝ fun x => ↑x
+ES7.erdos_szekeres_seven_71: propext, Classical.choice, Quot.sound y 151 evaluaciones nativas (151 de GenG.checkS, 0 de NativeRUP.check)
+COTA 71 CON T24 POR EL NÚCLEO: COMPILADA (151 evaluaciones nativas)
++ lake build ES7.F3
+Build completed successfully (3 jobs).
++ lake build ES7.EncodeF3
+Build completed successfully (1453 jobs).
++ lake build ES7.F4
+Build completed successfully (3 jobs).
++ lake build ES7.EncodeF4
+Build completed successfully (1453 jobs).
++ lake build ES7.F5
+Build completed successfully (3 jobs).
++ lake build ES7.EncodeF5
+Build completed successfully (1453 jobs).
++ lake build ES7.F6
+Build completed successfully (5 jobs).
++ lake build ES7.EncodeF6
+Build completed successfully (1453 jobs).
++ lake build ES7.F7
+Build completed successfully (11 jobs).
++ lake build ES7.EncodeF7
+Build completed successfully (1453 jobs).
++ lake build ES7.F8
+Build completed successfully (24 jobs).
++ lake build ES7.EncodeF8
+Build completed successfully (1453 jobs).
++ lake build ES7.F9
+Build completed successfully (30 jobs).
++ lake build ES7.EncodeF9
+Build completed successfully (1453 jobs).
++ lake build ES7.F10
+Build completed successfully (26 jobs).
++ lake build ES7.EncodeF10
+Build completed successfully (1453 jobs).
++ lake build ES7.F11
+Build completed successfully (10 jobs).
++ lake build ES7.EncodeF11
+Build completed successfully (1453 jobs).
++ lake env lean --root=r24/leanG -o PROYECTO/.lake/build/lib/lean/FullG.olean r24/leanG/FullG.lean
+ES7.convex_seven_of_G_unsat : ES7.CasesG GenG.Unsat →
+  ∀ (S : Finset (ℝ × ℝ)), 71 ≤ S.card → ES7.GeneralPosition S → ES7.HasHeptagon S
+'ES7.convex_seven_of_G_unsat' depends on axioms: [propext, Classical.choice, Quot.sound]
+ES7.convex_seven_of_G : ES7.RefutationsG →
+  ∀ (S : Finset (ℝ × ℝ)), 71 ≤ S.card → ES7.GeneralPosition S → ES7.HasHeptagon S
+'ES7.Frame.Witnesses.contactG_of_24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES7.convex_seven_of_G' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean --root=r24/leanG -o PROYECTO/.lake/build/lib/lean/Final71F.olean r24/leanG/Final71F.lean
+ES7.erdos_szekeres_seven_71F : ∀ (S : Finset (ℝ × ℝ)),
+  71 ≤ S.card →
+    (∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, a ≠ b → a ≠ c → b ≠ c → (b.1 - a.1) * (c.2 - a.2) - (b.2 - a.2) * (c.1 - a.1) ≠ 0) →
+      ∃ T ⊆ S, T.card = 7 ∧ ConvexIndependent ℝ fun x => ↑x
+ES7.erdos_szekeres_seven_71F: propext, Classical.choice, Quot.sound y 142 evaluaciones nativas (142 de GenG.checkS, 0 de NativeRUP.check)
+COTA 71 CON T24 Y F3 A F11 POR EL NÚCLEO: COMPILADA (142 evaluaciones nativas)
++ lake env leanchecker -v CheckG
+replaying CheckG
++ lake env leanchecker -v ES7.AllG
+replaying ES7.AllG
++ lake env leanchecker -v All151
+replaying All151
++ lake env leanchecker -v ES7.NativeRUP
+replaying ES7.NativeRUP
++ lake env leanchecker -v ES7.TerminalN
+replaying ES7.TerminalN
++ lake env leanchecker -v Final71N
+replaying Final71N
++ lake env leanchecker -v Final71
+replaying Final71
++ lake env leanchecker -v FullG
+replaying FullG
++ lake env leanchecker -v Final71F
+replaying Final71F

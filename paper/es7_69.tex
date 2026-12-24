@@ -1,0 +1,694 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,enumitem}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{19,67,103}
+\usepackage[colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ES}{\operatorname{ES}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\cc}{\bar c}
+\emergencystretch=3em
+\title{\textbf{Sixty-Nine Points Force a Convex Heptagon}}
+\author{Carlos Rey Gonz\'alez\thanks{The affiliation is given for identification only and does not imply endorsement of the result by the company.}\\
+\small 3A Software Tech Consulting, S.L.U.\\ \small Majadahonda (Madrid), Spain}
+% Date, DOI and repository of version 1.
+\newcommand{\pubdate}{24 December 2026}
+\newcommand{\pubdoi}{\href{https://doi.org/10.5281/zenodo.25603488}{doi:10.5281/zenodo.25603488}}
+\newcommand{\repo}{\url{https://github.com/3A-MES/convex-heptagon-69}}
+\date{Preprint, version 1, \pubdate\\ \small \pubdoi}
+\hypersetup{pdftitle={Sixty-Nine Points Force a Convex Heptagon},pdfauthor={Carlos Rey González}}
+
+\usepackage{newunicodechar}
+\newunicodechar{ℝ}{\ensuremath{\mathbb R}}
+\newunicodechar{≤}{\ensuremath{\le}}
+\newunicodechar{≠}{\ensuremath{\ne}}
+\newunicodechar{→}{\ensuremath{\to}}
+\newunicodechar{∀}{\ensuremath{\forall}}
+\newunicodechar{∃}{\ensuremath{\exists}}
+\newunicodechar{∈}{\ensuremath{\in}}
+\newunicodechar{⊆}{\ensuremath{\subseteq}}
+\newunicodechar{∧}{\ensuremath{\wedge}}
+\newunicodechar{↥}{\ensuremath{\uparrow}}
+
+\begin{document}
+\maketitle
+
+\noindent\fbox{\parbox{0.965\textwidth}{\small\textbf{Status.}
+This preprint has not been peer reviewed. No human expert has reviewed the statement, the definitions or any other part of this work.
+The bound \(\ES(7)\le 69\) compiled as a theorem in Lean 4 on two machines, on 23 and 24 December 2026. The
+213 finite refutations rely on native evaluation, that is, on the Lean compiler as well as its kernel. Corrections are welcome through the public repository.}}
+
+\begin{abstract}
+Let \(\ES(7)\) be the least \(N\) such that every set of \(N\) points in the plane, no three collinear, contains
+seven points in convex position. It is conjectured that \(\ES(7)=33\). Uyar recently proved \(\ES(7)\le 72\) by projecting
+from a hull vertex and splitting the remaining points into at most 46 retained and at most 24 rejected points.
+We lower both numbers and obtain \(\ES(7)\le 69\). At most 23 points are rejected, which is best possible
+for this splitting procedure. At most 44 points are retained. The second bound comes from an exact count of the points that start or end
+five-point cups and caps, together with a terminal bound of 22 that complements Uyar's bound of 23.
+Both arguments end in finite configurations, which we exclude by propositional formulas.
+The reduction from the plane to the formulas is formalized in Lean 4, and the final theorem is compiled there. The refutations
+are checked by a program that is proved correct in Lean and run by native evaluation.
+\end{abstract}
+
+\section{Introduction}\label{intro}
+
+Erd\H os and Szekeres \cite{ES35} proved that for every \(n\ge 3\) there is a least number \(\ES(n)\) such that every set of
+\(\ES(n)\) points in the plane in general position contains \(n\) points in convex position. Here general position means
+that no three points are collinear, and the convex polygon may contain other points of the set. They later
+showed that \(\ES(n)\ge 2^{n-2}+1\) \cite{ES60} and conjectured equality. The conjecture is known for \(n\le 6\). The case
+\(n=6\) was settled by computer by Szekeres and Peters \cite{SP06} and formally verified by Mari\'c \cite{Mar}. For large
+\(n\), Suk \cite{Suk} proved \(\ES(n)\le 2^{n+o(n)}\). In two recent preprints, Hu, Shao and Shen reduced the error term in the exponent to
+\(O(n^{1/3})\) \cite{HSS} and then to \(O(\log n)\) \cite{HSS2}.
+
+The first open case is \(n=7\), where \(\ES(7)\ge 33\). The general bound of Mojarrad and Vlachos \cite{MV} gives
+\(\ES(7)\le 113\). In 2026 this number fell considerably. Schroeder \cite{Sch} obtained \(81\) in September. A public repository \cite{Jo}, produced
+with AI agents, builds on his bounds and states \(79\) with a Lean proof, which we have not compiled. Daley \cite{Da} states \(75\), by lowering
+both of Schroeder's bounds. His refutations are checked by a separate program and only part of the argument is in Lean. We have not verified them. Uyar
+\cite{Uy} obtained \(72\) in December with a proof formalized in Lean. None of these works has been peer reviewed. This paper continues Uyar's argument.
+
+\begin{theorem}\label{main}
+Every set of \(69\) points in the plane with no three collinear contains seven points in convex position. Hence
+\(33\le \ES(7)\le 69\).
+\end{theorem}
+
+\paragraph{How the bound is obtained.}
+Let \(S\) be a set in general position without a convex heptagon. Remove a vertex of its convex hull and apply a projective
+map. The image \(Q\) has no six-point cap. Scan \(Q\) from right to left, and retain a point unless it would create a six-point
+cup among the retained points. Let \(K\) be the set of retained points and \(R\) the set of rejected ones, so that
+\(|S|=1+|K|+|R|\). Table~\ref{count} compares the successive bounds.
+
+\begin{table}[ht]\centering
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & Root & Retained & Rejected & Total & Bound for \(\ES(7)\)\\
+\midrule
+Schroeder \cite{Sch} & 1 & 49 & 30 & 80 & 81\\
+Uyar \cite{Uy} & 1 & 46 & 24 & 71 & 72\\
+With Theorem~\ref{rejected} & 1 & 46 & 23 & 70 & 71\\
+With Theorems~\ref{rejected} and~\ref{retained} & 1 & 44 & 23 & 68 & 69\\
+\bottomrule
+\end{tabular}
+\caption{The largest possible size of a set without a convex heptagon, by class.}\label{count}
+\end{table}
+
+\begin{theorem}\label{rejected}
+At most \(23\) points are rejected.
+\end{theorem}
+\begin{theorem}\label{retained}
+A set without six-point cups, six-point caps and convex heptagons has at most \(44\) points. In particular, at most \(44\)
+points are retained.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{main} from Theorems~\ref{rejected} and~\ref{retained}]
+A set without a convex heptagon has at most \(1+44+23=68\) points.
+\end{proof}
+
+\paragraph{What is new.}
+The projection, the splitting into \(K\) and \(R\), the terminal bound T24, the truncation lemma, the separation of
+six-cup endpoints and the design of most of our formulas are due to Uyar, who builds on Schroeder, on Norin and
+Yuditsky \cite{NY} and on T\'oth and Valtr \cite{TV}. We quote what we need in Section~\ref{prelim}. The new ingredients are these.
+\begin{enumerate}[label=(\roman*),itemsep=1pt]
+\item For the rejected points, a single family of formulas \(G(k,h)\), taken at the first endpoint of a six-cup. It
+replaces the case distinction according to the number and the position of the endpoints (Section~\ref{sec:rej}).
+\item A terminal bound of 22 when the last point starts a five-chain of the forbidden colour (Lemma~\ref{same}).
+\item An exact count that turns 45 retained points into a total deficit of two (Lemma~\ref{deficit}), and the
+analysis of every way of distributing that deficit (Section~\ref{sec:ret}).
+\item A rule that forces consecutive turns among certain points to alternate (Lemma~\ref{alt}).
+\end{enumerate}
+
+\paragraph{Limits of the method.}
+Theorem~\ref{rejected} cannot be improved for this procedure, since Uyar gives a planar example with 23 rejected
+points \cite[Section 8.3]{Uy}. There are sets of 30 points without six-cups, six-caps and convex heptagons \cite{Sch,Uy}.
+Bounding the two classes separately therefore cannot give a bound for \(\ES(7)\) below \(1+30+23+1=55\). A proof of \(\ES(7)=33\)
+needs a different idea.
+
+\section{Preliminaries}\label{prelim}
+
+\subsection{Cups, caps and five-chains}
+All point sets are finite, in general position, and have distinct abscissae. We order points by abscissa and write \(u<v\) if
+\(u\) lies to the left of \(v\). Let \(m(u,v)\) be the slope of the line \(uv\). For \(u<v<w\) the triple \(uvw\) is a \emph{cup}
+if \(m(u,v)<m(v,w)\) and a \emph{cap} otherwise. A sequence of points is a \emph{cup} (\emph{cap}) if all its consecutive
+triples are, and then all its triples are. We refer to cups and caps as chains of the two \emph{colours}. If \(c\) is a
+colour, \(\cc\) is the other one. A \(k\)-chain is a chain with \(k\) points.
+
+If a cup with \(i\) points and a cap with \(j\) points have the same two endpoints, their union is in convex position and
+has \(i+j-2\) points. We use this constantly with \(i+j=9\).
+
+Reflection in a vertical line preserves colours and reverses the order. Reflection in a horizontal line preserves the
+order and exchanges colours. Both preserve convex position.
+
+A set is \emph{balanced} if it contains no six-cup, no six-cap and no convex heptagon. In a set \(X\), a point \emph{ends}
+(\emph{starts}) a chain of colour \(c\) if it is the last (first) point of a \emph{five}-chain of colour \(c\) contained in
+\(X\). A point that ends and starts five-chains of the same colour \(c\) is a \emph{through point} of colour \(c\).
+
+\begin{lemma}\label{join}
+Let \(K\) be balanced and let \(c\) be a colour.
+\begin{enumerate}[label=(\alph*),itemsep=1pt]
+\item No point of \(K\) ends a five-chain of colour \(c\) and starts one of colour \(\cc\).
+\item The through points of colour \(c\) contain no four-chain of colour \(\cc\).
+\item A subset of \(K\) without five-chains has at most \(20\) points. A subset of \(K\) without four-chains has
+at most \(6\) points.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Let \(p\) be the point before \(v\) in a five-chain of colour \(c\) that ends at \(v\), and \(q\) the point after \(v\) in a
+five-chain of colour \(\cc\) that starts there. If \(pvq\) has colour \(c\), then \(q\) extends the first chain to a six-chain.
+Otherwise \(p\) extends the second one.
+
+(b) Let \(v_1v_2v_3v_4\) be such a four-chain, and let \(p\) be the point before \(v_1\) in a five-chain of colour \(c\) that ends at
+\(v_1\). The triple \(pv_1v_2\) has colour \(\cc\), since otherwise \(v_2\) would extend that five-chain. Thus \(p\) extends the
+four-chain to the left. In the same way a point extends it to the right, and we obtain a six-chain of colour \(\cc\).
+
+(c) This is the theorem of Erd\H os and Szekeres on cups and caps \cite{ES35}, with \(\binom{6}{3}=20\) and \(\binom{4}{2}=6\).
+\end{proof}
+
+\subsection{Projection and greedy splitting}
+Let \(S\) be a set in general position without a convex heptagon, and let \(o\) be a vertex of its convex hull. A projective
+map that sends a supporting line at \(o\) to infinity turns \(S\setminus\{o\}\) into a set \(Q\) with distinct abscissae,
+without convex heptagons and without six-caps, because the points of a six-cap of \(Q\), together with \(o\), would come from a convex heptagon of
+\(S\) \cite[Section 4.1]{Uy}. Process \(Q\) from right to left. Put the current point into \(K\) if \(K\) still contains no
+six-cup afterwards, and into \(R\) otherwise. Then \(K\) is balanced, and every \(x\in R\) is the first point of a six-cup
+whose other five points lie in \(K\). We fix one such cup for each \(x\in R\) and call it the \emph{retained cup} of \(x\).
+
+We use the following results of Uyar \cite{Uy}.
+
+\begin{proposition}[Uyar]\label{uyar}
+\leavevmode
+\begin{enumerate}[label=(\alph*),itemsep=1pt]
+\item \emph{(T24)} Let \(X\) be a subset of a balanced set \(K\) without five-chains of colour \(\cc\). If the last
+point of \(X\) starts a five-chain of colour \(c\) in \(K\), then \(|X|\le 23\).
+\item The set \(R\) contains no five-cap.
+\item \emph{(Truncation)} A subset of \(R\) without six-cups has at most \(23\) points.
+\item \emph{(H12)} Let \(W\subseteq R\) contain no six-cup. There are no points \(p_0<p_1<\dots<p_{26}\) in \(Q\) such that
+\(p_0,\dots,p_{15}\in W\), each of \(p_4,\dots,p_{15}\) ends a five-cup in \(W\), \(p_{21}\in R\), and
+\(p_0p_1p_2p_3p_4\), \(p_{15}p_{16}\dots p_{20}\) and \(p_{21}p_{22}\dots p_{26}\) are cups.
+\end{enumerate}
+\end{proposition}
+Parts (a) and (d) are refutations of propositional formulas. Both are checked by the Lean kernel in Uyar's development.
+
+\section{At most 23 rejected points}\label{sec:rej}
+
+In this section we prove Theorem~\ref{rejected}. Suppose that there are at least 24 rejected points, and let \(X\subseteq R\) consist of exactly 24 of them. Retained cups are still taken in \(K\). In this
+section \emph{high} means: ends a five-cup in the set \(W\) defined next.
+
+\paragraph{The first endpoint.}
+By truncation, \(X\) contains a six-cup. Let \(e\) be the first point of \(X\) that is the last point of a six-cup contained in
+\(X\). Let \(W\) be the set of points of \(X\) before \(e\), and let \(z_1<\dots<z_k\) be the points of \(X\) after \(e\). Then
+\(|W|=23-k\), and \(W\) contains no six-cup by the choice of \(e\). Fix a six-cup in \(X\) that ends at \(e\), and let \(p\) be
+its fifth point. The first five points lie in \(W\), so \(k\le 18\) and \(p\) is high.
+
+\paragraph{Counting high points.}
+Let \(h\) be the number of high points of \(W\). The other points of \(W\) form a set without five-cups and, by
+Proposition~\ref{uyar}(b), without five-caps. The cup and cap theorem gives \(23-k-h\le 20\). The first high point is
+the last point of a five-cup whose other four points are not high. Together with \(h\ge1\) this gives
+\begin{equation}\label{range}
+\max(1,3-k)\le h\le 19-k .
+\end{equation}
+
+\begin{lemma}\label{sep}
+Let \(v\in W\) with \(v\ge p\). Then \(veu\) is a cap for every \(u\in Q\) with \(u>e\), and the retained cup of
+\(v\) ends before \(e\).
+\end{lemma}
+\begin{proof}
+If \(v\ne p\), then \(pve\) is a cup. Otherwise \(m(p,v)>m(p,e)\), and replacing \(e\) by \(v\) in the fixed six-cup would give a
+six-cup in \(W\). Hence \(m(v,e)\ge m(p,e)\) in all cases. The triple \(peu\) is a cap, since otherwise \(u\) would extend the
+fixed six-cup to a seven-cup. So \(m(v,e)\ge m(p,e)>m(e,u)\), which is the first claim.
+
+Let \(q\in K\) be the last point of the retained cup of \(v\). Then \(q\ne e\), because \(e\in R\). If \(q>e\), then \(veq\) is a cap with
+the same endpoints as the six-cup from \(v\) to \(q\). The two chains have \(6+3-2=7\) points in convex position, a contradiction.
+\end{proof}
+
+\paragraph{At most eleven high points.}
+Suppose \(h\ge12\). Choose twelve high points including the last one, \(v\), and four points of \(W\) that complete a
+five-cup ending at the first chosen point. Since \(p\) is high, \(p\le v\), so by Lemma~\ref{sep} the
+retained cup of \(v\) ends before \(e\). These 16 points, the five further points of the retained cup of \(v\), the point \(e\)
+and the five further points of its retained cup form the configuration H12, which is impossible.
+
+\paragraph{The formulas \(G(k,h)\).}
+It remains to exclude \(h\le 11\). Let \(w\) be the last point of \(W\) and let \(z\) be the last point of \(X\), so that
+\(z=z_k\) if \(k\ge 1\) and \(z=e\) if \(k=0\). Consider the \(34\) points
+\[
+W,\quad q_1,\dots,q_5,\quad e,\quad z_1,\dots,z_k,\quad t_1,\dots,t_5,
+\]
+where \(w,q_1,\dots,q_5\) and \(z,t_1,\dots,t_5\) are retained cups (Figure~\ref{fig}(a)). They are distinct and in this order by
+Lemma~\ref{sep}. We do not assume that any \(z_i\) ends a six-cup, nor any condition on the turns among the \(z_i\).
+The formula \(G(k,h)\) collects necessary conditions for such a selection with exactly \(h\) high points
+(Section~\ref{sec:form}). For \(k=0\) it is Uyar's formula F\(h\). By \eqref{range}, the possible pairs are
+\[
+0\le k\le 18,\qquad \max(1,3-k)\le h\le \min(11,19-k),
+\]
+and there are 151 of them.
+
+\begin{proposition}[computer]\label{G}
+The 151 formulas \(G(k,h)\) are unsatisfiable.
+\end{proposition}
+
+This contradiction proves Theorem~\ref{rejected}. With Uyar's bound \(|K|\le 46\) it already gives
+\(\ES(7)\le 1+46+23+1=71\).
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{figures/selections.pdf}
+\caption{The two main configurations, from left to right in the plane. Heights carry no meaning. (a) The 34 points of
+\(G(k,h)\). (b) The case that remains in Section~\ref{sec:F}. Marks and core points may interleave, except that
+\(f\) precedes every high point.}\label{fig}
+\end{figure}
+
+\section{Two terminal bounds}\label{sec:term}
+
+T24 concerns a set without five-chains of one colour whose last point starts a five-chain of the \emph{other} colour. We
+also need the case of equal colours. Uyar's supplementary report \cite{Uyrep} gives the bound 23 there as well. We
+lower it to 22, and this improvement is essential below.
+
+\begin{lemma}\label{same}
+Let \(X\) be a subset of a balanced set \(K\) without five-chains of colour \(c\). If the last point of \(X\) starts a five-chain
+of colour \(c\) in \(K\), then \(|X|\le 22\).
+\end{lemma}
+\begin{proof}
+Otherwise we may assume that \(|X|=23\), keeping the last point \(a\). Let \(H\) be the set of points of \(X\) that end a
+five-chain of colour \(\cc\) in \(X\). The set \(X\setminus H\) contains no five-chain, so it has at most 20 points and
+\(|H|\ge 3\). By Lemma~\ref{join}(a), \(a\notin H\).
+
+If \(|H|\le 11\), the 23 points of \(X\) and four further points of a five-chain of colour \(c\) that starts at \(a\) satisfy the formula
+S\(23_h\) with \(h=|H|\). If \(|H|\ge 12\), take twelve points of \(H\), four points of \(X\) that complete a five-chain of colour
+\(\cc\) ending at the first of them, the point \(a\), and the four points after \(a\) in its chain. These 21 points satisfy the
+formula Y12. All these formulas are unsatisfiable (Proposition~\ref{finite}).
+\end{proof}
+
+\begin{corollary}\label{term}
+Let \(X\) be a subset of a balanced set \(K\) without five-chains of colour \(c\). If the last point of \(X\) starts
+a five-chain of either colour in \(K\), or the first point of \(X\) ends one, then \(|X|\le 23\). If that
+five-chain has colour \(c\), then \(|X|\le 22\).
+\end{corollary}
+\begin{proof}
+For the last point, combine T24 and Lemma~\ref{same}. For the first point, reflect in a vertical line.
+\end{proof}
+
+\section{At most 44 retained points}\label{sec:ret}
+
+A subset of a balanced set is balanced. To prove Theorem~\ref{retained} it therefore suffices to show that no
+balanced set has exactly 45 points. Fix a balanced set \(K\) with \(|K|=45\). From now on, starting and ending refer to
+five-chains contained in \(K\).
+
+\subsection{Counting starts and ends}
+We use the following sets. Let
+\begin{itemize}[itemsep=1pt]
+\item \(U\) be the set of points of \(K\) that end no five-chain, and \(V\) the set of points that start none,
+\item \(N=U\cap V\), and
+\item \(P_d\) be the set of through points of colour \(d\), for each colour \(d\).
+\end{itemize}
+By Lemma~\ref{join}(a), a point that ends some five-chain and starts some five-chain is a through point of exactly one
+colour. Hence \(P_c\), \(P_{\cc}\) and \(U\cup V\) partition \(K\), and
+\begin{equation}\label{part}
+|U|+|V|+|P_c|+|P_{\cc}|=|K|+|N| .
+\end{equation}
+Moreover \(|U|,|V|\le 20\) by Lemma~\ref{join}(c).
+
+For a colour \(d\), let \(y_d\) be the last point of \((U\cup P_d)\setminus N\) and \(z_d\) the first point of
+\((V\cup P_d)\setminus N\). Put
+\[
+T_d=\{v\in U\cup P_d: v\le y_d\},\qquad T'_d=\{v\in V\cup P_d: v\ge z_d\},
+\]
+and \(t_d=|T_d|\), \(t'_d=|T'_d|\).
+
+\begin{lemma}\label{cores}
+The sets \(P_d\) are nonempty. For each colour \(d\), \(T_d\) and \(T'_d\) contain no five-chain of colour \(\bar d\), and
+\(t_d,t'_d\le 23\). If \(y_d\) starts a five-chain of colour \(\bar d\), then \(t_d\le 22\). If \(z_d\) ends one of colour \(\bar d\),
+then \(t'_d\le 22\).
+\end{lemma}
+\begin{proof}
+The last point of a five-chain of colour \(\bar d\) in \(U\cup P_d\) would lie in \(P_d\), so it would end a five-chain of colour
+\(\bar d\) and start one of colour \(d\), against Lemma~\ref{join}(a). Every point of \((U\cup P_d)\setminus N\) starts a
+five-chain, in particular \(y_d\). Now Corollary~\ref{term} gives the bounds for \(t_d\) whenever \(P_d\ne\emptyset\). The bounds for \(t'_d\) follow by
+reflection.
+
+Suppose \(P_{\bar d}=\emptyset\). If \(P_d\neq\emptyset\), all points of \(U\cup P_d\) after \(y_d\) lie in \(N\), so
+\(|U|+|P_d|\le 23+|N|\), and \eqref{part} gives \(|K|\le 23+|V|\le 43\). If \(P_d=\emptyset\) as well, then \(|K|\le|U|+|V|\le 40\).
+Both contradict \(|K|=45\).
+\end{proof}
+
+\begin{lemma}[Deficit]\label{deficit}
+Let \(n_d=|\{v\in N: z_d\le v\le y_d\}|\). Then
+\[
+\sum_{d}\bigl((23-t_d)+(23-t'_d)+n_d\bigr)=2 ,
+\]
+where the sum is over the two colours.
+\end{lemma}
+\begin{proof}
+The points of \(U\cup P_d\) outside \(T_d\) are the points of \(N\) after \(y_d\), and the points of \(V\cup P_d\) outside \(T'_d\) are the
+points of \(N\) before \(z_d\). Since \(P_d\) is nonempty and lies between \(z_d\) and \(y_d\), we have \(z_d\le y_d\). Hence
+\[
+|U|+|V|+2|P_d|=t_d+t'_d+|N|-n_d .
+\]
+Add this for both colours and use \eqref{part}. The result is \(2|K|=\sum_d(t_d+t'_d-n_d)\), and \(2|K|=90=92-2\).
+\end{proof}
+
+\subsection{Marks and later points}
+
+\begin{definition}\label{core}
+A \emph{core} of colour \(c\) is a set \(C\subseteq K\) of 23 points with last point \(x\) such that
+\begin{itemize}[itemsep=1pt]
+\item \(x\) starts a five-chain of colour \(c\),
+\item no point of \(C\) ends a five-chain of colour \(\cc\), and
+\item every point of \(C\) that ends a five-chain is a through point of colour \(c\).
+\end{itemize}
+The points of the last kind are the \emph{high} points of \(C\). A \emph{mark} of \(C\) is a point \(v\in K\setminus C\) with \(v<x\)
+that ends a five-chain of colour \(\cc\) whose other four points lie in \(C\).
+\end{definition}
+
+\begin{lemma}\label{marks}
+Let \(C\) be a core of colour \(c\) with last point \(x\).
+\begin{enumerate}[label=(\alph*),itemsep=1pt]
+\item Every point of \(K\setminus C\) before \(x\) is a mark.
+\item Let \(v>x\) be a point that starts a five-chain of colour \(\cc\), and let \(u\in C\). Then \(v\) ends a five-chain of colour \(\cc\)
+whose other four points lie in \(C\setminus\{u\}\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) The set \(C\cup\{v\}\) has 24 points and its last point \(x\) starts a five-chain. By Corollary~\ref{term} it
+contains a five-chain of colour \(\cc\). No point of \(C\) ends such a chain, so it ends at \(v\).
+
+(b) The set \((C\setminus\{u\})\cup\{v\}\) has 23 points, and its last point \(v\) starts a five-chain of colour \(\cc\). By
+Lemma~\ref{same} it contains a five-chain of colour \(\cc\), which must end at \(v\).
+\end{proof}
+
+If \(t_d=23\), then \(T_d\) is a core of colour \(d\). Indeed, \(y_d\) starts a five-chain, and it has colour \(d\) by
+Lemma~\ref{cores}. The high points of \(T_d\) all lie in \(P_d\).
+
+\subsection{Excluded configurations}
+
+The following statement collects the finite computations of this section.
+
+\begin{proposition}[computer]\label{finite}
+Let \(K\) be a balanced set and \(c\) a colour.
+\begin{enumerate}[label=\textup{(\Alph*)},itemsep=2pt]
+\item\label{M} No core of colour \(c\) with at most 11 high points has four marks that are through points of colour \(\cc\) and
+form a chain of colour \(\cc\).
+\item\label{KR} Let \(C\) be a core of colour \(c\) with at most 11 high points and with \(m\ge 4\) marks that are through points of
+colour \(\cc\). Then \(m\le 6\), and \(C\) has at least \(m+2\) high points.
+\item\label{Vm} No core with at most 4 high points has four marks.
+\item\label{AB} There are no 19 points that end no five-chain, followed by 10 points that start none.
+\item\label{D} It is impossible that \(|P_c|\ge 11\) and \(|P_{\cc}|\ge 12\).
+\item\label{F} The configurations of Table~\ref{tab:F}, described in Section~\ref{sec:F}, do not occur.
+\end{enumerate}
+The formulas S\(23_h\) \((3\le h\le 11)\) and Y12 of Lemma~\ref{same} are unsatisfiable.
+\end{proposition}
+
+Two reductions in this proposition are not computations.
+
+First, \ref{KR} for \(m\ge 7\) follows from \ref{M}. By Lemma~\ref{join}(b), the marks contain no four-chain of colour \(c\). Seven points contain a
+four-chain by Lemma~\ref{join}(c), so the marks contain one of colour \(\cc\).
+
+Second, for \(4\le m\le 6\) we may assume, again by \ref{M}, that the marks contain no four-chain of colour \(\cc\). They contain none of
+colour \(c\) either. For marks \(i<j<k<l\), the turns \(ijk\) and \(jkl\) then have different colours, because two consecutive
+turns of the same colour form a four-chain. This condition is part of the formulas for \ref{KR}.
+
+\subsection{The first case}
+
+Let \(s\) be the last point of \(K\) that starts a five-chain, and let \(c\) be the colour of one that it starts. Let \(f\) be the first
+point of \(K\) that ends a five-chain, and let \(\varepsilon\) be the colour of one that it ends. Then \(y_c=s\) and \(z_\varepsilon=f\). Indeed, \(s\) belongs to \((U\cup P_c)\setminus N\), and
+every point of this set starts a five-chain. The argument for \(f\) is the same.
+
+\begin{lemma}\label{A}
+It is impossible that \(t_c=23\) and \(t_{\cc}\ge 22\). By reflection, it is also impossible that \(t'_{\varepsilon}=23\) and \(t'_{\bar\varepsilon}\ge 22\).
+\end{lemma}
+\begin{proof}
+Assume \(t_c=23\) and \(t_{\cc}\ge 22\), and put \(p=|P_c|\), \(q=|P_{\cc}|\). By Lemma~\ref{cores}, \(s=y_c\) starts no five-chain
+of colour \(\cc\). The core \(T_c\) has last point \(s\) and at most \(p\) high points.
+
+\emph{Comparing \(p\) and \(q\).} All points of \(P_d\) lie in \(T_d\), so
+\[
+|\{v\in U:v\le s\}|=23-p,\qquad |\{v\in U: v\le y_{\cc}\}|=t_{\cc}-q\ge 22-q .
+\]
+Since \(y_{\cc}\le s\), we get \(p\le q+1\). Since \(|U|\le 20\), we get \(p\ge 3\). If \(p\ge 12\), then \(q\ge 11\), against
+\ref{D}. So \(p\le 11\).
+
+\emph{Marks.} Every point of \(P_{\cc}\) starts a five-chain of colour \(\cc\), so it lies before \(s\). It is not in \(T_c\), so it is a mark by
+Lemma~\ref{marks}. If \(q\ge 4\), the core \(T_c\) has \(q\) such marks and at most \(p\le q+1\) high points, against \ref{KR}.
+
+\emph{Few marks.} Let \(q\le 3\), so that \(p\le 4\). Let \(G\) be the union of \(P_{\cc}\) and the points of \(V\setminus N\) before \(s\).
+No point of \(G\) lies in \(T_c\), so all of them are marks, and \(|G|\le 3\) by \ref{Vm}. Every point of \(K\) up to \(s\) belongs to
+\(U\), to \(P_c\) or to \(G\). There are at most \((23-p)+p+3=26\) of them. So at least 19 points of \(K\) lie after \(s\), and they start no five-chain.
+At least \(23-p\ge 19\) points of \(U\) lie at or before \(s\). This contradicts \ref{AB}.
+\end{proof}
+
+\subsection{The remaining case}\label{sec:F}
+
+\begin{lemma}\label{key}
+We have \(\varepsilon=c\), \(t_c=t'_c=22\), \(t_{\cc}=t'_{\cc}=23\), \(n_c=n_{\cc}=0\) and \(|P_{\cc}|=|P_c|+1\). Moreover \(s\) and \(f\) belong to \(P_c\),
+\(y_{\cc}<s\) and \(f<z_{\cc}\).
+\end{lemma}
+\begin{proof}
+If \(t_c=23\), then \(t_{\cc}\le 21\) by Lemma~\ref{A}. By Lemma~\ref{deficit}, \(t'_{\varepsilon}=t'_{\bar\varepsilon}=23\), against Lemma~\ref{A}.
+So \(t_c\le 22\), and by reflection \(t'_{\varepsilon}\le 22\). The deficit is two, so \(t_c=t'_{\varepsilon}=22\), \(t_{\cc}=t'_{\bar\varepsilon}=23\) and \(n_c=n_{\cc}=0\).
+
+By Lemma~\ref{cores}, \(y_{\cc}\) starts no five-chain of colour \(c\), so \(y_{\cc}\neq s\) and \(y_{\cc}<s\). If \(s\) were in
+\(U\), it would belong to \((U\cup P_{\cc})\setminus N\) and we would have \(s\le y_{\cc}\). So \(s\in P_c\). By reflection, \(f\in P_\varepsilon\) and
+\(f<z_{\bar\varepsilon}\). Take any \(g\in P_{\cc}\). Then \(f\le g\le s\), and \(g\ne s\) because \(s\in P_c\). So \(f<s\).
+
+Suppose \(\varepsilon=\cc\). As in the proof of Lemma~\ref{deficit}, \(|U|+|P_c|\) is 22 plus the number of points of \(N\) after \(s\), and
+\(|V|+|P_{\cc}|\) is 22 plus the number of points of \(N\) before \(f\). Since \(f<s\), the sum is at most \(44+|N|\), while
+\eqref{part} says that it is \(45+|N|\). So \(\varepsilon=c\).
+
+Now \(|U|+|P_c|\) and \(|V|+|P_c|\) are 22 plus the numbers of points of \(N\) after \(s\) and before \(f\), respectively. Since \(n_c=0\),
+all points of \(N\) are of one of these two kinds, and \(|U|+|V|+2|P_c|=44+|N|\). Subtract this from \eqref{part}.
+\end{proof}
+
+Write \(y=y_{\cc}\) and \(z=z_{\cc}\). By \ref{D}, \(|P_c|\le 10\) and \(|P_{\cc}|\le 11\). The set \(T_{\cc}\) is a core of colour \(\cc\) with last
+point \(y\) and at most \(|P_{\cc}|\) high points, and it is disjoint from \(P_c\). Put
+\[
+a=|\{v\in P_c:v<y\}|,\qquad b=|\{v\in P_c:v>y\}|,\qquad a+b=|P_c| .
+\]
+The \(a\) points before \(y\) are marks of \(T_{\cc}\), and \(f\) is the first of them. Indeed, for \(g\in P_{\cc}\) we have \(f\le g\le y\), and
+\(f\notin T_{\cc}\). The \(b\) points after \(y\) satisfy Lemma~\ref{marks}(b), and \(s\) is the last of them. So \(a,b\ge 1\).
+See Figure~\ref{fig}(b).
+
+\paragraph{Choosing a side.}
+Reflection in a vertical line exchanges \(T_{\cc}\) with \(T'_{\cc}\), \(y\) with \(z\), and \(s\) with \(f\). It turns the points of \(P_c\)
+before \(z\) into the points after the new \(y\). After a reflection, if necessary, we may assume that
+\begin{equation}\label{side}
+b=|\{v\in P_c:v>y\}|\le|\{v\in P_c:v<z\}| .
+\end{equation}
+All high points of \(T_{\cc}\) lie in \(P_{\cc}\), hence at or after \(z\). So at least \(b\) marks precede every high point, and in particular \(b\le a\). The core
+has at most \(|P_{\cc}|=a+b+1\le 11\) high points. If \(a\ge 7\), this contradicts \ref{KR}. So \(a\le 6\).
+
+\begin{lemma}[Alternation]\label{alt}
+Let \(i<j<k<l\) be points of \(P_c\) that all lie before \(y\) or all lie after \(z\). Then the turns \(ijk\) and \(jkl\) have different
+colours. If \(a=6\), the first three marks precede every high point of \(T_{\cc}\).
+\end{lemma}
+\begin{proof}
+If both turns have colour \(\cc\), the four points form a four-chain, against Lemma~\ref{join}(b). If both have colour \(c\) and the points lie
+before \(y\), they are four marks of the core \(T_{\cc}\) that contradict \ref{M}. If they lie after \(z\), apply this to the
+reflected set.
+
+Let \(a=6\), let \(0,1,\dots,5\) be the marks in order, and let \(6\) denote \(s\). Suppose that mark \(2\) lies after some high
+point. Then it lies after \(z\). The first claim applies to the quadruples \(0123\), \(1234\), \(2345\), \(1245\) and \(0124\), which lie before
+\(y\), and to \(3456\) and \(2456\), which lie after \(z\). It says that neighbours in the cyclic sequence of triples
+\[
+012,\ 123,\ 234,\ 345,\ 456,\ 245,\ 124
+\]
+have different colours. This is impossible, since the cycle has odd length seven.
+\end{proof}
+
+\paragraph{The finite cases.}
+Let \(h\) be the number of points of \(T_{\cc}\) that end a five-chain contained in the union of \(T_{\cc}\) and the marks. The other
+points of \(T_{\cc}\) form a set without five-chains, so \(h\ge 3\). Also \(h\le a+b+1\le 2a+1\) and \(h\le 11\). Choose
+\(b'=\max(h-1-a,1)\le b\) of the \(b\) points after \(y\), including \(s\). This does not change \(h\). The selection consists of
+\begin{itemize}[itemsep=1pt]
+\item the 23 points of \(T_{\cc}\), with \(h\) high points,
+\item all \(a\) marks, of which \(f\) precedes every other selected mark and every high point, and at least \(b'\) (at least three if \(a=6\)) precede
+every high point,
+\item the \(b'\) later points, each satisfying Lemma~\ref{marks}(b), and
+\item four points that complete a five-chain of colour \(\cc\) from \(y\), and four that complete one of colour \(c\) from \(s\).
+These two groups may share points with each other and with the later points.
+\end{itemize}
+The turns among marks and later points obey Lemma~\ref{alt}. The formula R\((h;a,b')\) expresses necessary conditions for
+such a selection. If \(4\le a\le 6\) and \(h\le a+1\), the core and its marks already contradict the formulas behind \ref{KR}. The 22 remaining cases are listed in
+Table~\ref{tab:F}. By Proposition~\ref{finite}\ref{F} they do not occur, and this proves Theorem~\ref{retained}. \hfill\(\qed\)
+
+\begin{table}[ht]\centering
+\begin{tabular}{@{}cl@{}}
+\toprule
+Marks \(a\) & Cases \((h,b')\)\\
+\midrule
+1 & \((3,1)\)\\
+2 & \((3,1),\ (4,1),\ (5,2)\)\\
+3 & \((3,1),\ (4,1),\ (5,1),\ (6,2),\ (7,3)\)\\
+4 & \((6,1),\ (7,2),\ (8,3),\ (9,4)\)\\
+5 & \((7,1),\ (8,2),\ (9,3),\ (10,4),\ (11,5)\)\\
+6 & \((8,1),\ (9,2),\ (10,3),\ (11,4)\)\\
+\bottomrule
+\end{tabular}
+\caption{The 22 formulas R\((h;a,b')\).}\label{tab:F}
+\end{table}
+
+\section{The formulas}\label{sec:form}
+
+\subsection{Principle}
+Each formula is attached to a type of selection. Its variables are statements about the selected points, for example ``point \(i\) lies before point \(j\)'',
+``the triple \(ijk\) is a cup'' or ``some cup with at least \(r+1\) points ends with the pair \(ij\)''. The
+clauses are conditions that hold for every selection of that type. So a selection yields a satisfying assignment, and an
+unsatisfiable formula excludes the selection. The converse is never used. A formula may admit abstract models that no point set realizes,
+so it does no harm to omit a valid condition.
+
+\subsection{Clauses}
+We follow Uyar's encodings \cite[Section 7]{Uy}, which develop Schroeder's. The main groups of conditions are these.
+\begin{itemize}[itemsep=2pt]
+\item \emph{Naming.} For a pair \(i<j\), let \(I_+(i,j)\) and \(I_-(i,j)\) be the number of edges of the longest cup and the longest cap that
+end with this pair. The \emph{shape} of a point \(j\) is the set of pairs of positive integers that are dominated by
+\((I_+(i,j),I_-(i,j))\) for some \(i<j\). Different points have different shapes. A core point that ends no five-chain has one of 20 possible
+shapes and is named by it. High points, marks and later points are named by their order within their group.
+\item \emph{Order.} There are variables for the pairs whose order is not known in advance. Shapes that contain each other determine the order.
+\item \emph{Four-point rule.} For \(i<j<k<l\), the colours of \(ijk\), \(ijl\), \(ikl\), \(jkl\) change at most once in this sequence.
+\item \emph{Ranks.} The rank of colour \(c\) increases along a turn of colour \(c\). At a fixed endpoint, ranks are monotone in the slope.
+\item \emph{Witnesses.} A high point, a mark or a later point has a chain that proves its status, and this chain lies in the selection.
+\item \emph{Forbidden chains.} Retained points contain no six-chain, because \(K\) is balanced, and no selection contains a five-chain
+and a four-chain of different colours with the same endpoints, since these give a convex heptagon. Six-cups that start at a rejected
+point can occur: in \(G(k,h)\) the retained cups \(w,q_1,\dots,q_5\) and \(z,t_1,\dots,t_5\) are of this kind. The set \(W\) contains no
+six-cup, by the choice of \(e\).
+\end{itemize}
+In all families the colour of the core is fixed to be the cup. The other case follows by reflection in a horizontal line. The
+complete list of clauses is given by the generators, which are part of the Lean development (Section~\ref{sec:ver}).
+
+\subsection{Sizes}
+Table~\ref{tab:size} lists the 213 formulas used for Theorem~\ref{main}. The formulas M\(23_h\), Y12 and T24 are Uyar's. S\(23_h\) belongs to his family S, with
+one point less. The families KR, V, AB, D and R are new, as are the formulas \(G(k,h)\) with \(k\ge 1\).
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Family & Used for & Number & Variables & Clauses\\
+\midrule
+T24 & Prop.~\ref{uyar}(a) & 1 & & 2\,491\,155\\
+\(G(k,h)\) & Prop.~\ref{G} & 151 & 32\,736--116\,062 & 821\,128--5\,085\,037\\
+S\(23_h\) & Lemma~\ref{same} & 9 & 14\,627--36\,537 & 401\,702--1\,508\,185\\
+Y12 & Lemma~\ref{same} & 1 & 6\,815 & 109\,024\\
+M\(23_h\), \(3\le h\le 11\) & \ref{M} & 9 & 25\,805--56\,995 & 1\,007\,720--3\,121\,663\\
+S20 & \ref{M} & 1 & 8\,775 & 171\,030\\
+KR\((h,m)\) & \ref{KR}, \(4\le m\le 6\), \(3\le h\le m+1\) & 12 & 25\,687--48\,815 & 990\,967--2\,525\,360\\
+V\(_h\), \(h=3,4\) & \ref{Vm} & 2 & 25\,805--29\,289 & 1\,007\,510--1\,207\,550\\
+AB & \ref{AB} & 1 & 17\,430 & 395\,447\\
+D & \ref{D} & 4 & 27\,822--27\,968 & 1\,403\,526--1\,418\,651\\
+R\((h;a,b')\) & \ref{F} & 22 & 27\,928--98\,845 & 939\,824--5\,667\,111\\
+\midrule
+Total & & 213 & &\\
+\bottomrule
+\end{tabular}
+\caption{The formulas. S20 states that a set of 20 points of a balanced set without five-chains cannot end in a point that starts one. It
+removes a boundary case of M\(23_h\).}\label{tab:size}
+\end{table}
+
+The hardest formulas are M\(23_{10}\) and M\(23_{11}\). They took CaDiCaL \cite{Cad} 72\,244 and 53\,987 seconds on one core of a laptop that was running other computations at the same time.
+M\(23_{10}\) was also split into 256 subcases, all of which are unsatisfiable. The second machine uses a certificate assembled from
+these subcases (Section~\ref{sec:ver}).
+
+\section{Verification}\label{sec:ver}
+
+\subsection{What is formalized}
+The development uses Lean 4.35.0 and Mathlib and extends Uyar's project. It contains
+\begin{itemize}[itemsep=1pt]
+\item the definitions and Uyar's geometric lemmas, in his formalization,
+\item the arguments of Sections~\ref{sec:rej}, \ref{sec:term} and~\ref{sec:ret},
+\item generators that define every formula inside Lean, apart from Uyar's T24, and proofs that every selection satisfies its formula, and
+\item a checker for certificates of unsatisfiability in the LRAT format, with a proof that a formula accepted by the checker is unsatisfiable. It relies on
+the verified LRAT checker of Lean's standard library.
+\end{itemize}
+The final statement does not mention cups, caps or formulas:
+\begin{quote}\small
+\begin{verbatim}
+theorem ES7.erdos_szekeres_seven_69N (S : Finset (ℝ × ℝ))
+    (size : 69 ≤ S.card)
+    (gp : ∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, a ≠ b → a ≠ c → b ≠ c →
+      (b.1 - a.1) * (c.2 - a.2) - (b.2 - a.2) * (c.1 - a.1) ≠ 0) :
+    ∃ T ⊆ S, T.card = 7 ∧
+      ConvexIndependent ℝ (fun x : ↥T => (x : ℝ × ℝ))
+\end{verbatim}
+\end{quote}
+
+\subsection{What has to be trusted}
+The geometric part is checked by the Lean kernel and uses only the axioms \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. For the refutations, Lean compiles the certificate checker and runs it (\texttt{native\_decide}). Each run adds
+one axiom, which says that this evaluation returned \texttt{true}. One therefore also trusts the Lean compiler and the machine. The
+solver, the programs that shorten its proofs and the reader of the certificates need not be trusted. An audit command lists all axioms of the final theorem
+and accepts only evaluations of this form. For \(\ES(7)\le 69\) it finds the three standard axioms and 213 evaluations of 213 different formulas:
+151 of the checker for \(G(k,h)\) (\texttt{GenG.checkS}), one for T24 (\texttt{NativeRUP.check}), and 61 for the retained points. These 61 use \texttt{Sym.check} or
+\texttt{Sym.checkL}, the version that reads a large certificate in pieces. The split depends on the sizes of the certificates. It is 52 and 9 on the first machine, and 53 and 8 on the
+second. The list of the 213 formulas, printed by Lean on the second machine, agrees with the intended one in every parameter.
+
+Uyar's proof of \(\ES(7)\le72\) needs no such evaluations. For \(\ES(7)\le 71\) we also compiled a version in which the kernel checks T24
+and the nine formulas \(G(0,h)\), and the other 142 use native evaluation. The 151 formulas \(G(k,h)\) were
+verified separately with \texttt{cake\_lpr} \cite{cake}, a checker that is itself verified down to machine code.
+
+\subsection{Current state}
+The table describes 24 December 2026. The final theorem compiled on a Linux machine on 23 December at 14:06, and on a MacBook Pro with 16\,GB of memory on 24
+December, where the whole chain of bounds 71, 70 and 69 ended at 10:16, Madrid time.
+
+\begin{center}\small
+\begin{tabular}{@{}p{0.36\textwidth}p{0.56\textwidth}@{}}
+\toprule
+Statement & State\\
+\midrule
+\(\ES(7)\le 71\) & Compiled in Lean on both machines and on a third one\\
+\(\ES(7)\le 70\) & Intermediate step, compiled on the MacBook Pro with complete records. The final output of the Linux machine was not archived\\
+Reduction for \(\ES(7)\le 69\) & Compiled, with the 213 refutations as hypotheses. It uses only the three standard axioms\\
+Solver answers for the 213 formulas & All unsatisfiable\\
+Certificates checked in Lean & All 213, on both machines\\
+Final theorem \(\ES(7)\le 69\) & Compiled on both machines. In the last step \texttt{leanchecker} replayed 98 modules on the first and 96 on the second without errors, and a second run of the 213 evaluations returned \texttt{true} every time on each\\
+Comparison of the two runs & The 151 formulas \(G(k,h)\) and the 50 formulas that the last step adds have the same SHA-256 hashes on both machines. Of the certificates, 102 of the 151 and 33 of the 50 differ\\
+Review by a human expert & None\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Both runs use the same sources, the same scripts and the same versions of Lean and CaDiCaL. The repetition therefore guards against a fault of one machine or one run,
+but not against an error in what the two have in common.
+
+\subsection{Reproduction}
+The development uses Lean 4.35.0, CaDiCaL 3.1.1 and Uyar's project at commit \texttt{446dcfe}. The public repository
+\repo{} contains the sources, the scripts and the records of both runs, with names of machines and local paths removed from the records. It is archived with this paper
+under \pubdoi. The file \texttt{r24/leanL/fuentes\_69.sha256} lists the hashes of the 88 source files, which were checked on the second machine. The folders \texttt{r24/leanG}, \texttt{r24/leanK} and
+\texttt{r24/leanL} belong to the bounds 71, 70 and 69. Scripts in the last one check all records of the second run and those of the last step of the first. Comments in the sources are in Spanish.
+
+On the Linux machine, the 50 formulas that the last step adds took 22.0 hours of solver time in total. The longest, R\((8;5,2)\), took 4 hours and 23 minutes. Their certificates occupy
+6.77\,GB, and the largest has 1.15\,GB. Lean checked the 50 certificates in 28 minutes. The whole second stage, which also compiles the geometric part and the final theorem, runs
+\texttt{leanchecker} and repeats the evaluations, took 1 hour and 44 minutes. The largest certificates of the proof come from the previous step. Those of M\(23_8\) to M\(23_{11}\)
+have 3.1, 7.5, 10.9 and 8.3\,GB, and Lean needed 17 minutes for the largest one. Certificates above 600\,MB are read in pieces of 500\,MB, so that no Lean process needs more than about 5\,GB of memory. We recommend 150\,GB of free disk space.
+
+On the MacBook Pro the solver took 9.0 hours for the 151 formulas \(G(k,h)\), 13.9 hours for 23 of the 24 formulas of the second step, and 8.5 hours for the 50 of the last one. The certificates
+occupy 8.3, 40.6 and 6.5\,GB. The remaining formula of the second step is M\(23_{10}\). Its certificate was assembled earlier on the same machine from the 256 subcases and accounts for 19.5 of the 40.6\,GB. The audit command
+does not read lists of more than 32 pieces and rejected this certificate in 39 pieces, so it was compiled again in 28. A certificate above 16\,GB needs the option
+\texttt{-{}-trozo 700000000}, which sets larger pieces.
+
+The bounds 71, 70 and 69 are compiled in this order, since each step uses the certificates of the previous ones. The last step is
+\begin{quote}\footnotesize
+\begin{verbatim}
+python3 r24/leanL/final69.py PROJECT --cadical CADICAL --salida DIR --jobs 4 --sin-lean
+python3 r24/leanL/final69.py PROJECT --cadical CADICAL --salida DIR \
+    --jobs 2 --lean-jobs 1 --repetir
+\end{verbatim}
+\end{quote}
+The first command produces the certificates, and the second one compiles and checks the theorem. \texttt{PROJECT} is the Lean folder of Uyar's project, \texttt{CADICAL} the solver and \texttt{DIR} a new
+folder. The file \texttt{REPRODUCE.md} of the repository gives all three steps. The certificates themselves, about 55\,GB for the second run, are not archived. The scripts produce them
+again, and the records contain their hashes.
+
+\section*{Use of AI systems}
+The arguments, the programs, the Lean code and the text of this paper were produced by AI systems under the direction of the author.
+Claude (Anthropic) developed the reductions of Sections~\ref{sec:rej} to~\ref{sec:ret}, wrote the generators, the certificate checker and the formalization of
+Section~\ref{sec:ret}, and drafted this text. Codex (OpenAI) formalized Section~\ref{sec:rej}, reviewed the arguments critically, and contributed the alternation rule, the comparison of the two sides in
+\eqref{side} and several simplifications. Uyar's work, on which this paper depends, was also developed with AI assistance, according to his own statement.
+The author takes responsibility for the content.
+
+\section*{Acknowledgements}
+This work would not exist without the public Lean project of Ali Uyar, released under the MIT licence.
+
+\input{references}
+\end{document}

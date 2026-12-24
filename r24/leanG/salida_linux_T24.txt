@@ -1,0 +1,90 @@
+Extracto de la salida de `check.py --full` (versión 7a9f8a8) en linux, 22-12-2026, de 05:56 a 07:11.
+T24 y EncodeF3 a EncodeF11 de Ali Uyar, comprobados por el núcleo de Lean. Las rutas del equipo se han quitado.
+El programa se detuvo después en FullG.lean, que no importaba ES7.F6 a ES7.F11 (corregido); no afecta a lo que sigue.
+
++ lake build ES7.Terminal
+✔ [1432/1465] Built ES7.T24.Input (23s)
+✔ [1433/1465] Built ES7.TerminalModel (103s)
+✔ [1434/1465] Built ES7.T24.P000 (105s)
+✔ [1435/1465] Built ES7.T24.P001 (100s)
+✔ [1436/1465] Built ES7.T24.P002 (102s)
+✔ [1437/1465] Built ES7.T24.P003 (99s)
+✔ [1438/1465] Built ES7.T24.P004 (104s)
+✔ [1439/1465] Built ES7.T24.P005 (97s)
+✔ [1440/1465] Built ES7.T24.P006 (103s)
+✔ [1441/1465] Built ES7.T24.P007 (108s)
+✔ [1442/1465] Built ES7.T24.P008 (101s)
+✔ [1443/1465] Built ES7.T24.P009 (107s)
+✔ [1444/1465] Built ES7.T24.P010 (106s)
+✔ [1445/1465] Built ES7.T24.P011 (102s)
+✔ [1446/1465] Built ES7.T24.P012 (107s)
+✔ [1447/1465] Built ES7.T24.P013 (109s)
+✔ [1448/1465] Built ES7.T24.P014 (108s)
+✔ [1449/1465] Built ES7.T24.P015 (105s)
+✔ [1450/1465] Built ES7.T24.P016 (102s)
+✔ [1451/1465] Built ES7.T24.P017 (102s)
+✔ [1452/1465] Built ES7.T24.P018 (105s)
+✔ [1453/1465] Built ES7.T24.P019 (108s)
+✔ [1454/1465] Built ES7.T24.P020 (104s)
+✔ [1455/1465] Built ES7.T24.P021 (106s)
+✔ [1456/1465] Built ES7.T24.P022 (102s)
+✔ [1457/1465] Built ES7.T24.P023 (104s)
+✔ [1458/1465] Built ES7.T24.P024 (102s)
+✔ [1459/1465] Built ES7.T24.P025 (100s)
+✔ [1460/1465] Built ES7.T24.P026 (101s)
+✔ [1461/1465] Built ES7.T24.P027 (103s)
+✔ [1462/1465] Built ES7.T24.P028 (102s)
+✔ [1463/1465] Built ES7.T24.P029 (104s)
+✔ [1464/1465] Built ES7.T24 (57s)
+✔ [1465/1465] Built ES7.Terminal (2.9s)
+Build completed successfully (1465 jobs).
++ lake build ES7.EncodeF3
+✔ [1438/1453] Built ES7.F3 (471ms)
+✔ [1439/1453] Built ES7.Low (1.8s)
+✔ [1440/1453] Built ES7.LowCatalogue (1.7s)
+✔ [1441/1453] Built ES7.LowActivation (2.0s)
+✔ [1442/1453] Built ES7.Names (2.2s)
+✔ [1443/1453] Built ES7.ContactRules (1.8s)
+✔ [1444/1453] Built ES7.Segment (1.0s)
+✔ [1445/1453] Built ES7.Domain (2.1s)
+✔ [1446/1453] Built ES7.Thresholds (1.8s)
+✔ [1447/1453] Built ES7.Extended (1.8s)
+✔ [1448/1453] Built ES7.Pivots (1.7s)
+✔ [1449/1453] Built ES7.Edges (2.2s)
+✔ [1450/1453] Built ES7.Saturated (1.0s)
+✔ [1451/1453] Built ES7.Special (1.0s)
+✔ [1452/1453] Built ES7.ContactLogic (1.8s)
+✔ [1453/1453] Built ES7.EncodeF3 (2.0s)
+Build completed successfully (1453 jobs).
++ lake build ES7.EncodeF4
+✔ [1452/1453] Built ES7.F4 (1.8s)
+✔ [1453/1453] Built ES7.EncodeF4 (6.2s)
+Build completed successfully (1453 jobs).
++ lake build ES7.EncodeF5
+✔ [1452/1453] Built ES7.F5 (27s)
+✔ [1453/1453] Built ES7.EncodeF5 (28s)
+Build completed successfully (1453 jobs).
++ lake build ES7.EncodeF6
+✔ [1452/1453] Built ES7.F6.Input (13s)
+✔ [1453/1453] Built ES7.EncodeF6 (68s)
+Build completed successfully (1453 jobs).
++ lake build ES7.EncodeF7
+✔ [1452/1453] Built ES7.F7.Input (28s)
+✔ [1453/1453] Built ES7.EncodeF7 (119s)
+Build completed successfully (1453 jobs).
++ lake build ES7.EncodeF8
+✔ [1452/1453] Built ES7.F8.Input (46s)
+✔ [1453/1453] Built ES7.EncodeF8 (173s)
+Build completed successfully (1453 jobs).
++ lake build ES7.EncodeF9
+✔ [1452/1453] Built ES7.F9.Input (58s)
+✔ [1453/1453] Built ES7.EncodeF9 (206s)
+Build completed successfully (1453 jobs).
++ lake build ES7.EncodeF10
+✔ [1452/1453] Built ES7.F10.Input (54s)
+✔ [1453/1453] Built ES7.EncodeF10 (208s)
+Build completed successfully (1453 jobs).
++ lake build ES7.EncodeF11
+✔ [1452/1453] Built ES7.F11.Input (32s)
+✔ [1453/1453] Built ES7.EncodeF11 (141s)
+Build completed successfully (1453 jobs).

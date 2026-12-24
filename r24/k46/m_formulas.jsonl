@@ -1,0 +1,11 @@
+{"caso": "M23_3", "h": 3, "variables": 25805, "clausulas": 1007720, "sha256": "83b3bb1af183ddc5f0614326d7a68e75dd17ea6f2d00b4c95b7247ebed5c545b", "uyar": true}
+{"caso": "M23_4", "h": 4, "variables": 29289, "clausulas": 1207751, "sha256": "621809f5c91fa078737664940f863c80514804434d82a063c2ceb5cc195875fa", "uyar": true}
+{"caso": "M23_5", "h": 5, "variables": 32728, "clausulas": 1424296, "sha256": "a4237eaaa3f1be0e8d00fb66d4274c18ae419f4aac4c6ab15c04c4e005cab2de", "uyar": true}
+{"caso": "M23_6", "h": 6, "variables": 36335, "clausulas": 1658738, "sha256": "433f57d15df0793c2a72d9e4a18a77a7b9a55c3c2732c37a5d44cf0d8cece4eb", "uyar": true}
+{"caso": "M23_7", "h": 7, "variables": 40113, "clausulas": 1911706, "sha256": "31bdea48c0210536951d5b7ad0e0012d5cbff211c564c12ca719b7499e24b352", "uyar": false}
+{"caso": "M23_8", "h": 8, "variables": 44065, "clausulas": 2183836, "sha256": "a99a6d0597e68cc8524ec0e21ee8573fc71a7056a8f8837e565724d17daf02b0", "uyar": false}
+{"caso": "M23_9", "h": 9, "variables": 48194, "clausulas": 2475771, "sha256": "a21e79a463e09c98da0632b65e51b817456d77609ef8cc2ac4af7cecdc97e593", "uyar": false}
+{"caso": "M23_10", "h": 10, "variables": 52503, "clausulas": 2788161, "sha256": "a29d2288d56c2c571c17d7b97102b33bdbc7b5723897cc2e1677a59b274a6a25", "uyar": false}
+{"caso": "M23_11", "h": 11, "variables": 56995, "clausulas": 3121663, "sha256": "98eaacb00149755dfc9a655bbc6d61ef594846caae340cbb2d20d5824772223b", "uyar": false}
+{"caso": "M23_12", "h": 12, "variables": 61673, "clausulas": 3476941, "sha256": "5373bbba3a44b748b7a747aab59ea058811b200508d3bf5f25c6ee9b195cdfb2", "uyar": false}
+{"caso": "M23_13", "h": 13, "variables": 66540, "clausulas": 3854666, "sha256": "b87ec4fe5d42940586f61ca55a967c9359cf9116624cea3879ede95a75ae792b", "uyar": false}

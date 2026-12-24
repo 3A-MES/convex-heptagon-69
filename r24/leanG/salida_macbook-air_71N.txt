@@ -1,0 +1,37 @@
+CASOS EN LEAN: 151 de 151
++ lake env lean --root=r24/leanG -o …/uyar/183-erdos-szekeres-es7/lean/.lake/build/lib/lean/ES7/AuditG.olean r24/leanG/ES7/AuditG.lean
++ lake env lean --root=r24/leanG -o …/uyar/183-erdos-szekeres-es7/lean/.lake/build/lib/lean/ES7/AllG.olean r24/leanG/ES7/AllG.lean
++ lake env lean --root=r24/leanG -o …/uyar/183-erdos-szekeres-es7/lean/.lake/build/lib/lean/All151.olean r24/leanG/All151.lean
++ lake build ES7.TerminalModel
+✔ [1432/1433] Built ES7.T24.Input (21s)
+✔ [1433/1433] Built ES7.TerminalModel (89s)
+Build completed successfully (1433 jobs).
++ lake env lean --root=r24/leanG -o …/uyar/183-erdos-szekeres-es7/lean/.lake/build/lib/lean/ES7/NativeRUP.olean r24/leanG/ES7/NativeRUP.lean
+'NativeRUP.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean --load-dynlib=…/lean/libCheckG.dylib --root=…/lean -o …/uyar/183-erdos-szekeres-es7/lean/.lake/build/lib/lean/GCert/T24.olean …/lean/GCert/T24.lean
+'ES7.T24.unsat_native' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ES7.T24.unsat_native._native.native_decide.ax_1]
++ lake env lean --root=r24/leanG -o …/uyar/183-erdos-szekeres-es7/lean/.lake/build/lib/lean/ES7/TerminalN.olean r24/leanG/ES7/TerminalN.lean
++ lake env lean --root=r24/leanG -o …/uyar/183-erdos-szekeres-es7/lean/.lake/build/lib/lean/Final71N.olean r24/leanG/Final71N.lean
+ES7.erdos_szekeres_seven_71N : ∀ (S : Finset (ℝ × ℝ)),
+  71 ≤ S.card →
+    (∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, a ≠ b → a ≠ c → b ≠ c → (b.1 - a.1) * (c.2 - a.2) - (b.2 - a.2) * (c.1 - a.1) ≠ 0) →
+      ∃ T ⊆ S, T.card = 7 ∧ ConvexIndependent ℝ fun x => ↑x
+ES7.erdos_szekeres_seven_71N: propext, Classical.choice, Quot.sound y 152 evaluaciones nativas (151 de GenG.checkS, 1 de NativeRUP.check)
+COTA 71, VERSIÓN LIGERA: COMPILADA (152 evaluaciones nativas)
++ lake env leanchecker -v CheckG
+replaying CheckG
++ lake env leanchecker -v ES7.AllG
+replaying ES7.AllG
++ lake env leanchecker -v All151
+replaying All151
++ lake env leanchecker -v ES7.NativeRUP
+replaying ES7.NativeRUP
++ lake env leanchecker -v ES7.TerminalN
+replaying ES7.TerminalN
++ lake env leanchecker -v Final71N
+replaying Final71N
++ lake env lean --load-dynlib=…/lean/libCheckG.dylib …/lean/Repetir.lean
+ES7.erdos_szekeres_seven_71N: repetidas 152 evaluaciones nativas; todas dan true

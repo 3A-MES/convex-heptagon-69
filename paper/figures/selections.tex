@@ -1,0 +1,39 @@
+\documentclass[11pt,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,tikz}
+\usetikzlibrary{decorations.pathreplacing}
+\definecolor{ink}{RGB}{19,67,103}
+\definecolor{warm}{RGB}{176,84,22}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+  core/.style={fill=ink!14,draw=ink},kept/.style={fill=white,draw=black!60},
+  dot/.style={circle,inner sep=1.5pt,fill=#1},dot/.default=warm]
+% (a)
+\node[anchor=west] at (-0.2,2.05) {\textbf{(a)} The selection \(G(k,h)\)};
+\draw[core] (0,0) rectangle (4.6,0.7) node[midway] {\(W\): \(23-k\) rejected, \(h\) high};
+\draw[kept] (4.8,0) rectangle (7.0,0.7) node[midway] {\(q_1\cdots q_5\) kept};
+\node[dot] at (7.5,0.35) {}; \node[below] at (7.5,0.05) {\(e\)};
+\foreach \x in {8.1,8.6,9.5} \node[dot] at (\x,0.35) {};
+\node at (9.05,0.35) {\(\cdots\)};
+\node[below] at (8.1,0.05) {\(z_1\)}; \node[below] at (9.5,0.05) {\(z_k\)};
+\draw[kept] (10.0,0) rectangle (12.2,0.7) node[midway] {\(t_1\cdots t_5\) kept};
+\draw[decorate,decoration={brace,amplitude=4pt}] (4.45,0.85) -- (7.0,0.85) node[midway,above=4pt] {six-cup from \(w=\max W\)};
+\draw[decorate,decoration={brace,amplitude=4pt}] (9.4,0.85) -- (12.2,0.85) node[midway,above=4pt] {six-cup from \(z_k\)};
+% (b)
+\begin{scope}[yshift=-3.3cm]
+\node[anchor=west] at (-0.2,2.05) {\textbf{(b)} The last case for 45 retained points, colour \(c\) of \(f\) and \(s\)};
+\draw[core] (0.9,0) rectangle (8.4,0.7); \node at (5.9,0.35) {core \(T_{\bar c}\): 23 points, highs in \(P_{\bar c}\)};
+\foreach \x in {0.45,1.5,2.2} {\node[dot] at (\x,1.05) {};}
+\node[dot] at (7.6,1.05) {}; \node at (4.9,1.05) {\(\cdots\)};
+\node[above] at (0.45,1.1) {\(f\)};
+\node[anchor=west] at (2.4,1.42) {\(a\) marks: points of \(P_c\) before \(y\)};
+\foreach \x in {9.2,10.0} \node[dot] at (\x,1.05) {};
+\node[dot] at (11.3,1.05) {}; \node at (10.65,1.05) {\(\cdots\)};
+\node[above] at (11.3,1.1) {\(s\)};
+\node[anchor=west] at (8.75,0.45) {\(b\) later points of \(P_c\)};
+\draw[dashed,black!60] (3.3,-0.25) -- (3.3,1.2); \node[below] at (3.3,-0.2) {\(z\)};
+\draw[dashed,black!60] (8.4,-0.25) -- (8.4,1.2); \node[below] at (8.4,-0.2) {\(y\)};
+\draw[<->,ink] (3.4,-0.42) -- (8.3,-0.42) node[midway,below] {all of \(P_{\bar c}\) lies here};
+\end{scope}
+\end{tikzpicture}
+\end{document}

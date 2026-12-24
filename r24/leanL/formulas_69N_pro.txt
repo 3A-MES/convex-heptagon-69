@@ -1,0 +1,213 @@
+GenG.checkS 0 10
+GenG.checkS 0 11
+GenG.checkS 0 3
+GenG.checkS 0 4
+GenG.checkS 0 5
+GenG.checkS 0 6
+GenG.checkS 0 7
+GenG.checkS 0 8
+GenG.checkS 0 9
+GenG.checkS 1 10
+GenG.checkS 1 11
+GenG.checkS 1 2
+GenG.checkS 1 3
+GenG.checkS 1 4
+GenG.checkS 1 5
+GenG.checkS 1 6
+GenG.checkS 1 7
+GenG.checkS 1 8
+GenG.checkS 1 9
+GenG.checkS 10 1
+GenG.checkS 10 2
+GenG.checkS 10 3
+GenG.checkS 10 4
+GenG.checkS 10 5
+GenG.checkS 10 6
+GenG.checkS 10 7
+GenG.checkS 10 8
+GenG.checkS 10 9
+GenG.checkS 11 1
+GenG.checkS 11 2
+GenG.checkS 11 3
+GenG.checkS 11 4
+GenG.checkS 11 5
+GenG.checkS 11 6
+GenG.checkS 11 7
+GenG.checkS 11 8
+GenG.checkS 12 1
+GenG.checkS 12 2
+GenG.checkS 12 3
+GenG.checkS 12 4
+GenG.checkS 12 5
+GenG.checkS 12 6
+GenG.checkS 12 7
+GenG.checkS 13 1
+GenG.checkS 13 2
+GenG.checkS 13 3
+GenG.checkS 13 4
+GenG.checkS 13 5
+GenG.checkS 13 6
+GenG.checkS 14 1
+GenG.checkS 14 2
+GenG.checkS 14 3
+GenG.checkS 14 4
+GenG.checkS 14 5
+GenG.checkS 15 1
+GenG.checkS 15 2
+GenG.checkS 15 3
+GenG.checkS 15 4
+GenG.checkS 16 1
+GenG.checkS 16 2
+GenG.checkS 16 3
+GenG.checkS 17 1
+GenG.checkS 17 2
+GenG.checkS 18 1
+GenG.checkS 2 1
+GenG.checkS 2 10
+GenG.checkS 2 11
+GenG.checkS 2 2
+GenG.checkS 2 3
+GenG.checkS 2 4
+GenG.checkS 2 5
+GenG.checkS 2 6
+GenG.checkS 2 7
+GenG.checkS 2 8
+GenG.checkS 2 9
+GenG.checkS 3 1
+GenG.checkS 3 10
+GenG.checkS 3 11
+GenG.checkS 3 2
+GenG.checkS 3 3
+GenG.checkS 3 4
+GenG.checkS 3 5
+GenG.checkS 3 6
+GenG.checkS 3 7
+GenG.checkS 3 8
+GenG.checkS 3 9
+GenG.checkS 4 1
+GenG.checkS 4 10
+GenG.checkS 4 11
+GenG.checkS 4 2
+GenG.checkS 4 3
+GenG.checkS 4 4
+GenG.checkS 4 5
+GenG.checkS 4 6
+GenG.checkS 4 7
+GenG.checkS 4 8
+GenG.checkS 4 9
+GenG.checkS 5 1
+GenG.checkS 5 10
+GenG.checkS 5 11
+GenG.checkS 5 2
+GenG.checkS 5 3
+GenG.checkS 5 4
+GenG.checkS 5 5
+GenG.checkS 5 6
+GenG.checkS 5 7
+GenG.checkS 5 8
+GenG.checkS 5 9
+GenG.checkS 6 1
+GenG.checkS 6 10
+GenG.checkS 6 11
+GenG.checkS 6 2
+GenG.checkS 6 3
+GenG.checkS 6 4
+GenG.checkS 6 5
+GenG.checkS 6 6
+GenG.checkS 6 7
+GenG.checkS 6 8
+GenG.checkS 6 9
+GenG.checkS 7 1
+GenG.checkS 7 10
+GenG.checkS 7 11
+GenG.checkS 7 2
+GenG.checkS 7 3
+GenG.checkS 7 4
+GenG.checkS 7 5
+GenG.checkS 7 6
+GenG.checkS 7 7
+GenG.checkS 7 8
+GenG.checkS 7 9
+GenG.checkS 8 1
+GenG.checkS 8 10
+GenG.checkS 8 11
+GenG.checkS 8 2
+GenG.checkS 8 3
+GenG.checkS 8 4
+GenG.checkS 8 5
+GenG.checkS 8 6
+GenG.checkS 8 7
+GenG.checkS 8 8
+GenG.checkS 8 9
+GenG.checkS 9 1
+GenG.checkS 9 10
+GenG.checkS 9 2
+GenG.checkS 9 3
+GenG.checkS 9 4
+GenG.checkS 9 5
+GenG.checkS 9 6
+GenG.checkS 9 7
+GenG.checkS 9 8
+GenG.checkS 9 9
+NativeRUP.check ES7.T24.rows
+Sym.check GenA.blocks { through := false, count := 12 }
+Sym.check GenD.blocks { x := 11, y := 12, cup := false }
+Sym.check GenD.blocks { x := 11, y := 12, cup := true }
+Sym.check GenD.blocks { x := 12, y := 11, cup := false }
+Sym.check GenD.blocks { x := 12, y := 11, cup := true }
+Sym.check GenF.blocks { h := 0, q := 0, size := 19, cola := 10, nada := true }
+Sym.check GenF.blocks { h := 3, q := 0, vm := 4 }
+Sym.check GenF.blocks { h := 4, q := 0, vm := 4 }
+Sym.check GenM.blocks { task := GenM.Task.M, size := 23, h := 3 }
+Sym.check GenM.blocks { task := GenM.Task.M, size := 23, h := 4 }
+Sym.check GenM.blocks { task := GenM.Task.M, size := 23, h := 5 }
+Sym.check GenM.blocks { task := GenM.Task.M, size := 23, h := 6 }
+Sym.check GenM.blocks { task := GenM.Task.S, size := 20, h := 0 }
+Sym.check GenM.blocks { task := GenM.Task.S, size := 23, h := 10 }
+Sym.check GenM.blocks { task := GenM.Task.S, size := 23, h := 11 }
+Sym.check GenM.blocks { task := GenM.Task.S, size := 23, h := 3 }
+Sym.check GenM.blocks { task := GenM.Task.S, size := 23, h := 4 }
+Sym.check GenM.blocks { task := GenM.Task.S, size := 23, h := 5 }
+Sym.check GenM.blocks { task := GenM.Task.S, size := 23, h := 6 }
+Sym.check GenM.blocks { task := GenM.Task.S, size := 23, h := 7 }
+Sym.check GenM.blocks { task := GenM.Task.S, size := 23, h := 8 }
+Sym.check GenM.blocks { task := GenM.Task.S, size := 23, h := 9 }
+Sym.check GenR.blocks { h := 10, q := 5, post := 4, cola2 := 4, mezcla := true, primero := true, antes := 4 }
+Sym.check GenR.blocks { h := 10, q := 6, post := 3, cola2 := 4, mezcla := true, primero := true, antes := 3 }
+Sym.check GenR.blocks { h := 11, q := 5, post := 5, cola2 := 4, mezcla := true, primero := true, antes := 5 }
+Sym.check GenR.blocks { h := 11, q := 6, post := 4, cola2 := 4, mezcla := true, primero := true, antes := 4 }
+Sym.check GenR.blocks { h := 3, q := 1, post := 1, cola2 := 4, mezcla := true, primero := true, antes := 1 }
+Sym.check GenR.blocks { h := 3, q := 2, post := 1, cola2 := 4, mezcla := true, primero := true, antes := 1 }
+Sym.check GenR.blocks { h := 3, q := 3, post := 1, cola2 := 4, mezcla := true, primero := true, antes := 1 }
+Sym.check GenR.blocks { h := 3, q := 4 }
+Sym.check GenR.blocks { h := 3, q := 5 }
+Sym.check GenR.blocks { h := 3, q := 6 }
+Sym.check GenR.blocks { h := 4, q := 2, post := 1, cola2 := 4, mezcla := true, primero := true, antes := 1 }
+Sym.check GenR.blocks { h := 4, q := 3, post := 1, cola2 := 4, mezcla := true, primero := true, antes := 1 }
+Sym.check GenR.blocks { h := 4, q := 4 }
+Sym.check GenR.blocks { h := 4, q := 5 }
+Sym.check GenR.blocks { h := 4, q := 6 }
+Sym.check GenR.blocks { h := 5, q := 2, post := 2, cola2 := 4, mezcla := true, primero := true, antes := 2 }
+Sym.check GenR.blocks { h := 5, q := 3, post := 1, cola2 := 4, mezcla := true, primero := true, antes := 1 }
+Sym.check GenR.blocks { h := 5, q := 4 }
+Sym.check GenR.blocks { h := 5, q := 5 }
+Sym.check GenR.blocks { h := 5, q := 6 }
+Sym.check GenR.blocks { h := 6, q := 3, post := 2, cola2 := 4, mezcla := true, primero := true, antes := 2 }
+Sym.check GenR.blocks { h := 6, q := 4, post := 1, cola2 := 4, mezcla := true, primero := true, antes := 1 }
+Sym.check GenR.blocks { h := 6, q := 5 }
+Sym.check GenR.blocks { h := 6, q := 6 }
+Sym.check GenR.blocks { h := 7, q := 3, post := 3, cola2 := 4, mezcla := true, primero := true, antes := 3 }
+Sym.check GenR.blocks { h := 7, q := 4, post := 2, cola2 := 4, mezcla := true, primero := true, antes := 2 }
+Sym.check GenR.blocks { h := 7, q := 6 }
+Sym.check GenR.blocks { h := 8, q := 6, post := 1, cola2 := 4, mezcla := true, primero := true, antes := 3 }
+Sym.check GenR.blocks { h := 9, q := 4, post := 4, cola2 := 4, mezcla := true, primero := true, antes := 4 }
+Sym.check GenR.blocks { h := 9, q := 5, post := 3, cola2 := 4, mezcla := true, primero := true, antes := 3 }
+Sym.check GenR.blocks { h := 9, q := 6, post := 2, cola2 := 4, mezcla := true, primero := true, antes := 3 }
+Sym.checkL GenM.blocks { task := GenM.Task.M, size := 23, h := 10 }
+Sym.checkL GenM.blocks { task := GenM.Task.M, size := 23, h := 11 }
+Sym.checkL GenM.blocks { task := GenM.Task.M, size := 23, h := 7 }
+Sym.checkL GenM.blocks { task := GenM.Task.M, size := 23, h := 8 }
+Sym.checkL GenM.blocks { task := GenM.Task.M, size := 23, h := 9 }
+Sym.checkL GenR.blocks { h := 7, q := 5, post := 1, cola2 := 4, mezcla := true, primero := true, antes := 1 }
+Sym.checkL GenR.blocks { h := 8, q := 4, post := 3, cola2 := 4, mezcla := true, primero := true, antes := 3 }
+Sym.checkL GenR.blocks { h := 8, q := 5, post := 2, cola2 := 4, mezcla := true, primero := true, antes := 2 }

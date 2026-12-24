@@ -1,0 +1,214 @@
+n	comprobador	módulo	fórmula (término de Lean)	se usa en
+1	GenG.checkS	GCert.G0_3	0 3	unsat151
+2	GenG.checkS	GCert.G0_4	0 4	unsat151
+3	GenG.checkS	GCert.G0_5	0 5	unsat151
+4	GenG.checkS	GCert.G0_6	0 6	unsat151
+5	GenG.checkS	GCert.G0_7	0 7	unsat151
+6	GenG.checkS	GCert.G0_8	0 8	unsat151
+7	GenG.checkS	GCert.G0_9	0 9	unsat151
+8	GenG.checkS	GCert.G0_10	0 10	unsat151
+9	GenG.checkS	GCert.G0_11	0 11	unsat151
+10	GenG.checkS	GCert.G1_2	1 2	unsat151
+11	GenG.checkS	GCert.G1_3	1 3	unsat151
+12	GenG.checkS	GCert.G1_4	1 4	unsat151
+13	GenG.checkS	GCert.G1_5	1 5	unsat151
+14	GenG.checkS	GCert.G1_6	1 6	unsat151
+15	GenG.checkS	GCert.G1_7	1 7	unsat151
+16	GenG.checkS	GCert.G1_8	1 8	unsat151
+17	GenG.checkS	GCert.G1_9	1 9	unsat151
+18	GenG.checkS	GCert.G1_10	1 10	unsat151
+19	GenG.checkS	GCert.G1_11	1 11	unsat151
+20	GenG.checkS	GCert.G2_1	2 1	unsat151
+21	GenG.checkS	GCert.G2_2	2 2	unsat151
+22	GenG.checkS	GCert.G2_3	2 3	unsat151
+23	GenG.checkS	GCert.G2_4	2 4	unsat151
+24	GenG.checkS	GCert.G2_5	2 5	unsat151
+25	GenG.checkS	GCert.G2_6	2 6	unsat151
+26	GenG.checkS	GCert.G2_7	2 7	unsat151
+27	GenG.checkS	GCert.G2_8	2 8	unsat151
+28	GenG.checkS	GCert.G2_9	2 9	unsat151
+29	GenG.checkS	GCert.G2_10	2 10	unsat151
+30	GenG.checkS	GCert.G2_11	2 11	unsat151
+31	GenG.checkS	GCert.G3_1	3 1	unsat151
+32	GenG.checkS	GCert.G3_2	3 2	unsat151
+33	GenG.checkS	GCert.G3_3	3 3	unsat151
+34	GenG.checkS	GCert.G3_4	3 4	unsat151
+35	GenG.checkS	GCert.G3_5	3 5	unsat151
+36	GenG.checkS	GCert.G3_6	3 6	unsat151
+37	GenG.checkS	GCert.G3_7	3 7	unsat151
+38	GenG.checkS	GCert.G3_8	3 8	unsat151
+39	GenG.checkS	GCert.G3_9	3 9	unsat151
+40	GenG.checkS	GCert.G3_10	3 10	unsat151
+41	GenG.checkS	GCert.G3_11	3 11	unsat151
+42	GenG.checkS	GCert.G4_1	4 1	unsat151
+43	GenG.checkS	GCert.G4_2	4 2	unsat151
+44	GenG.checkS	GCert.G4_3	4 3	unsat151
+45	GenG.checkS	GCert.G4_4	4 4	unsat151
+46	GenG.checkS	GCert.G4_5	4 5	unsat151
+47	GenG.checkS	GCert.G4_6	4 6	unsat151
+48	GenG.checkS	GCert.G4_7	4 7	unsat151
+49	GenG.checkS	GCert.G4_8	4 8	unsat151
+50	GenG.checkS	GCert.G4_9	4 9	unsat151
+51	GenG.checkS	GCert.G4_10	4 10	unsat151
+52	GenG.checkS	GCert.G4_11	4 11	unsat151
+53	GenG.checkS	GCert.G5_1	5 1	unsat151
+54	GenG.checkS	GCert.G5_2	5 2	unsat151
+55	GenG.checkS	GCert.G5_3	5 3	unsat151
+56	GenG.checkS	GCert.G5_4	5 4	unsat151
+57	GenG.checkS	GCert.G5_5	5 5	unsat151
+58	GenG.checkS	GCert.G5_6	5 6	unsat151
+59	GenG.checkS	GCert.G5_7	5 7	unsat151
+60	GenG.checkS	GCert.G5_8	5 8	unsat151
+61	GenG.checkS	GCert.G5_9	5 9	unsat151
+62	GenG.checkS	GCert.G5_10	5 10	unsat151
+63	GenG.checkS	GCert.G5_11	5 11	unsat151
+64	GenG.checkS	GCert.G6_1	6 1	unsat151
+65	GenG.checkS	GCert.G6_2	6 2	unsat151
+66	GenG.checkS	GCert.G6_3	6 3	unsat151
+67	GenG.checkS	GCert.G6_4	6 4	unsat151
+68	GenG.checkS	GCert.G6_5	6 5	unsat151
+69	GenG.checkS	GCert.G6_6	6 6	unsat151
+70	GenG.checkS	GCert.G6_7	6 7	unsat151
+71	GenG.checkS	GCert.G6_8	6 8	unsat151
+72	GenG.checkS	GCert.G6_9	6 9	unsat151
+73	GenG.checkS	GCert.G6_10	6 10	unsat151
+74	GenG.checkS	GCert.G6_11	6 11	unsat151
+75	GenG.checkS	GCert.G7_1	7 1	unsat151
+76	GenG.checkS	GCert.G7_2	7 2	unsat151
+77	GenG.checkS	GCert.G7_3	7 3	unsat151
+78	GenG.checkS	GCert.G7_4	7 4	unsat151
+79	GenG.checkS	GCert.G7_5	7 5	unsat151
+80	GenG.checkS	GCert.G7_6	7 6	unsat151
+81	GenG.checkS	GCert.G7_7	7 7	unsat151
+82	GenG.checkS	GCert.G7_8	7 8	unsat151
+83	GenG.checkS	GCert.G7_9	7 9	unsat151
+84	GenG.checkS	GCert.G7_10	7 10	unsat151
+85	GenG.checkS	GCert.G7_11	7 11	unsat151
+86	GenG.checkS	GCert.G8_1	8 1	unsat151
+87	GenG.checkS	GCert.G8_2	8 2	unsat151
+88	GenG.checkS	GCert.G8_3	8 3	unsat151
+89	GenG.checkS	GCert.G8_4	8 4	unsat151
+90	GenG.checkS	GCert.G8_5	8 5	unsat151
+91	GenG.checkS	GCert.G8_6	8 6	unsat151
+92	GenG.checkS	GCert.G8_7	8 7	unsat151
+93	GenG.checkS	GCert.G8_8	8 8	unsat151
+94	GenG.checkS	GCert.G8_9	8 9	unsat151
+95	GenG.checkS	GCert.G8_10	8 10	unsat151
+96	GenG.checkS	GCert.G8_11	8 11	unsat151
+97	GenG.checkS	GCert.G9_1	9 1	unsat151
+98	GenG.checkS	GCert.G9_2	9 2	unsat151
+99	GenG.checkS	GCert.G9_3	9 3	unsat151
+100	GenG.checkS	GCert.G9_4	9 4	unsat151
+101	GenG.checkS	GCert.G9_5	9 5	unsat151
+102	GenG.checkS	GCert.G9_6	9 6	unsat151
+103	GenG.checkS	GCert.G9_7	9 7	unsat151
+104	GenG.checkS	GCert.G9_8	9 8	unsat151
+105	GenG.checkS	GCert.G9_9	9 9	unsat151
+106	GenG.checkS	GCert.G9_10	9 10	unsat151
+107	GenG.checkS	GCert.G10_1	10 1	unsat151
+108	GenG.checkS	GCert.G10_2	10 2	unsat151
+109	GenG.checkS	GCert.G10_3	10 3	unsat151
+110	GenG.checkS	GCert.G10_4	10 4	unsat151
+111	GenG.checkS	GCert.G10_5	10 5	unsat151
+112	GenG.checkS	GCert.G10_6	10 6	unsat151
+113	GenG.checkS	GCert.G10_7	10 7	unsat151
+114	GenG.checkS	GCert.G10_8	10 8	unsat151
+115	GenG.checkS	GCert.G10_9	10 9	unsat151
+116	GenG.checkS	GCert.G11_1	11 1	unsat151
+117	GenG.checkS	GCert.G11_2	11 2	unsat151
+118	GenG.checkS	GCert.G11_3	11 3	unsat151
+119	GenG.checkS	GCert.G11_4	11 4	unsat151
+120	GenG.checkS	GCert.G11_5	11 5	unsat151
+121	GenG.checkS	GCert.G11_6	11 6	unsat151
+122	GenG.checkS	GCert.G11_7	11 7	unsat151
+123	GenG.checkS	GCert.G11_8	11 8	unsat151
+124	GenG.checkS	GCert.G12_1	12 1	unsat151
+125	GenG.checkS	GCert.G12_2	12 2	unsat151
+126	GenG.checkS	GCert.G12_3	12 3	unsat151
+127	GenG.checkS	GCert.G12_4	12 4	unsat151
+128	GenG.checkS	GCert.G12_5	12 5	unsat151
+129	GenG.checkS	GCert.G12_6	12 6	unsat151
+130	GenG.checkS	GCert.G12_7	12 7	unsat151
+131	GenG.checkS	GCert.G13_1	13 1	unsat151
+132	GenG.checkS	GCert.G13_2	13 2	unsat151
+133	GenG.checkS	GCert.G13_3	13 3	unsat151
+134	GenG.checkS	GCert.G13_4	13 4	unsat151
+135	GenG.checkS	GCert.G13_5	13 5	unsat151
+136	GenG.checkS	GCert.G13_6	13 6	unsat151
+137	GenG.checkS	GCert.G14_1	14 1	unsat151
+138	GenG.checkS	GCert.G14_2	14 2	unsat151
+139	GenG.checkS	GCert.G14_3	14 3	unsat151
+140	GenG.checkS	GCert.G14_4	14 4	unsat151
+141	GenG.checkS	GCert.G14_5	14 5	unsat151
+142	GenG.checkS	GCert.G15_1	15 1	unsat151
+143	GenG.checkS	GCert.G15_2	15 2	unsat151
+144	GenG.checkS	GCert.G15_3	15 3	unsat151
+145	GenG.checkS	GCert.G15_4	15 4	unsat151
+146	GenG.checkS	GCert.G16_1	16 1	unsat151
+147	GenG.checkS	GCert.G16_2	16 2	unsat151
+148	GenG.checkS	GCert.G16_3	16 3	unsat151
+149	GenG.checkS	GCert.G17_1	17 1	unsat151
+150	GenG.checkS	GCert.G17_2	17 2	unsat151
+151	GenG.checkS	GCert.G18_1	18 1	unsat151
+152	NativeRUP.check	GCert.T24	ES7.T24.rows	terminal_bound_native
+153	Sym.check o Sym.checkL	KCert.S20_0	GenM.blocks ⟨.S, 20, 0⟩	formulas69
+154	Sym.check o Sym.checkL	KCert.Y0_12	GenA.blocks ⟨false, 12⟩	same23Unsat
+155	Sym.check o Sym.checkL	KCert.M23_3	GenM.blocks ⟨.M, 23, 3⟩	formulas69
+156	Sym.check o Sym.checkL	KCert.M23_4	GenM.blocks ⟨.M, 23, 4⟩	formulas69
+157	Sym.check o Sym.checkL	KCert.M23_5	GenM.blocks ⟨.M, 23, 5⟩	formulas69
+158	Sym.check o Sym.checkL	KCert.M23_6	GenM.blocks ⟨.M, 23, 6⟩	formulas69
+159	Sym.check o Sym.checkL	KCert.M23_7	GenM.blocks ⟨.M, 23, 7⟩	formulas69
+160	Sym.check o Sym.checkL	KCert.M23_8	GenM.blocks ⟨.M, 23, 8⟩	formulas69
+161	Sym.check o Sym.checkL	KCert.M23_9	GenM.blocks ⟨.M, 23, 9⟩	formulas69
+162	Sym.check o Sym.checkL	KCert.M23_10	GenM.blocks ⟨.M, 23, 10⟩	formulas69
+163	Sym.check o Sym.checkL	KCert.M23_11	GenM.blocks ⟨.M, 23, 11⟩	formulas69
+164	Sym.check o Sym.checkL	LCert.AB19_10	GenF.blocks ⟨0, 0, 0, 0, 0, false, false, false, 19, 10, true, 0⟩	formulas69
+165	Sym.check o Sym.checkL	LCert.V_3	GenF.blocks ⟨3, 0, 4, 0, 0, false, false, false, 23, 4, false, 0⟩	formulas69
+166	Sym.check o Sym.checkL	LCert.V_4	GenF.blocks ⟨4, 0, 4, 0, 0, false, false, false, 23, 4, false, 0⟩	formulas69
+167	Sym.check o Sym.checkL	LCert.S23_3	GenM.blocks ⟨.S, 23, 3⟩	same23Unsat
+168	Sym.check o Sym.checkL	LCert.S23_4	GenM.blocks ⟨.S, 23, 4⟩	same23Unsat
+169	Sym.check o Sym.checkL	LCert.S23_5	GenM.blocks ⟨.S, 23, 5⟩	same23Unsat
+170	Sym.check o Sym.checkL	LCert.S23_6	GenM.blocks ⟨.S, 23, 6⟩	same23Unsat
+171	Sym.check o Sym.checkL	LCert.S23_7	GenM.blocks ⟨.S, 23, 7⟩	same23Unsat
+172	Sym.check o Sym.checkL	LCert.S23_8	GenM.blocks ⟨.S, 23, 8⟩	same23Unsat
+173	Sym.check o Sym.checkL	LCert.S23_9	GenM.blocks ⟨.S, 23, 9⟩	same23Unsat
+174	Sym.check o Sym.checkL	LCert.S23_10	GenM.blocks ⟨.S, 23, 10⟩	same23Unsat
+175	Sym.check o Sym.checkL	LCert.S23_11	GenM.blocks ⟨.S, 23, 11⟩	same23Unsat
+176	Sym.check o Sym.checkL	LCert.KR_3_4	GenR.blocks ⟨3, 4, 0, 0, 0, false, false, false, 23, 4, false, 0⟩	formulas69
+177	Sym.check o Sym.checkL	LCert.KR_4_4	GenR.blocks ⟨4, 4, 0, 0, 0, false, false, false, 23, 4, false, 0⟩	formulas69
+178	Sym.check o Sym.checkL	LCert.KR_5_4	GenR.blocks ⟨5, 4, 0, 0, 0, false, false, false, 23, 4, false, 0⟩	formulas69
+179	Sym.check o Sym.checkL	LCert.KR_3_5	GenR.blocks ⟨3, 5, 0, 0, 0, false, false, false, 23, 4, false, 0⟩	formulas69
+180	Sym.check o Sym.checkL	LCert.KR_4_5	GenR.blocks ⟨4, 5, 0, 0, 0, false, false, false, 23, 4, false, 0⟩	formulas69
+181	Sym.check o Sym.checkL	LCert.KR_5_5	GenR.blocks ⟨5, 5, 0, 0, 0, false, false, false, 23, 4, false, 0⟩	formulas69
+182	Sym.check o Sym.checkL	LCert.KR_6_5	GenR.blocks ⟨6, 5, 0, 0, 0, false, false, false, 23, 4, false, 0⟩	formulas69
+183	Sym.check o Sym.checkL	LCert.KR_3_6	GenR.blocks ⟨3, 6, 0, 0, 0, false, false, false, 23, 4, false, 0⟩	formulas69
+184	Sym.check o Sym.checkL	LCert.KR_4_6	GenR.blocks ⟨4, 6, 0, 0, 0, false, false, false, 23, 4, false, 0⟩	formulas69
+185	Sym.check o Sym.checkL	LCert.KR_5_6	GenR.blocks ⟨5, 6, 0, 0, 0, false, false, false, 23, 4, false, 0⟩	formulas69
+186	Sym.check o Sym.checkL	LCert.KR_6_6	GenR.blocks ⟨6, 6, 0, 0, 0, false, false, false, 23, 4, false, 0⟩	formulas69
+187	Sym.check o Sym.checkL	LCert.KR_7_6	GenR.blocks ⟨7, 6, 0, 0, 0, false, false, false, 23, 4, false, 0⟩	formulas69
+188	Sym.check o Sym.checkL	LCert.R_3_1_1	GenR.blocks ⟨3, 1, 0, 1, 4, true, true, false, 23, 4, false, 1⟩	formulas69
+189	Sym.check o Sym.checkL	LCert.R_3_2_1	GenR.blocks ⟨3, 2, 0, 1, 4, true, true, false, 23, 4, false, 1⟩	formulas69
+190	Sym.check o Sym.checkL	LCert.R_3_3_1	GenR.blocks ⟨3, 3, 0, 1, 4, true, true, false, 23, 4, false, 1⟩	formulas69
+191	Sym.check o Sym.checkL	LCert.R_4_2_1	GenR.blocks ⟨4, 2, 0, 1, 4, true, true, false, 23, 4, false, 1⟩	formulas69
+192	Sym.check o Sym.checkL	LCert.R_4_3_1	GenR.blocks ⟨4, 3, 0, 1, 4, true, true, false, 23, 4, false, 1⟩	formulas69
+193	Sym.check o Sym.checkL	LCert.R_5_2_2	GenR.blocks ⟨5, 2, 0, 2, 4, true, true, false, 23, 4, false, 2⟩	formulas69
+194	Sym.check o Sym.checkL	LCert.R_5_3_1	GenR.blocks ⟨5, 3, 0, 1, 4, true, true, false, 23, 4, false, 1⟩	formulas69
+195	Sym.check o Sym.checkL	LCert.R_6_3_2	GenR.blocks ⟨6, 3, 0, 2, 4, true, true, false, 23, 4, false, 2⟩	formulas69
+196	Sym.check o Sym.checkL	LCert.R_6_4_1	GenR.blocks ⟨6, 4, 0, 1, 4, true, true, false, 23, 4, false, 1⟩	formulas69
+197	Sym.check o Sym.checkL	LCert.R_7_3_3	GenR.blocks ⟨7, 3, 0, 3, 4, true, true, false, 23, 4, false, 3⟩	formulas69
+198	Sym.check o Sym.checkL	LCert.R_7_4_2	GenR.blocks ⟨7, 4, 0, 2, 4, true, true, false, 23, 4, false, 2⟩	formulas69
+199	Sym.check o Sym.checkL	LCert.R_7_5_1	GenR.blocks ⟨7, 5, 0, 1, 4, true, true, false, 23, 4, false, 1⟩	formulas69
+200	Sym.check o Sym.checkL	LCert.R_8_4_3	GenR.blocks ⟨8, 4, 0, 3, 4, true, true, false, 23, 4, false, 3⟩	formulas69
+201	Sym.check o Sym.checkL	LCert.R_8_5_2	GenR.blocks ⟨8, 5, 0, 2, 4, true, true, false, 23, 4, false, 2⟩	formulas69
+202	Sym.check o Sym.checkL	LCert.R_8_6_1	GenR.blocks ⟨8, 6, 0, 1, 4, true, true, false, 23, 4, false, 3⟩	formulas69
+203	Sym.check o Sym.checkL	LCert.R_9_4_4	GenR.blocks ⟨9, 4, 0, 4, 4, true, true, false, 23, 4, false, 4⟩	formulas69
+204	Sym.check o Sym.checkL	LCert.R_9_5_3	GenR.blocks ⟨9, 5, 0, 3, 4, true, true, false, 23, 4, false, 3⟩	formulas69
+205	Sym.check o Sym.checkL	LCert.R_9_6_2	GenR.blocks ⟨9, 6, 0, 2, 4, true, true, false, 23, 4, false, 3⟩	formulas69
+206	Sym.check o Sym.checkL	LCert.R_10_5_4	GenR.blocks ⟨10, 5, 0, 4, 4, true, true, false, 23, 4, false, 4⟩	formulas69
+207	Sym.check o Sym.checkL	LCert.R_10_6_3	GenR.blocks ⟨10, 6, 0, 3, 4, true, true, false, 23, 4, false, 3⟩	formulas69
+208	Sym.check o Sym.checkL	LCert.R_11_5_5	GenR.blocks ⟨11, 5, 0, 5, 4, true, true, false, 23, 4, false, 5⟩	formulas69
+209	Sym.check o Sym.checkL	LCert.R_11_6_4	GenR.blocks ⟨11, 6, 0, 4, 4, true, true, false, 23, 4, false, 4⟩	formulas69
+210	Sym.check o Sym.checkL	LCert.Dc11_12	GenD.blocks ⟨11, 12, true⟩	formulas69
+211	Sym.check o Sym.checkL	LCert.Dt11_12	GenD.blocks ⟨11, 12, false⟩	formulas69
+212	Sym.check o Sym.checkL	LCert.Dc12_11	GenD.blocks ⟨12, 11, true⟩	formulas69
+213	Sym.check o Sym.checkL	LCert.Dt12_11	GenD.blocks ⟨12, 11, false⟩	formulas69
